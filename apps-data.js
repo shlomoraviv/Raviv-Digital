@@ -10,9 +10,9 @@ var SOFTWARES = [
         icon: 'fa-map-location-dot',
         iconImg: 'icon-business-guide.png',
         color: 'teal',
-        link: 'https://shlomoraviv.github.io/Raviv-Digital/',
-        linkIcon: 'fa-arrow-up-right-from-square',
-        linkText: 'לכניסה לאפליקציה'
+        downloads: [
+            { label: 'הורדת האפליקציה (APK)', url: 'nekudot-iniyan.apk', icon: 'fa-download' }
+        ]
     },
     {
         name: 'Android Tool Pro',

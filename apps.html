@@ -90,11 +90,16 @@
                     '<span class="dl-tag dl-tag-' + sw.price + '"><i class="fa-solid ' + (APP_PRICE_ICON[sw.price] || 'fa-tag') + '"></i> ' + dlEscape(APP_PRICE_LABEL[sw.price] || sw.price) + '</span>' +
                     (sw.tags || []).map(function (t) { return '<span class="dl-tag dl-tag-neutral">' + dlEscape(t) + '</span>'; }).join('');
 
-                var action = sw.link
-                    ? '<a class="dl-btn dl-btn-primary w-full" href="' + dlEscape(sw.link) + '" target="_blank" rel="noopener">' +
-                        '<i class="fa-solid ' + (sw.linkIcon || 'fa-link') + '"></i> ' + dlEscape(sw.linkText || 'לפתיחה') + '</a>'
-                    : '<a class="dl-btn dl-btn-ghost w-full" href="index.html#dl-' + it.i + '">' +
-                        '<i class="fa-solid fa-circle-info"></i> לפרטים ולהורדה</a>';
+                // הורדה ישירה של קובץ (APK וכדומה) ישר מהאתר
+                var fileDl = (sw.downloads || []).filter(function (d) { return d.url && /\.apk(\?|$)/i.test(d.url); })[0];
+                var action = fileDl
+                    ? '<a class="dl-btn dl-btn-primary w-full" href="' + dlEscape(fileDl.url) + '" download>' +
+                        '<i class="fa-solid ' + (fileDl.icon || 'fa-download') + '"></i> ' + dlEscape(fileDl.label) + '</a>'
+                    : sw.link
+                        ? '<a class="dl-btn dl-btn-primary w-full" href="' + dlEscape(sw.link) + '" target="_blank" rel="noopener">' +
+                            '<i class="fa-solid ' + (sw.linkIcon || 'fa-link') + '"></i> ' + dlEscape(sw.linkText || 'לפתיחה') + '</a>'
+                        : '<a class="dl-btn dl-btn-ghost w-full" href="index.html#dl-' + it.i + '">' +
+                            '<i class="fa-solid fa-circle-info"></i> לפרטים ולהורדה</a>';
 
                 return '<article class="dl-card">' +
                     '<div class="flex items-center gap-3">' + appIconHtml(sw) +
