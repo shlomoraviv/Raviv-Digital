@@ -1,0 +1,1305 @@
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        /* מצב לילה - הגדרות בסיס */
+        .dark body {
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+
+        :root {
+            --deep-blue: #1A3263;
+            --dark-gray: #37353E;
+            --digital-yellow: #F2B50B;
+            --pure-white: #ffffff;
+            --action-blue: #1d4ed8;
+        }
+
+        /* אנימציות כניסה */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal-left.active, .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-up {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.6s ease-out;
+        }
+
+        .scale-up.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* אפקט השהיה לתמונות בטעינה ראשונית */
+        .initial-load-delay {
+            transition-delay: 1000ms !important;
+        }
+
+        /* השהיות לאפקט מדורג */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--deep-blue), #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* כפתור צהוב עם אפקט hover מלוטש */
+        .btn-yellow {
+            background-color: var(--digital-yellow);
+            color: var(--dark-gray);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 9999px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-yellow:hover {
+            background-color: #d9a308;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(242, 181, 11, 0.4);
+        }
+
+        /* כפתור כחול עם אפקט hover מלוטש */
+        .btn-blue {
+            background-color: var(--deep-blue);
+            color: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 9999px;
+        }
+
+        .btn-blue:hover {
+            background-color: #152952;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px -2px rgba(30, 58, 138, 0.3);
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #cbd5e1, transparent);
+            margin: 4rem 0;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-pattern {
+            /* ניתן לדריסה מ-JS: אם hero-bg.jpg נחסם ע"י סינון, מוגדר --hero-img לעותק jsDelivr */
+            background-image: linear-gradient(rgba(26, 50, 99, 0.76), rgba(26, 50, 99, 0.85)), var(--hero-img, url('hero-bg.jpg'));
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .logo-blend {
+            background-color: transparent;
+            transition: all 0.5s ease;
+            object-fit: contain;
+            /* שילוב הלוגו ברקע */
+            mix-blend-mode: luminosity;
+        }
+        
+        .logo-blend:hover {
+            transform: scale(1.05);
+            mix-blend-mode: normal;
+        }
+
+        /* ============================================================
+           הזירה הטכנולוגית — באנר לחיץ בין הפרויקטים
+           ============================================================ */
+        .ta-banner {
+            display: block;
+            position: relative;
+            align-self: center;
+            width: min(22rem, 100%);
+            margin: 0 auto;
+            border-radius: 1.75rem;
+            overflow: hidden;
+            border: 1px solid rgba(217, 154, 6, 0.28);
+            box-shadow: 0 20px 44px -30px rgba(13, 33, 68, 0.55);
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        }
+
+        .ta-banner img { display: block; width: 100%; height: auto; }
+
+        .ta-banner:hover {
+            transform: translateY(-3px);
+            border-color: rgba(217, 154, 6, 0.5);
+            box-shadow: 0 26px 50px -30px rgba(13, 33, 68, 0.62);
+        }
+
+        .dark .ta-banner {
+            border-color: rgba(242, 181, 11, 0.3);
+            box-shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.85);
+        }
+
+        @media (min-width: 768px) {
+            .ta-banner { width: 15.5rem; }
+        }
+
+        @media (min-width: 1000px) {
+            .ta-banner { width: 20rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ta-banner { transition: none; }
+        }
+
+        /* עיצוב כרטיסי שירות */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 320px;
+        }
+
+        .card-web:hover { background-color: #f0f7ff; border-color: #3b82f6; }
+        .card-music:hover { background-color: #fffaf0; border-color: #f6ad55; }
+        .card-android:hover { background-color: #f0fff4; border-color: #48bb78; }
+        .card-translation:hover { background-color: #faf5ff; border-color: #9f7aea; }
+
+        .dark .card-web:hover { background-color: rgba(59, 130, 246, 0.1); }
+        .dark .card-music:hover { background-color: rgba(246, 173, 85, 0.1); }
+        .dark .card-android:hover { background-color: rgba(72, 187, 120, 0.1); }
+        .dark .card-translation:hover { background-color: rgba(159, 122, 234, 0.1); }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .icon-box {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover .icon-box {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .dark .service-card {
+            background-color: #1e293b;
+            border-color: rgba(51, 65, 85, 0.5);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active-modal {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 2rem;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .active-modal .modal-content {
+            transform: translateY(0);
+        }
+
+        .dark .modal-content {
+            background: #1e293b;
+            color: #f1f5f9;
+        }
+
+        /* עיצוב כפתור צף כחול עגול */
+        .floating-contact-btn {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            z-index: 9999;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--action-blue);
+            color: white;
+            font-size: 1.8rem;
+            border-radius: 50%;
+            box-shadow: 0 10px 25px rgba(29, 78, 216, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            animation: pulse-blue 2s infinite;
+        }
+
+        .floating-contact-btn:hover {
+            background-color: #1e40af;
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(29, 78, 216, 0.5);
+        }
+
+        @keyframes pulse-blue {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(29, 78, 216, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(29, 78, 216, 0); }
+        }
+
+        /* חלונית צור קשר חדשה */
+        #customContactModal {
+            display: none;
+            position: fixed;
+            bottom: 110px;
+            left: 40px;
+            width: 25vw;
+            min-width: 320px;
+            height: 500px;
+            background: white;
+            z-index: 10000;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .dark #customContactModal {
+            background: #1e293b;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        #customContactModal.active {
+            display: flex;
+        }
+
+        .modal-header {
+            background: var(--deep-blue);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.5rem;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        .dark .form-group input, .dark .form-group textarea {
+            background: #334155;
+            border-color: #475569;
+            color: white;
+        }
+
+        /* כפתור שליחה כחול */
+        .send-btn {
+            background: var(--action-blue);
+            color: white;
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 0.8rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .send-btn:hover {
+            background: #1e40af;
+        }
+
+        /* הודעת Toast כחולה */
+        #toast-notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--action-blue);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            font-weight: bold;
+            z-index: 20000;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #toast-notification.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* כפתור מצב לילה */
+        .theme-toggle-btn {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .dark .theme-toggle-btn {
+            background: rgba(242, 181, 11, 0.2);
+            color: #F2B50B;
+            border-color: rgba(242, 181, 11, 0.3);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--digital-yellow);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* אלמנטים של Parallax ברקע */
+        .parallax-layer {
+            position: absolute;
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        /* Navbar מרווח וקריא */
+        nav.scrolled {
+            background: rgba(26, 50, 99, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        /* עיצוב מחירון בסגנון התמונה */
+        .pricing-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .dark .pricing-card { background: #1e293b; border-color: #334155; }
+
+        .pricing-card.featured {
+            border: 2px solid var(--digital-yellow);
+            transform: scale(1.05);
+            z-index: 10;
+            box-shadow: 0 20px 40px rgba(242, 181, 11, 0.15);
+        }
+
+        .price-tag {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--digital-yellow);
+            margin: 1.5rem 0;
+        }
+
+        /* גלריית תיק עבודות */
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 2.5rem;
+            cursor: pointer;
+            background: #e2e8f0;
+            aspect-ratio: 16 / 9;
+        }
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26, 50, 99, 0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 2rem;
+        }
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        /* ============================================================
+           מסך פתיחה אנימטי (Intro Overlay)
+           ============================================================ */
+        #intro-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.4rem;
+            background: radial-gradient(1100px 650px at 72% 18%, #24457e 0%, #14275a 48%, #0a1428 100%);
+            overflow: hidden;
+            transition: opacity .6s ease, clip-path .85s cubic-bezier(.7, 0, .3, 1);
+        }
+
+        #intro-overlay.exit {
+            clip-path: inset(0 0 100% 0);
+            opacity: .3;
+            pointer-events: none;
+        }
+
+        #intro-overlay.gone { display: none; }
+
+        .intro-orb { position: absolute; border-radius: 50%; filter: blur(70px); animation: introFloat 6s ease-in-out infinite; }
+        .intro-orb-a { width: 340px; height: 340px; background: #f2b50b; opacity: .16; top: 12%; right: 12%; }
+        .intro-orb-b { width: 280px; height: 280px; background: #3b82f6; opacity: .28; bottom: 14%; left: 10%; animation-delay: 1.6s; }
+
+        @keyframes introFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-22px) scale(1.05); }
+        }
+
+        .intro-grid {
+            position: absolute; inset: 0; opacity: .12;
+            background-image: linear-gradient(rgba(255,255,255,.4) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,.4) 1px, transparent 1px);
+            background-size: 46px 46px;
+            -webkit-mask-image: radial-gradient(circle at 50% 45%, black 0%, transparent 70%);
+            mask-image: radial-gradient(circle at 50% 45%, black 0%, transparent 70%);
+        }
+
+        .intro-center { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: .9rem; text-align: center; padding: 0 1rem; }
+
+        .intro-logo-wrap { position: relative; width: 150px; height: 150px; display: grid; place-items: center; animation: introFloat 5s ease-in-out infinite; }
+
+        .intro-logo {
+            width: 112px; height: 112px; object-fit: contain; border-radius: 26px;
+            mix-blend-mode: screen;
+            filter: drop-shadow(0 14px 34px rgba(0, 0, 0, .5));
+            animation: introPop .9s cubic-bezier(.16, 1, .3, 1) both .1s;
+        }
+
+        .intro-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(242, 181, 11, .45); animation: ringPulse 2.6s ease-out infinite; }
+        .intro-ring-2 { animation-delay: 1.3s; }
+
+        @keyframes ringPulse {
+            0% { transform: scale(.72); opacity: .9; }
+            100% { transform: scale(1.35); opacity: 0; }
+        }
+
+        @keyframes introPop {
+            from { opacity: 0; transform: scale(.55) rotate(-8deg); }
+            to { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        .intro-shine { position: absolute; inset: -6px; border-radius: 30px; overflow: hidden; pointer-events: none; }
+
+        .intro-shine::after {
+            content: '';
+            position: absolute; top: -60%; bottom: -60%; width: 42%; right: -70%;
+            transform: rotate(22deg);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent);
+            animation: shineSweep 2.6s ease-in-out infinite .8s;
+        }
+
+        @keyframes shineSweep {
+            0% { right: -70%; }
+            55%, 100% { right: 135%; }
+        }
+
+        .intro-title {
+            font-size: clamp(2.4rem, 7vw, 4rem);
+            font-weight: 900; color: #fff; letter-spacing: -.02em; line-height: 1.05;
+            animation: introRise .8s cubic-bezier(.16, 1, .3, 1) both .28s;
+        }
+
+        .intro-title .intro-yellow { color: var(--digital-yellow); }
+
+        .intro-tag {
+            color: rgba(226, 232, 240, .85);
+            font-size: clamp(1rem, 2.6vw, 1.2rem); font-weight: 300;
+            animation: introRise .8s cubic-bezier(.16, 1, .3, 1) both .46s;
+        }
+
+        @keyframes introRise {
+            from { opacity: 0; transform: translateY(26px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .intro-bar {
+            width: min(260px, 60vw); height: 4px; border-radius: 999px;
+            background: rgba(255, 255, 255, .14); overflow: hidden; z-index: 2;
+        }
+
+        .intro-bar-fill {
+            height: 100%; width: 0; border-radius: inherit;
+            background: linear-gradient(90deg, #3b82f6, var(--digital-yellow));
+            transition: width .15s linear;
+        }
+
+        .intro-skip {
+            z-index: 2; margin-top: .4rem;
+            color: rgba(226, 232, 240, .75); font-weight: 700; font-size: .92rem;
+            display: inline-flex; align-items: center; gap: .45rem;
+            padding: 9px 15px; border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .16);
+            background: rgba(255, 255, 255, .06); backdrop-filter: blur(6px);
+            transition: all .25s ease; cursor: pointer;
+        }
+
+        .intro-skip:hover { color: #fff; background: rgba(242, 181, 11, .18); border-color: rgba(242, 181, 11, .4); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .intro-orb, .intro-ring, .intro-logo-wrap, .intro-logo, .intro-title, .intro-tag { animation: none !important; }
+        }
+
+        /* ============================================================
+           ספוטלייט Hero
+           ============================================================ */
+        #hero-spotlight {
+            position: absolute; inset: 0; pointer-events: none; opacity: 0;
+            background: radial-gradient(430px circle at var(--sx, 50%) var(--sy, 50%), rgba(242, 181, 11, .13), rgba(59, 130, 246, .09) 42%, transparent 66%);
+            transition: opacity .45s ease;
+        }
+
+        #hero-spotlight.on { opacity: 1; }
+
+        /* ============================================================
+           באנר הסכמה (Consent Banner)
+           ============================================================ */
+        /* לייטבוקס */
+        #lightboxModal {
+            z-index: 10001;
+        }
+        #lightboxImage {
+            max-height: 75vh;
+            max-width: 100%;
+            border-radius: 1.5rem;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* ============================================================
+           מרכז ההורדות — חיפוש, סינון ותגיות
+           ============================================================ */
+        /* ============================================================
+           מרכז ההורדות — ערכת צבעים בהירה, נקייה וחדה (קרם)
+           ============================================================ */
+        #downloads {
+            --dl-bg: #faf7f0;
+            --dl-surface: #ffffff;
+            --dl-surface-2: #f4f1e9;
+            --dl-line: rgba(15, 23, 42, 0.10);
+            --dl-line-2: rgba(15, 23, 42, 0.06);
+            --dl-heading: #0f172a;
+            --dl-body: #4b5563;
+            --dl-dim: #6b7280;
+            --dl-shadow: 0 14px 34px -20px rgba(15, 23, 42, 0.28);
+            background: var(--dl-bg);
+            color: var(--dl-body);
+        }
+
+        .dark #downloads {
+            --dl-bg: #070c16;
+            --dl-surface: #101827;
+            --dl-surface-2: #172033;
+            --dl-line: rgba(148, 163, 184, 0.22);
+            --dl-line-2: rgba(148, 163, 184, 0.10);
+            --dl-heading: #f8fafc;
+            --dl-body: #cbd5e1;
+            --dl-dim: #94a3b8;
+            --dl-shadow: 0 14px 34px -20px rgba(0, 0, 0, 0.85);
+        }
+
+        #downloads h2, #downloads h3 { color: var(--dl-heading); }
+        #downloads .dl-sub { color: var(--dl-dim); }
+
+        #downloads .dl-search-wrap i { color: var(--dl-dim); }
+        #downloads .dl-search {
+            background: var(--dl-surface);
+            border: 1px solid var(--dl-line);
+            color: var(--dl-heading);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        }
+        #downloads .dl-search::placeholder { color: var(--dl-dim); }
+        #downloads .dl-search:focus { border-color: #38bdf8; box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18); }
+
+        #downloads .dl-chip { background: var(--dl-surface); border: 1px solid var(--dl-line); color: var(--dl-body); }
+        #downloads .dl-chip:hover { border-color: var(--dl-heading); color: var(--dl-heading); }
+        #downloads .dl-chip.active { background: #0ea5e9; border-color: #0ea5e9; color: #fff; }
+        #downloads .dl-chip-divider { background: var(--dl-line); }
+
+        #downloads .dl-card {
+            background: var(--dl-surface);
+            border: 1px solid var(--dl-line-2);
+            box-shadow: 0 8px 22px -18px rgba(15, 23, 42, 0.35);
+        }
+        #downloads .dl-card:hover { border-color: rgba(14, 165, 233, 0.55); box-shadow: 0 20px 38px -24px rgba(15, 23, 42, 0.45); }
+        #downloads .dl-card-title { color: var(--dl-heading); font-size: 1.05rem; font-weight: 800; }
+        #downloads .dl-card-desc { color: var(--dl-body); font-size: 0.875rem; line-height: 1.6; }
+        #downloads .dl-card-link { color: #0284c7; font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.35rem; }
+        .dark #downloads .dl-card-link { color: #38bdf8; }
+        #downloads .dl-card-ext { background: var(--dl-surface-2); border: 1px solid var(--dl-line); color: var(--dl-heading); padding: 0.5rem 0.9rem; border-radius: 0.75rem; font-weight: 700; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 0.35rem; }
+        #downloads .dl-card-ext:hover { border-color: var(--dl-heading); }
+
+        #downloads .dl-icon-ring { background: #fff; box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.4), inset 0 0 0 1px rgba(15, 23, 42, 0.06); }
+
+        #downloads .dl-cat-line { background: linear-gradient(90deg, transparent, var(--dl-line), transparent); }
+        #downloads .dl-cat-badge { background: rgba(14, 165, 233, 0.10); border-color: rgba(14, 165, 233, 0.28); color: #0369a1; }
+        .dark #downloads .dl-cat-badge { background: rgba(14, 165, 233, 0.14); border-color: rgba(14, 165, 233, 0.4); color: #7dd3fc; }
+
+        #downloads .dl-divider-line { background: linear-gradient(90deg, transparent, var(--dl-line), transparent); }
+        #downloads .dl-divider-badge { background: var(--dl-surface); border: 1px solid var(--dl-line); color: var(--dl-body); }
+        #downloads .dl-divider-badge i { color: #0284c7; }
+        .dark #downloads .dl-divider-badge i { color: #38bdf8; }
+
+        #downloads .dl-count { text-align: center; color: var(--dl-dim); font-size: 0.875rem; margin-top: 2.5rem; }
+        #downloads .dl-count + .dl-count { margin-top: 0.6rem; }
+
+        /* כפתור הצגת שאר התוכנות והכלים */
+        .dl-more-wrap { display: flex; justify-content: center; margin-top: 2.75rem; }
+        .dl-more-btn {
+            display: inline-flex; align-items: center; gap: 0.65rem;
+            background: var(--dl-surface); border: 1px solid var(--dl-line); color: var(--dl-heading);
+            font-weight: 800; font-size: 1rem; padding: 0.95rem 2rem; border-radius: 9999px;
+            cursor: pointer; box-shadow: var(--dl-shadow); transition: all 0.25s ease;
+        }
+        .dl-more-btn:hover { transform: translateY(-2px); border-color: rgba(14, 165, 233, 0.5); color: #0284c7; }
+        .dl-more-btn i { transition: transform 0.3s ease; }
+        .dl-more-btn.is-open i { transform: rotate(180deg); }
+        .dl-more-count { background: rgba(14, 165, 233, 0.12); color: #0369a1; border-radius: 9999px; font-size: 0.78rem; font-weight: 800; padding: 0.15rem 0.6rem; }
+        .dark .dl-more-count { background: rgba(14, 165, 233, 0.18); color: #7dd3fc; }
+        #dl-more[hidden] { display: none !important; }
+
+        /* כרטיסי תוכנות הדגל — אייקון בלבד, בלי צילומי מסך */
+        .dl-hero-card {
+            position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+            gap: 0.9rem; background: var(--dl-surface); border: 1px solid var(--dl-line-2);
+            border-radius: 2rem; padding: 2.5rem 1.75rem 1.75rem; box-shadow: var(--dl-shadow);
+            overflow: hidden; transition: box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .dl-hero-card:hover { border-color: rgba(14, 165, 233, 0.45); box-shadow: 0 26px 48px -26px rgba(15, 23, 42, 0.5); }
+        .dl-hero-badge { position: absolute; top: 0; left: 0; color: #fff; font-size: 0.72rem; font-weight: 800; padding: 0.45rem 1.15rem; border-radius: 0 0 1rem 0; }
+        .dl-hero-icon { width: 6.5rem; height: 6.5rem; border-radius: 9999px; overflow: hidden; background: #fff; box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.5); flex-shrink: 0; }
+        .dl-hero-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .dl-hero-card h3 { font-size: 1.6rem; font-weight: 900; margin: 0; }
+        .dl-hero-card > p { color: var(--dl-body); font-size: 0.95rem; line-height: 1.7; margin: 0; max-width: 36ch; }
+        .dl-hero-actions { width: 100%; margin-top: 0.35rem; }
+
+        /* כפתורים במרכז ההורדות */
+        .dl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; font-weight: 700; padding: 0.8rem 1.2rem; border-radius: 1rem; font-size: 0.95rem; transition: all 0.2s ease; cursor: pointer; }
+        .dl-btn-primary { background: #0891b2; color: #fff; }
+        .dl-btn-primary:hover { background: #06b6d4; transform: translateY(-1px); }
+        .dl-btn-emerald { background: #059669; color: #fff; }
+        .dl-btn-emerald:hover { background: #10b981; transform: translateY(-1px); }
+        .dl-btn-ghost { background: var(--dl-surface-2); border: 1px solid var(--dl-line); color: var(--dl-heading); }
+        .dl-btn-ghost:hover { border-color: var(--dl-heading); }
+        .dl-btn-emerald-ghost { background: transparent; border: 1px solid rgba(5, 150, 105, 0.45); color: #047857; }
+        .dl-btn-emerald-ghost:hover { background: rgba(16, 185, 129, 0.1); border-color: #059669; }
+        .dark .dl-btn-emerald-ghost { color: #34d399; }
+
+        .dl-search-wrap {
+            max-width: 640px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .dl-search-wrap i {
+            position: absolute;
+            top: 50%;
+            right: 1.25rem;
+            transform: translateY(-50%);
+            color: #64748b;
+            pointer-events: none;
+        }
+
+        .dl-search {
+            width: 100%;
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid #334155;
+            border-radius: 1.25rem;
+            padding: 1rem 3.25rem 1rem 1.25rem;
+            color: #f1f5f9;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .dl-search::placeholder { color: #64748b; }
+
+        .dl-search:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+        }
+
+        .dl-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .dl-chip {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid #334155;
+            color: #cbd5e1;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .dl-chip:hover { border-color: #64748b; color: #fff; transform: translateY(-1px); }
+
+        .dl-chip.active {
+            background: #0ea5e9;
+            border-color: #0ea5e9;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+        }
+
+        .dl-chip-divider {
+            width: 1px;
+            align-self: stretch;
+            background: #334155;
+            margin: 0 0.5rem;
+        }
+
+        /* כרטיס קטן ברשימה */
+        .dl-card {
+            background: rgba(51, 65, 85, 0.72);
+            border: 1px solid #4b5b74;
+            border-radius: 1.5rem;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        /* תיאור אחיד — מקסימום 3 שורות בכל כרטיס לסידור אחיד */
+        .dl-card > p {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 4.25rem;
+        }
+
+        /* כותרות קטגוריה ברשימת הכלים — נמתחות על כל רוחב השורה בלי שטח מת */
+        .dl-cat-head {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            grid-column: 1 / -1;
+            margin: 1.5rem 0 0.15rem;
+        }
+        .dl-cat-head:first-child { margin-top: 0.15rem; }
+        .dl-cat-head.is-hidden { display: none; }
+        .dl-cat-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.45), transparent);
+        }
+        .dl-cat-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(14, 165, 233, 0.14);
+            border: 1px solid rgba(14, 165, 233, 0.4);
+            color: #7dd3fc;
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 0.4rem 1.1rem;
+            border-radius: 9999px;
+            white-space: nowrap;
+        }
+
+        .dl-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #0ea5e9, #6366f1);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .dl-card:hover {
+            border-color: #38bdf8;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(2, 8, 23, 0.5);
+        }
+
+        .dl-card:hover::before { opacity: 1; }
+
+        /* תחושת לחיצה פיזית — כרטיסי מרכז ההורדות (כולל כרטיסי הדגל) */
+        .dl-card-item {
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.3s ease;
+        }
+        .dl-card-item:hover {
+            transform: translateY(-3px) scale(1.01);
+        }
+        .dl-card-item:active {
+            transform: translateY(1px) scale(0.97);
+            box-shadow: 0 2px 8px rgba(2, 8, 23, 0.45);
+            filter: brightness(1.12);
+        }
+
+        .dl-card.is-hidden { display: none; }
+
+        /* השלמת שורה: הכרטיס האחרון בכל קטגוריה ממלא את שארית השורה — בלי שטח מת */
+        .dl-card.dl-fill-row { grid-column: span 2; }
+        @media (max-width: 640px) {
+            .dl-card.dl-fill-row { grid-column: auto; }
+        }
+        @media (min-width: 641px) and (max-width: 1023px) {
+            .dl-card.dl-fill-row { grid-column: span 2; }   /* טאבלט: 2 עמודות → שורה מלאה */
+        }
+
+        .dl-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .dl-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.25rem 0.65rem;
+            border-radius: 9999px;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+
+        .dl-tag-type   { background: rgba(14, 165, 233, 0.10); color: #0369a1; border-color: rgba(14, 165, 233, 0.28); }
+        .dark .dl-tag-type   { background: rgba(14, 165, 233, 0.12); color: #7dd3fc; border-color: rgba(14, 165, 233, 0.35); }
+        .dl-tag-free   { background: rgba(16, 185, 129, 0.12); color: #047857; border-color: rgba(16, 185, 129, 0.30); }
+        .dark .dl-tag-free   { background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+        .dl-tag-paid   { background: rgba(244, 63, 94, 0.10);  color: #be123c; border-color: rgba(244, 63, 94, 0.28); }
+        .dark .dl-tag-paid   { background: rgba(244, 63, 94, 0.12);  color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
+        .dl-tag-partial{ background: rgba(245, 158, 11, 0.14); color: #b45309; border-color: rgba(245, 158, 11, 0.32); }
+        .dark .dl-tag-partial{ background: rgba(245, 158, 11, 0.12); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+        .dl-tag-neutral{ background: rgba(100, 116, 139, 0.10); color: #475569; border-color: rgba(100, 116, 139, 0.28); }
+        .dark .dl-tag-neutral{ background: rgba(100, 116, 139, 0.15); color: #cbd5e1; border-color: rgba(100, 116, 139, 0.4); }
+
+        /* תגיות בתוך המודאל — ניגודיות תקינה גם על רקע בהיר */
+        #dlItemTags .dl-tag-type   { color: #0369a1; }
+        #dlItemTags .dl-tag-free   { color: #047857; }
+        #dlItemTags .dl-tag-paid   { color: #be123c; }
+        #dlItemTags .dl-tag-partial{ color: #b45309; }
+        #dlItemTags .dl-tag-neutral{ color: #475569; background: rgba(100, 116, 139, 0.12); }
+        .dark #dlItemTags .dl-tag-type   { color: #7dd3fc; }
+        .dark #dlItemTags .dl-tag-free   { color: #6ee7b7; }
+        .dark #dlItemTags .dl-tag-paid   { color: #fda4af; }
+        .dark #dlItemTags .dl-tag-partial{ color: #fcd34d; }
+        .dark #dlItemTags .dl-tag-neutral{ color: #cbd5e1; background: rgba(100, 116, 139, 0.15); }
+
+        /* אנימציית כניסה משלימה לכרטיסים שנחשפים אחרי סינון */
+        .dl-card { opacity: 1; }
+
+        /* גלריית צילומי מסך בכרטיס */
+        .dl-gallery {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .dl-gallery::-webkit-scrollbar { display: none; }
+
+        .dl-gallery img {
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .dl-gal-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 9999px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            z-index: 10;
+            backdrop-filter: blur(4px);
+        }
+
+        .dl-gal-btn:hover { background: rgba(15, 23, 42, 0.95); border-color: #38bdf8; color: #38bdf8; }
+
+        .dl-gal-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 9999px;
+            background: rgba(148, 163, 184, 0.45);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .dl-gal-dot.active {
+            background: #38bdf8;
+            width: 1.25rem;
+        }
+
+        #rofesd-modal-gallery img { cursor: zoom-in; }
+
+        /* אייקון עגול עם תמונה לכרטיסים במרכז ההורדות */
+        .dl-icon-sm { width: 3.5rem; height: 3.5rem; }
+        .dl-icon-lg { width: 6rem; height: 6rem; }
+        .dl-icon-ring {
+            background: #f8fafc;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 6px 16px -4px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(15,23,42,0.08);
+        }
+        .dl-icon-ring img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 9999px;
+        }
+        .dl-icon-ring-blue    { border: 3px solid #3b82f6; }
+        .dl-icon-ring-cyan    { border: 3px solid #06b6d4; }
+        .dl-icon-ring-emerald { border: 3px solid #10b981; }
+        .dl-icon-ring-yellow  { border: 3px solid #facc15; }
+        .dl-icon-ring-rose    { border: 3px solid #fb7185; }
+        .dl-icon-ring-violet  { border: 3px solid #8b5cf6; }
+
+        /* לייטבוקס גלריית RofeSD — תמונה בגודל מלא */
+        #dlZoomLightbox .modal-content {
+            background: rgba(15, 23, 42, 0.95);
+            max-width: min(96vw, 1500px);
+            padding: 1rem;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+        }
+
+        #dlZoomImg {
+            /* תמונה בגודל מלא — מנצלת כמעט את כל המסך */
+            max-height: 92vh;
+            max-width: 94vw;
+            width: auto;
+            height: auto;
+            border-radius: 1rem;
+            object-fit: contain;
+            user-select: none;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .rofesd-lb-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 9999px;
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            z-index: 10;
+        }
+
+        .rofesd-lb-btn:hover { background: #0ea5e9; border-color: #0ea5e9; color: #fff; }
+
+        /* ============================================================
+           מרכז ההורדות — מפריד בין תוכנות הדגל לכל השאר
+           ============================================================ */
+        .dl-divider {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            max-width: 6xl;
+            margin: 0 auto;
+        }
+
+        .dl-divider-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.35), transparent);
+        }
+
+        .dl-divider-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            color: #cbd5e1;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.5rem 1.1rem;
+            border-radius: 9999px;
+            white-space: nowrap;
+        }
+
+        .dl-divider-badge i { color: #38bdf8; }
+
+        /* צעדי מדריך בתוך מודאל */
+        .dl-step {
+            display: flex;
+            gap: 0.9rem;
+            align-items: flex-start;
+        }
+
+        .dl-step-num {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 9999px;
+            background: #0d9488;
+            color: #fff;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+        }
+
+        /* גלריה בתוך מודאל */
+        .dl-modal-gallery {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .dl-modal-gallery::-webkit-scrollbar { display: none; }
+
+        .dl-modal-gallery img { user-select: none; -webkit-user-drag: none; }
+
+        /* ============================================================
+           שירותי קהילה — פורום וצ'אט "הערוץ"
+           ============================================================ */
+        .card-forum:hover { background-color: #eef4ff; border-color: var(--deep-blue); }
+        .card-channel:hover { background-color: #fffbf0; border-color: var(--digital-yellow); }
+        .dark .card-forum:hover { background-color: rgba(26, 50, 99, 0.4); }
+        .dark .card-channel:hover { background-color: rgba(242, 181, 11, 0.08); }
+
+        /* ============================================================
+           אפליקציות — פס אייקונים בעמוד הבית ועמוד האפליקציות
+           ============================================================ */
+        .apps-strip {
+            max-width: 72rem;
+            margin: 2.75rem auto 0;
+            background: var(--dl-surface);
+            border: 1px solid var(--dl-line);
+            border-radius: 2rem;
+            padding: 1.6rem 1.5rem;
+            box-shadow: var(--dl-shadow);
+        }
+        .apps-strip-head {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 1rem; flex-wrap: wrap; margin-bottom: 1.1rem;
+        }
+        .apps-strip-head h3 {
+            font-size: 1.25rem; font-weight: 900; margin: 0;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+        .apps-strip-head h3 i { color: #0ea5e9; }
+        .apps-strip-head p { margin: 0.3rem 0 0; color: var(--dl-dim); font-size: 0.88rem; }
+        .apps-strip-all {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            background: #0ea5e9; color: #fff; font-weight: 800; font-size: 0.9rem;
+            padding: 0.65rem 1.2rem; border-radius: 9999px; white-space: nowrap;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .apps-strip-all:hover { background: #0284c7; transform: translateY(-1px); }
+        .apps-strip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 0.75rem; }
+        .apps-tile {
+            display: flex; flex-direction: column; align-items: center; gap: 0.55rem;
+            padding: 0.9rem 0.4rem; border-radius: 1.25rem; border: 1px solid transparent;
+            text-align: center;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+        .apps-tile:hover { background: var(--dl-surface-2); border-color: var(--dl-line); transform: translateY(-3px); }
+        .apps-tile img { width: 3.5rem; height: 3.5rem; border-radius: 1rem; object-fit: cover; box-shadow: 0 8px 18px -10px rgba(15, 23, 42, 0.6); }
+        .apps-tile .apps-tile-fallback { width: 3.5rem; height: 3.5rem; border-radius: 1rem; display: grid; place-items: center; background: #0ea5e9; color: #fff; font-size: 1.35rem; }
+        .apps-tile .apps-tile-label { font-size: 0.78rem; font-weight: 700; color: var(--dl-heading); line-height: 1.3; }
+        .dl-icon-ring-teal { border: 3px solid #0f766e; }
+
+        /* ============================================================
+           עמוד האפליקציות (apps.html)
+           ============================================================ */
+        .apps-topbar {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+            color: #0f172a;
+        }
+        .dark .apps-topbar { background: rgba(7, 12, 22, 0.94); border-bottom-color: rgba(148, 163, 184, 0.18); color: #f8fafc; }
+        .apps-topbar-brand { color: inherit; }
+        .apps-topbar-link {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            background: rgba(15, 23, 42, 0.06); border: 1px solid rgba(15, 23, 42, 0.10);
+            color: inherit; font-weight: 700; font-size: 0.85rem;
+            padding: 0.5rem 0.9rem; border-radius: 9999px;
+            transition: background 0.2s ease, border-color 0.2s ease; cursor: pointer;
+        }
+        .apps-topbar-link:hover { background: rgba(15, 23, 42, 0.12); }
+        .dark .apps-topbar-link { background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.24); }
+        .dark .apps-topbar-link:hover { background: rgba(148, 163, 184, 0.24); }
+        .apps-page-main { padding: 3.5rem 0 4rem; }
+        .apps-page-eyebrow {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            background: rgba(14, 165, 233, 0.12); border: 1px solid rgba(14, 165, 233, 0.3);
+            color: #0369a1; font-weight: 800; font-size: 0.8rem;
+            padding: 0.35rem 1rem; border-radius: 9999px;
+        }
+        .dark .apps-page-eyebrow { background: rgba(14, 165, 233, 0.16); border-color: rgba(56, 189, 248, 0.4); color: #7dd3fc; }
+        .apps-page-title {
+            font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 900;
+            color: #0f172a; margin: 0.9rem 0 0.6rem;
+        }
+        .dark .apps-page-title { color: #f8fafc; }
+        .apps-page-footer { padding: 1.75rem 0; border-top: 1px solid rgba(15, 23, 42, 0.08); color: #64748b; }
+        .dark .apps-page-footer { border-top-color: rgba(148, 163, 184, 0.18); color: #94a3b8; }
+        /* בעמוד האפליקציות התיאור מוצג במלואו, בלי חיתוך לשלוש שורות */
+        #downloads .apps-full-desc { display: block; -webkit-line-clamp: unset; overflow: visible; min-height: 0; }
