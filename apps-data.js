@@ -1,6 +1,63 @@
 /* נתוני מרכז ההורדות והאפליקציות — מקור משותף לעמוד הבית ולעמוד האפליקציות */
 var SOFTWARES = [
     {
+        name: 'מכשירוט',
+        type: 'software',
+        price: 'free',
+        flag: true,
+        badge: { text: 'תוכנת דגל', class: 'bg-cyan-600' },
+        desc: 'תוכנת Windows מקצועית לניהול ותחזוקת מכשירי Android, שמרכזת במקום אחד מאות פעולות וכלי ADB בממשק נוח ומסודר.',
+        tags: ['אנדרואיד', 'ADB', 'Root', 'שיתוף מסך', 'MDM'],
+        icon: 'fa-gears',
+        iconImg: 'icon-makhshirut.png',
+        color: 'cyan',
+        gallery: ['makhshirut-shot-1.png', 'makhshirut-shot-2.png', 'makhshirut-shot-3.png'],
+        video: 'makhshirut-demo.mp4',
+        guide: [
+            { type: 'p', text: 'מכשירוט היא תוכנת Windows מקצועית לניהול ותחזוקת מכשירי Android, שמרכזת במקום אחד מאות פעולות וכלי ADB בממשק נוח ומסודר.' },
+            { type: 'p', text: 'בין היתר היא כוללת 400+ פקודות ADB, כלי Root, ניהול ומחיקת אפליקציות מערכת, התקנה מרובה של אפליקציות, מידע ואבחון סוללה, סריקת מכשיר, שיתוף מסך בזמן אמת, פעולות MDM וצ\'אט AI.' },
+            { type: 'p', text: 'התוכנה מיועדת במיוחד למפתחים, טכנאים ומשתמשים מתקדמים, ומטרתה להפוך פעולות Android מורכבות לפשוטות ומהירות יותר.' },
+            { type: 'p', text: '<strong>הפונקציות המרכזיות:</strong>' },
+            { type: 'p', text: '• 400+ פקודות ADB · כלי Root · ניהול והסרת אפליקציות · התקנה מרובה של APK-ים · זיהוי מכשיר אוטומטי · שיתוף מסך בזמן אמת · סריקה מתקדמת ואבחון סוללה · פעולות MDM מתקדמות (אייבלוק וקיידרואיד) · פעולות Bluetooth · צ\'אט AI · הגדרות מתקדמות' }
+        ],
+        downloads: [
+            { label: 'הורדה חינם', action: 'downloadMakhshirut()', icon: 'fa-download' }
+        ]
+    },
+    {
+        name: 'RofeSD',
+        type: 'app',
+        price: 'partial',
+        flag: true,
+        badge: { text: 'חדש!', class: 'bg-emerald-600' },
+        desc: 'אפליקציה פשוטה וחינמית לשחזור מידע מכרטיסי זיכרון שדורשים פרמוט או שאינם נפתחים.',
+        tags: ['אנדרואיד', 'שחזור מידע', 'כרטיס זיכרון', 'אופליין'],
+        icon: 'fa-microchip',
+        iconImg: 'icon-rofesd.png',
+        color: 'emerald',
+        gallery: ['rofesd-shot-1.png', 'rofesd-shot-2.png', 'rofesd-shot-3.png', 'rofesd-shot-4.png'],
+        guide: [
+            { type: 'p', text: '<strong>כרטיס הזיכרון דורש פרמוט? לא נפתח?</strong><br>לפני שמוותרים על הקבצים, כדאי לנסות לשחזר אותם.' },
+            { type: 'p', text: 'כלים כמו R-Studio מאפשרים שחזור מידע, אך הגרסה החינמית מוגבלת מאוד. קיימים גם מדריכים לשחזור, אך התהליך עלול להיות ארוך ומורכב, ובפרט באנדרואיד.' },
+            { type: 'p', text: 'לכן בניתי את RofeSD — אפליקציה פשוטה וחינמית לשחזור מידע מכרטיסי זיכרון.' },
+            { type: 'p', text: '<strong>מה האפליקציה מאפשרת?</strong>' },
+            { type: 'steps', steps: [
+                { n: '◆', title: 'סריקת כרטיסים הדורשים פרמוט', lines: [] },
+                { n: '◆', title: 'חילוץ הקבצים לאחר הסריקה', lines: [] },
+                { n: '◆', title: 'עבודה מלאה ללא חיבור לאינטרנט', lines: [] },
+                { n: '◆', title: 'תמיכה במכשירים עם ובלי Root', lines: [] },
+                { n: '◆', title: 'גודל של פחות מ־1MB', lines: [] }
+            ] },
+            { type: 'p', text: 'במכשיר ללא Root יש להשתמש בקורא כרטיסים או במתאם מתאים. במכשיר עם Root ניתן לחבר את הכרטיס ישירות.' },
+            { type: 'p', text: 'האפליקציה מיועדת גם למקרים שבהם הכרטיס אינו נפתח במחשב או לאחר איפוס הכרטיס.' },
+            { type: 'p', text: 'הגרסה החינמית מוגבלת לחילוץ של עד 3GB. ניתן לרכוש אצלי גרסה מלאה ללא מגבלת חילוץ.' }
+        ],
+        downloads: [
+            { label: 'הורדה חינם', action: 'downloadRofeSD()', icon: 'fa-download' },
+            { label: 'לרכישת הגרסה המלאה', url: 'https://mail.google.com/mail/u/0/?fs=1&to=0556798858b@gmail.com&tf=cm', icon: 'fa-envelope' }
+        ]
+    },
+    {
         name: 'מדריך העסקים - נקודות עניין ללא אינטרנט!',
         type: 'app',
         price: 'free',
@@ -22,7 +79,14 @@ var SOFTWARES = [
         icon: 'fa-toolbox',
         iconImg: 'icon-androidtool.png',
         color: 'blue',
-        details: true
+        details: true,
+        guide: [
+            { type: 'p', text: 'שלום חברים, במשך הרבה זמן פיתחתי תוכנה שתעזור לנו בתור מפתחי אנדרואיד במקום לשאוב ידני בלחיצת כפתור.' },
+            { type: 'p', text: 'כל הפרויקטים שלי היו חינמיים לגמרי אבל בגלל שזה ברמה אחרת אני צריך לכסות את העלויות הגבוהות אז אני לוקח תשלום סמלי.' }
+        ],
+        downloads: [
+            { label: 'לפרטים נוספים והצעת מחיר', url: 'https://mail.google.com/mail/?view=cm&fs=1&to=0556798858b@gmail.com', icon: 'fa-envelope' }
+        ]
     },
     {
         name: 'גוגל טרנסלייט ללא אינטרנט',

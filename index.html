@@ -20,7 +20,7 @@
     </script>
     <!-- FontAwesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css?v=20261210">
+    <link rel="stylesheet" href="styles.css?v=20261216">
 </head>
 
 <body class="text-slate-800 leading-relaxed overflow-x-hidden">
@@ -409,28 +409,7 @@
         <div class="max-w-7xl mx-auto px-6 relative z-10">
             <div class="reveal text-center mb-12">
                 <h2 class="text-3xl md:text-4xl font-black mb-4">מרכז ההורדות</h2>
-                <p class="dl-sub">כלים שפיתחתי — תוכנות, אפליקציות וסקריפטים. חפשו וסננו לפי סוג או מחיר.</p>
-            </div>
-
-            <!-- שדה חיפוש -->
-            <div class="dl-search-wrap reveal mb-6">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="dl-search" class="dl-search" placeholder="חפשו פריט לפי שם, תיאור או תגית..." oninput="applyDlFilters()">
-            </div>
-
-            <!-- סינון לפי סוג ומחיר -->
-            <div class="dl-filters reveal mb-14">
-                <button class="dl-chip active" data-filter-type="all"><i class="fa-solid fa-layer-group"></i> הכל</button>
-                <button class="dl-chip" data-filter-type="software"><i class="fa-solid fa-gears"></i> תוכנה</button>
-                <button class="dl-chip" data-filter-type="site"><i class="fa-solid fa-globe"></i> אתר</button>
-                <button class="dl-chip" data-filter-type="app"><i class="fa-solid fa-mobile-screen"></i> אפליקציה</button>
-                <button class="dl-chip" data-filter-type="script"><i class="fa-solid fa-code"></i> סקריפט</button>
-                <button class="dl-chip" data-filter-type="extension"><i class="fa-solid fa-puzzle-piece"></i> תוסף</button>
-                <span class="dl-chip-divider"></span>
-                <button class="dl-chip active" data-filter-price="all"><i class="fa-solid fa-tags"></i> הכל</button>
-                <button class="dl-chip" data-filter-price="free"><i class="fa-solid fa-gift"></i> חינם</button>
-                <button class="dl-chip" data-filter-price="partial"><i class="fa-solid fa-coins"></i> חינם חלקי</button>
-                <button class="dl-chip" data-filter-price="paid"><i class="fa-solid fa-credit-card"></i> תשלום</button>
+                <p class="dl-sub">התוכנות והאפליקציות המובילות שלי — ולכל שאר התוכנות, האפליקציות והתוספים כנסו למרכז ההורדות המלא.</p>
             </div>
 
             <!-- התוכנות המרכזיות -->
@@ -502,28 +481,13 @@
                 </article>
             </div>
 
-            <!-- כפתור הצגת שאר התוכנות והכלים -->
+            <!-- כפתור פתיחת מרכז ההורדות המלא בדף חדש -->
             <div class="dl-more-wrap reveal">
-                <button id="dlMoreToggle" class="dl-more-btn" onclick="toggleDlMore()" aria-expanded="false" aria-controls="dl-more">
-                    <i class="fa-solid fa-chevron-down"></i>
+                <a id="dlMoreLink" class="dl-more-btn" href="downloads.html">
+                    <i class="fa-solid fa-arrow-left"></i>
                     <span id="dlMoreLabel">הצג עוד תוכנות וכלים</span>
-                    <span id="dlMoreCount" class="dl-more-count"></span>
-                </button>
-            </div>
-
-            <!-- שאר התוכנות והכלים — מוסתרים כברירת מחדל, נחשפים בלחיצה -->
-            <div id="dl-more" hidden>
-                <div class="dl-divider reveal my-12">
-                    <div class="dl-divider-line"></div>
-                    <span class="dl-divider-badge"><i class="fa-solid fa-layer-group"></i> כל התוכנות והכלים</span>
-                    <div class="dl-divider-line"></div>
-                </div>
-
-                <!-- הפריטים — נשלפים אוטומטית מהרשימה בסקריפט בתחתית העמוד (מערך SOFTWARES) -->
-                <div id="dl-small-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto"></div>
-
-                <p class="dl-count"><span id="dl-count">0</span> פריטים בתצוגה</p>
-                <p id="dl-empty" style="display:none" class="dl-count">לא נמצאו פריטים מתאימים לחיפוש או לסינון.</p>
+                    <span id="dlMoreCount" class="dl-more-count">+10</span>
+                </a>
             </div>
         </div>
     </section>
@@ -712,29 +676,6 @@
         </div>
     </div>
 
-    <!-- מודאל כללי לפריטים ברשימה — מדריך, גלריה וקישורים -->
-    <div id="dlItemModal" class="modal">
-        <div class="modal-content" style="max-width:720px; max-height:85vh; overflow-y:auto;">
-            <button onclick="closeDlItemModal()" class="absolute top-4 left-4 text-slate-400 hover:text-slate-600 text-2xl transition-colors">
-                <i class="fa-solid fa-times"></i>
-            </button>
-            <div class="mx-auto mb-6 w-fit" id="dlItemIcon"></div>
-            <h3 class="text-2xl md:text-3xl font-black mb-2 text-slate-900 dark:text-white" id="dlItemTitle"></h3>
-            <div class="flex justify-center mb-6"><div class="dl-tags justify-center" id="dlItemTags"></div></div>
-            <div id="dlItemGalleryWrap" style="display:none" class="relative w-full h-64 mb-6">
-                <div id="dlItemGallery" class="dl-modal-gallery w-full h-64 rounded-2xl overflow-hidden border border-slate-600 bg-slate-900 flex overflow-x-auto snap-x snap-mandatory"></div>
-                <button id="dlItemGalPrev" class="dl-gal-btn right-2" style="display:none" aria-label="תמונה קודמת"><i class="fa-solid fa-chevron-right"></i></button>
-                <button id="dlItemGalNext" class="dl-gal-btn left-2" style="display:none" aria-label="תמונה הבאה"><i class="fa-solid fa-chevron-left"></i></button>
-                <span class="absolute top-2 left-2 z-10 bg-slate-900/85 text-slate-200 text-[10px] font-bold px-2.5 py-1 rounded-lg pointer-events-none border border-slate-600/60">
-                    <i class="fa-solid fa-magnifying-glass-plus ml-1"></i> לחצו להגדלה
-                </span>
-                <div id="dlItemGalDots" class="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10"></div>
-            </div>
-            <div class="text-right text-slate-600 dark:text-slate-300 leading-relaxed mb-6" id="dlItemBody"></div>
-            <div class="flex flex-col sm:flex-row gap-3 justify-center" id="dlItemActions"></div>
-        </div>
-    </div>
-
     <!-- לייטבוקס הגדלה לגלריית המודאל הכללי -->
     <div id="dlZoomLightbox" class="modal" onclick="closeDlZoom(event)">
         <div class="modal-content relative" onclick="event.stopPropagation()">
@@ -806,7 +747,7 @@
         <i class="fa-solid fa-comment-dots"></i>
     </button>
 
-    <script src="apps-data.js?v=20261210"></script>
+    <script src="apps-data.js?v=20261216"></script>
     <script>
         /* ============================================================
            מנהל מסך הפתיחה (Intro) — פעם אחת בכל סשן
@@ -1230,278 +1171,18 @@
             if (event.target == document.getElementById('proModal')) closeModal();
             if (event.target == document.getElementById('androidToolModal')) closeAndroidToolModal();
             if (event.target == document.getElementById('rofesdModal')) closeRofeSDModal();
-            if (event.target == document.getElementById('dlItemModal')) closeDlItemModal();
         }
 
         /* ============================================================
-           מרכז ההורדות — רשימת הפריטים, חיפוש וסינון
-           להוספת תוכנה חדשה: העתיקו אובייקט ומלאו את השדות.
+           מרכז ההורדות — קישור לעמוד מרכז ההורדות המלא
            ============================================================ */
-        var DL_TYPE_LABEL = { software: 'תוכנה', site: 'אתר', app: 'אפליקציה', script: 'סקריפט', extension: 'תוסף' };
-        var DL_PRICE_LABEL = { free: 'חינם', partial: 'חינם חלקי', paid: 'תשלום' };
-        var DL_TYPE_ICON = { software: 'fa-gears', site: 'fa-globe', app: 'fa-mobile-screen', script: 'fa-code', extension: 'fa-puzzle-piece' };
-        var DL_PRICE_ICON = { free: 'fa-gift', partial: 'fa-coins', paid: 'fa-credit-card' };
-
-
-        var dlFilterType = 'all';
-        var dlFilterPrice = 'all';
-
-        function dlEscape(s) {
-            return String(s).replace(/[&<>"']/g, function (c) {
-                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-            });
-        }
-
-        function dlIconHtml(sw, sizeClass) {
-            if (sw.iconImg) {
-                return '<div class="dl-icon-ring ' + sizeClass + ' dl-icon-ring-' + (sw.color || 'blue') + '"><img src="' + dlEscape(sw.iconImg) + '" alt="' + dlEscape(sw.name) + '" draggable="false"></div>';
-            }
-            var colorMap = {
-                blue:    { icon: 'bg-blue-600',    iconText: 'text-white' },
-                cyan:    { icon: 'bg-cyan-600',    iconText: 'text-white' },
-                emerald: { icon: 'bg-emerald-600', iconText: 'text-white' },
-                yellow:  { icon: 'bg-yellow-500',  iconText: 'text-slate-900' },
-                rose:    { icon: 'bg-rose-600',    iconText: 'text-white' },
-                violet:  { icon: 'bg-violet-600',  iconText: 'text-white' }
-            };
-            var c = colorMap[sw.color] || colorMap.blue;
-            var size = sizeClass.indexOf('dl-icon-lg') !== -1 ? 'w-20 h-20 rounded-2xl text-4xl' : 'w-11 h-11 rounded-xl text-lg';
-            return '<div class="' + size + ' ' + c.icon + ' ' + c.iconText + ' flex items-center justify-center shadow-lg shrink-0"><i class="fa-solid ' + sw.icon + '"></i></div>';
-        }
-
-        /* סדר הקטגוריות ברשימה + כותרותיהן */
-        var DL_TYPE_ORDER = ['software', 'app', 'extension', 'site', 'script'];
-        var DL_TYPE_HEAD = {
-            software:  { label: 'תוכנות',      icon: 'fa-gears' },
-            app:       { label: 'אפליקציות',   icon: 'fa-mobile-screen' },
-            extension: { label: 'תוספים',      icon: 'fa-puzzle-piece' },
-            site:      { label: 'אתרים',       icon: 'fa-globe' },
-            script:    { label: 'סקריפטים',    icon: 'fa-code' }
-        };
-
-        /* ============================================================
-           מרכז ההורדות — מצב מצומצם (ברירת מחדל): רק תוכנות הדגל
-           ============================================================ */
-        var dlMoreOpen = false;
-
-        function setDlMore(open) {
-            var wrap = document.getElementById('dl-more');
-            var btn = document.getElementById('dlMoreToggle');
-            if (!wrap) return;
-            dlMoreOpen = !!open;
-            wrap.hidden = !dlMoreOpen;
-            if (btn) {
-                btn.classList.toggle('is-open', dlMoreOpen);
-                btn.setAttribute('aria-expanded', dlMoreOpen ? 'true' : 'false');
-            }
-            var lbl = document.getElementById('dlMoreLabel');
-            if (lbl) lbl.textContent = dlMoreOpen ? 'הצג פחות' : 'הצג עוד תוכנות וכלים';
-            // אחרי ההרחבה צריך לחשב מחדש את מספר העמודות והשלמת השורות
-            if (window.dlFillRows) requestAnimationFrame(window.dlFillRows);
-        }
-
-        function toggleDlMore() { setDlMore(!dlMoreOpen); }
-
-        function renderDlSmallCards() {
-            var grid = document.getElementById('dl-small-grid');
-            if (!grid) return;
-            var moreCount = document.getElementById('dlMoreCount');
-            if (moreCount) moreCount.textContent = '+' + SOFTWARES.length;
-            // מיון לפי סדר הקטגוריות, ובתוך קטגוריה — לפי הסדר המקורי
-            var orderIdx = {};
-            DL_TYPE_ORDER.forEach(function (t, j) { orderIdx[t] = j; });
-            var items = SOFTWARES.map(function (sw, i) { return { sw: sw, i: i }; })
-                .sort(function (a, b) {
-                    var d = (orderIdx[a.sw.type] !== undefined ? orderIdx[a.sw.type] : 99) - (orderIdx[b.sw.type] !== undefined ? orderIdx[b.sw.type] : 99);
-                    return d !== 0 ? d : a.i - b.i;
-                });
-            var html = '';
-            var lastType = null;
-            items.forEach(function (it) {
-                var sw = it.sw, i = it.i;
-                // כותרת קטגוריה לפני כל קבוצה
-                if (sw.type !== lastType) {
-                    var head = DL_TYPE_HEAD[sw.type] || { label: DL_TYPE_LABEL[sw.type] || sw.type, icon: 'fa-layer-group' };
-                    html += '<div class="dl-cat-head dl-cat-item" data-cat-type="' + sw.type + '">' +
-                        '<span class="dl-cat-badge"><i class="fa-solid ' + head.icon + '"></i> ' + dlEscape(head.label) + '</span>' +
-                        '<div class="dl-cat-line"></div>' +
-                        '</div>';
-                    lastType = sw.type;
-                }
-                var tagsHtml =
-                    '<span class="dl-tag dl-tag-type"><i class="fa-solid ' + (DL_TYPE_ICON[sw.type] || 'fa-gears') + '"></i> ' + dlEscape(DL_TYPE_LABEL[sw.type] || sw.type) + '</span>' +
-                    '<span class="dl-tag dl-tag-' + sw.price + '"><i class="fa-solid ' + (DL_PRICE_ICON[sw.price] || 'fa-tag') + '"></i> ' + dlEscape(DL_PRICE_LABEL[sw.price] || sw.price) + '</span>' +
-                    (sw.tags || []).map(function (t) { return '<span class="dl-tag dl-tag-neutral">' + dlEscape(t) + '</span>'; }).join('');
-                var action = sw.details
-                    ? '<button onclick="event.stopPropagation();openAndroidToolModal()" class="dl-card-link"><i class="fa-solid fa-circle-info"></i> לפרטים נוספים</button>'
-                    : '<button onclick="event.stopPropagation();openDlItemModal(' + i + ')" class="dl-card-link"><i class="fa-solid fa-circle-info"></i> לפרטים נוספים</button>';
-                html += '<div class="dl-card dl-card-item" data-type="' + sw.type + '" data-price="' + sw.price + '"' +
-                    ' data-name="' + dlEscape(sw.name) + '" data-desc="' + dlEscape(sw.desc) + '" data-tags="' + dlEscape((sw.tags || []).join(' ')) + '"' +
-                    ' onclick="' + (sw.details ? 'openAndroidToolModal()' : 'openDlItemModal(' + i + ')') + '" style="cursor:pointer">' +
-                    '<div class="flex items-center gap-3">' +
-                    dlIconHtml(sw, 'dl-icon-sm') +
-                    '<h4 class="dl-card-title">' + dlEscape(sw.name) + '</h4>' +
-                    '</div>' +
-                    '<p class="dl-card-desc flex-1">' + dlEscape(sw.desc) + '</p>' +
-                    '<div class="dl-tags">' + tagsHtml + '</div>' +
-                    '<div class="flex items-center justify-between gap-2 pt-1">' +
-                    action +
-                    (sw.link ? '<a href="' + sw.link + '" target="_blank" onclick="event.stopPropagation()" class="dl-card-ext"><i class="fa-solid ' + (sw.linkIcon || 'fa-link') + '"></i> ' + dlEscape(sw.linkText || 'לפתיחה') + '</a>' : '') +
-                    '</div>' +
-                    '</div>';
-            });
-            grid.innerHTML = html;
-            // השלמת שורה: הכרטיס האחרון בכל קטגוריה ממלא את שארית השורה לפי מספר העמודות בפועל
-            function fillRows() {
-                var cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
-                grid.querySelectorAll('.dl-fill-row').forEach(function (el) { el.classList.remove('dl-fill-row'); });
-                var byCat = {};
-                [...grid.children].forEach(function (el) {
-                    if (el.classList.contains('dl-cat-head')) return;
-                    if (el.classList.contains('is-hidden')) return;
-                    var head = el.previousElementSibling;
-                    while (head && !head.classList.contains('dl-cat-head')) head = head.previousElementSibling;
-                    var cat = head ? head.dataset.catType : 'none';
-                    (byCat[cat] = byCat[cat] || []).push(el);
-                });
-                Object.keys(byCat).forEach(function (cat) {
-                    var list = byCat[cat];
-                    var rem = list.length % cols;
-                    if (rem !== 0 && cols > 1 && list[list.length - 1]) {
-                        list[list.length - 1].classList.add('dl-fill-row');
-                    }
-                });
-            }
-            fillRows();
-            window.dlFillRows = fillRows;
-            window.addEventListener('resize', fillRows);
-            applyDlFilters();
-        }
-
-        /* ============================================================
-           מודאל כללי לפריטים ברשימה — מדריך מלא, גלריה והורדות
-           ============================================================ */
-        var dlItemGalIdx = 0;
         var dlItemGalImgs = [];
 
-        function dlItemGoTo(i) {
-            dlItemGalIdx = Math.max(0, Math.min(dlItemGalImgs.length - 1, i));
-            var gal = document.getElementById('dlItemGallery');
-            if (dlItemGalImgs[dlItemGalIdx]) {
-                dlItemGalImgs[dlItemGalIdx].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-            }
-            document.querySelectorAll('#dlItemGalDots .dl-gal-dot').forEach(function (d, j) {
-                d.classList.toggle('active', j === dlItemGalIdx);
-            });
-        }
-
-        function openDlItemModal(i) {
-            var sw = SOFTWARES[i];
-            if (!sw) return;
-            document.getElementById('dlItemIcon').className = 'mx-auto mb-6';
-            document.getElementById('dlItemIcon').innerHTML = dlIconHtml(sw, 'dl-icon-lg mx-auto');
-            document.getElementById('dlItemTitle').textContent = sw.name;
-            document.getElementById('dlItemTags').innerHTML =
-                '<span class="dl-tag dl-tag-type"><i class="fa-solid ' + (DL_TYPE_ICON[sw.type] || 'fa-gears') + '"></i> ' + dlEscape(DL_TYPE_LABEL[sw.type] || sw.type) + '</span>' +
-                '<span class="dl-tag dl-tag-' + sw.price + '"><i class="fa-solid ' + (DL_PRICE_ICON[sw.price] || 'fa-tag') + '"></i> ' + dlEscape(DL_PRICE_LABEL[sw.price] || sw.price) + '</span>' +
-                (sw.tags || []).map(function (t) { return '<span class="dl-tag dl-tag-neutral">' + dlEscape(t) + '</span>'; }).join('');
-
-            // גלריה
-            var galWrap = document.getElementById('dlItemGalleryWrap');
-            var gal = document.getElementById('dlItemGallery');
-            var dotsWrap = document.getElementById('dlItemGalDots');
-            if (sw.gallery && sw.gallery.length) {
-                galWrap.style.display = 'block';
-                gal.innerHTML = sw.gallery.map(function (src, gi) {
-                    return '<img src="' + src + '" alt="' + dlEscape(sw.name) + ' — צילום מסך ' + (gi + 1) + '" draggable="false" class="w-full h-64 object-contain bg-slate-900 snap-center shrink-0 cursor-zoom-in">';
-                }).join('');
-                dotsWrap.innerHTML = sw.gallery.map(function (_, gi) {
-                    return '<span class="dl-gal-dot' + (gi === 0 ? ' active' : '') + '" data-gi="' + gi + '"></span>';
-                }).join('');
-                dotsWrap.querySelectorAll('.dl-gal-dot').forEach(function (d) {
-                    d.addEventListener('click', function () { dlItemGoTo(parseInt(d.getAttribute('data-gi'), 10)); });
-                });
-                dlItemGalImgs = Array.prototype.slice.call(gal.querySelectorAll('img'));
-                dlItemGalIdx = 0;
-                gal.scrollLeft = 0;
-                // חצים רק כשיש יותר מתמונה אחת
-                var many = sw.gallery.length > 1;
-                document.getElementById('dlItemGalPrev').style.display = many ? '' : 'none';
-                document.getElementById('dlItemGalNext').style.display = many ? '' : 'none';
-                dlItemGalImgs.forEach(function (im, gi) {
-                    im.addEventListener('click', function () { openDlZoom(gi); });
-                });
-            } else {
-                galWrap.style.display = 'none';
-                gal.innerHTML = '';
-                dlItemGalImgs = [];
-            }
-
-            // תוכן המדריך
-            var body = document.getElementById('dlItemBody');
-            if (sw.guide && sw.guide.length) {
-                body.innerHTML = sw.guide.map(function (g) {
-                    if (g.type === 'p') return '<p class="mb-3">' + g.text + '</p>';
-                    if (g.type === 'steps') {
-                        return g.steps.map(function (s) {
-                            return '<div class="dl-step mb-4">' +
-                                '<div class="dl-step-num">' + s.n + '</div>' +
-                                '<div class="flex-1">' +
-                                '<p class="font-bold text-slate-900 dark:text-white mb-1">' + s.title + '</p>' +
-                                s.lines.map(function (l) { return '<p class="text-sm mb-1">' + l + '</p>'; }).join('') +
-                                '</div></div>';
-                        }).join('');
-                    }
-                    return '';
-                }).join('');
-            } else {
-                body.innerHTML = '<p>' + dlEscape(sw.desc) + '</p>';
-            }
-
-            // כפתורים
-            var actions = document.getElementById('dlItemActions');
-            var actionCls = 'flex-1 bg-slate-700 hover:bg-slate-600 text-white py-3 px-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-colors text-sm';
-            actions.innerHTML = (sw.downloads || []).map(function (d) {
-                var inner = '<i class="fa-solid ' + (d.icon || 'fa-download') + '"></i> ' + dlEscape(d.label);
-                if (d.action) return '<button type="button" onclick="' + d.action + '" class="' + actionCls + '">' + inner + '</button>';
-                return '<a href="' + d.url + '" target="_blank" rel="noopener" class="' + actionCls + '">' + inner + '</a>';
-            }).join('');
-
-            document.getElementById('dlItemModal').classList.add('active-modal');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeDlItemModal() {
-            document.getElementById('dlItemModal').classList.remove('active-modal');
-            document.body.style.overflow = 'auto';
-        }
-
         (function () {
-            var gal = document.getElementById('dlItemGallery');
-            if (!gal) return;
-            var ticking = false;
-            gal.addEventListener('scroll', function () {
-                if (ticking) return;
-                ticking = true;
-                requestAnimationFrame(function () {
-                    ticking = false;
-                    var center = gal.scrollLeft + gal.clientWidth / 2;
-                    var best = 0, bestDist = Infinity;
-                    dlItemGalImgs.forEach(function (s, i) {
-                        var sc = s.offsetLeft + s.offsetWidth / 2;
-                        var dist = Math.abs(sc - center);
-                        if (dist < bestDist) { bestDist = dist; best = i; }
-                    });
-                    if (best !== dlItemGalIdx) {
-                        dlItemGalIdx = best;
-                        document.querySelectorAll('#dlItemGalDots .dl-gal-dot').forEach(function (d, j) {
-                            d.classList.toggle('active', j === dlItemGalIdx);
-                        });
-                    }
-                });
-            }, { passive: true });
-            document.getElementById('dlItemGalPrev').addEventListener('click', function () { dlItemGoTo(dlItemGalIdx - 1); });
-            document.getElementById('dlItemGalNext').addEventListener('click', function () { dlItemGoTo(dlItemGalIdx + 1); });
+            var moreCount = document.getElementById('dlMoreCount');
+            if (moreCount && typeof SOFTWARES !== 'undefined') {
+                moreCount.textContent = '+' + SOFTWARES.filter(function (sw) { return !sw.flag; }).length;
+            }
         })();
 
         /* לייטבוקס הגדלה לגלריית המודאל הכללי — ניווט מעגלי, מקלדת והחלקה */
@@ -1575,50 +1256,6 @@
                 else if (e.key === 'ArrowLeft') dlZoomShow(dlZoomIdx + 1);
                 else if (e.key === 'ArrowRight') dlZoomShow(dlZoomIdx - 1);
             });
-        })();
-
-        function applyDlFilters() {
-            var q = (document.getElementById('dl-search') && document.getElementById('dl-search').value || '').trim().toLowerCase();
-            var visible = 0;
-            // חיפוש או סינון פעילים → פותחים אוטומטית את שאר התוכנות והכלים
-            if (!dlMoreOpen && (q || dlFilterType !== 'all' || dlFilterPrice !== 'all')) setDlMore(true);
-            // מצב תצוגה לכל קטגוריה — הכותרת מוצגת רק אם יש פריט גלוי מתחתיה
-            var catVisible = {};
-            document.querySelectorAll('#dl-small-grid .dl-card-item').forEach(function (card) {
-                var okType = dlFilterType === 'all' || card.getAttribute('data-type') === dlFilterType;
-                var okPrice = dlFilterPrice === 'all' || card.getAttribute('data-price') === dlFilterPrice;
-                var hay = ((card.getAttribute('data-name') || '') + ' ' + (card.getAttribute('data-desc') || '') + ' ' + (card.getAttribute('data-tags') || '')).toLowerCase();
-                var okSearch = !q || q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
-                var show = okType && okPrice && okSearch;
-                card.classList.toggle('is-hidden', !show);
-                if (show) {
-                    visible++;
-                    catVisible[card.getAttribute('data-type')] = true;
-                }
-            });
-            document.querySelectorAll('#dl-small-grid .dl-cat-item').forEach(function (head) {
-                var t = head.getAttribute('data-cat-type');
-                head.classList.toggle('is-hidden', !catVisible[t]);
-            });
-            if (window.dlFillRows) window.dlFillRows();   // השלמת שורה אחרי הסינון
-            var countEl = document.getElementById('dl-count');
-            if (countEl) countEl.textContent = visible;
-            var emptyEl = document.getElementById('dl-empty');
-            if (emptyEl) emptyEl.style.display = visible === 0 ? 'block' : 'none';
-        }
-
-        (function () {
-            document.querySelectorAll('.dl-filters .dl-chip').forEach(function (chip) {
-                chip.addEventListener('click', function () {
-                    var group = chip.hasAttribute('data-filter-type') ? 'type' : 'price';
-                    document.querySelectorAll('.dl-filters .dl-chip[data-filter-' + group + ']').forEach(function (c) { c.classList.remove('active'); });
-                    chip.classList.add('active');
-                    if (group === 'type') dlFilterType = chip.getAttribute('data-filter-type');
-                    else dlFilterPrice = chip.getAttribute('data-filter-price');
-                    applyDlFilters();
-                });
-            });
-            renderDlSmallCards();
         })();
 
         window.addEventListener('scroll', function() {
