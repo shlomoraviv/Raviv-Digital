@@ -5,6 +5,7 @@
    paidEdition  מהדורה בתשלום של מוצר חינמי — מוצגת גם בקטגוריית התשלום
    kind, tone   שורת הסוג שמתחת לשם, וגוון הצבע של המוצר (blue, gold, green, violet, rose, sky)
    downloads  url + file = קובץ להורדה | contact = פתיחת מייל עם הנושא הזה
+   gallery    תמונות. w ו-h הם המידות של הקובץ, ולפיהם נקבעת הפריסה (אפשר גם בלעדיהם)
    mediaDir   תיקייה באתר שכל סרטון ותמונה שמעלים אליה מופיעים בעמוד המוצר לבד
    ============================================================ */
 var SOFTWARES = [
@@ -19,7 +20,7 @@ var SOFTWARES = [
         priceText: 'כ־60 ₪',
         showCost: true,
         badge: { text: 'חדש!' },
-        desc: 'גרסה כשרה לגמרי לנגן M36: ללא אינטרנט, ללא ווי פיי, עם אפשרות לחסימת התקנות מלאה וזיהוי פנים מובנה.',
+        desc: 'גרסה כשרה לגמרי: ללא אינטרנט, ללא ווי פיי, עם אפשרות לחסימת התקנות מלאה וזיהוי פנים מובנה.',
         highlights: ['ללא אינטרנט וללא ווי פיי', 'אפשרות לחסימת התקנות מלאה', 'זיהוי פנים מובנה'],
         tags: ['M36', 'אנדרואיד 15', 'כשר'],
         keywords: 'גירסה קושחה נגן כשר סינון wifi wi-fi וויפי android firmware rom',
@@ -46,7 +47,7 @@ var SOFTWARES = [
         price: 'paid',
         priceText: '60 ₪',
         badge: { text: 'חדש!' },
-        desc: 'הכלי השווה ביותר למפתחים באנדרואיד. החלפת אפליקציות מערכת לגרסאות כשרות, כתובת בלוטוס, גיבוי ושחזור ועוד, הכול באפליקציה אחת.',
+        desc: 'הכלי השווה ביותר למפתחים באנדרואיד: החלפת אפליקציות מערכת לכשרות, כתובת בלוטוס, גיבוי, שחזור ועוד.',
         highlights: ['הגדרות, SystemUI ומנהל קבצים בגרסה כשרה', 'שינוי והגרלת כתובת בלוטוס', 'מחיקה, גיבוי ושחזור אפליקציות מערכת'],
         tags: ['אנדרואיד', 'M36', 'Root', 'מפתחים'],
         keywords: 'droidi kosherguard כשר הכשרה סיסטם יו systemui הגדרות בוטלדר bootloader lk bluetooth mac אנימציית אתחול bootanimation לוגו נגן',
@@ -87,13 +88,13 @@ var SOFTWARES = [
         requirements: 'נדרשות הרשאות Root',
         notice: { title: 'שימו לב!', text: 'אין כל אחריות על השימוש באפליקציה, השימוש הוא על חשבון המשתמש בלבד.' },
         gallery: [
-            { src: 'droidi-shot-1.jpg', alt: 'המסך הראשי עם כל הכלים' },
-            { src: 'droidi-shot-2.jpg', alt: 'החלפה להגדרות כשרות' },
-            { src: 'droidi-shot-3.jpg', alt: 'שינוי כתובת בלוטוס והגרלת כתובת חדשה' },
-            { src: 'droidi-shot-4.jpg', alt: 'שחזור אפליקציית מערכת שנמחקה' },
-            { src: 'droidi-shot-5.jpg', alt: 'התאמת תמונת אתחול למכשיר' },
-            { src: 'droidi-shot-6.jpg', alt: 'תיקון קובץ LK להסרת אזהרת הבוטלדר' },
-            { src: 'droidi-shot-7.jpg', alt: 'מסך ההגדרות במצב כהה' }
+            { src: 'droidi-shot-1.jpg', alt: 'המסך הראשי עם כל הכלים', w: 720, h: 1278 },
+            { src: 'droidi-shot-2.jpg', alt: 'החלפה להגדרות כשרות', w: 720, h: 1278 },
+            { src: 'droidi-shot-3.jpg', alt: 'שינוי כתובת בלוטוס והגרלת כתובת חדשה', w: 720, h: 1278 },
+            { src: 'droidi-shot-4.jpg', alt: 'שחזור אפליקציית מערכת שנמחקה', w: 720, h: 1278 },
+            { src: 'droidi-shot-5.jpg', alt: 'התאמת תמונת אתחול למכשיר', w: 720, h: 1278 },
+            { src: 'droidi-shot-6.jpg', alt: 'תיקון קובץ LK להסרת אזהרת הבוטלדר', w: 720, h: 1278 },
+            { src: 'droidi-shot-7.jpg', alt: 'מסך ההגדרות במצב כהה', w: 720, h: 1278 }
         ],
         downloads: [
             { label: 'לפרטים ולרכישה', contact: 'דרואידי' }
@@ -112,7 +113,11 @@ var SOFTWARES = [
         desc: 'תוכנת Windows מקצועית לניהול ותחזוקת מכשירי Android, שמרכזת במקום אחד מאות פעולות וכלי ADB בממשק נוח ומסודר.',
         tags: ['אנדרואיד', 'ADB', 'Root', 'שיתוף מסך', 'MDM'],
         iconImg: 'icons/makhshirut.jpg',
-        gallery: ['makhshirut-shot-1.png', 'makhshirut-shot-2.png', 'makhshirut-shot-3.png'],
+        gallery: [
+            { src: 'makhshirut-shot-1.png', w: 1907, h: 1032 },
+            { src: 'makhshirut-shot-2.png', w: 889, h: 743 },
+            { src: 'makhshirut-shot-3.png', w: 1002, h: 762 }
+        ],
         video: 'makhshirut-demo.mp4',
         videoPoster: 'makhshirut-demo-poster.jpg',
         videoRatio: '24 / 13',
@@ -140,7 +145,12 @@ var SOFTWARES = [
         desc: 'אפליקציה פשוטה וחינמית לשחזור מידע מכרטיסי זיכרון שדורשים פרמוט או שאינם נפתחים.',
         tags: ['אנדרואיד', 'שחזור מידע', 'כרטיס זיכרון', 'אופליין'],
         iconImg: 'icons/rofesd.jpg',
-        gallery: ['rofesd-shot-1.png', 'rofesd-shot-2.png', 'rofesd-shot-3.png', 'rofesd-shot-4.png'],
+        gallery: [
+            { src: 'rofesd-shot-1.png', w: 334, h: 593 },
+            { src: 'rofesd-shot-2.png', w: 332, h: 591 },
+            { src: 'rofesd-shot-3.png', w: 328, h: 588 },
+            { src: 'rofesd-shot-4.png', w: 340, h: 592 }
+        ],
         guide: [
             { type: 'p', text: '<strong>כרטיס הזיכרון דורש פרמוט? לא נפתח?</strong><br>לפני שמוותרים על הקבצים, כדאי לנסות לשחזר אותם.' },
             { type: 'p', text: 'כלים כמו R-Studio מאפשרים שחזור מידע, אך הגרסה החינמית מוגבלת מאוד. קיימים גם מדריכים לשחזור, אך התהליך עלול להיות ארוך ומורכב, ובפרט באנדרואיד.' },
@@ -213,7 +223,10 @@ var SOFTWARES = [
         desc: 'תרגום תמונות אופליין — ערכת מדריך מלא עם קבצי שפה: אידיש, ערבית ואנגלית ← עברית.',
         tags: ['תרגום תמונות', 'אופליין', 'אידיש', 'ערבית', 'אנגלית'],
         iconImg: 'icons/google-translate-offline.jpg',
-        gallery: ['translate-shot-1.png', 'translate-shot-2.png'],
+        gallery: [
+            { src: 'translate-shot-1.png', w: 640, h: 1136 },
+            { src: 'translate-shot-2.png', w: 640, h: 1136 }
+        ],
         guide: [
             { type: 'p', text: '<strong>הרבה משתמשים בקשו גוגל טרנסלייט ללא אינטרנט — ערכתי כמה קבצים, והנה המדריך המלא:</strong>' },
             { type: 'p', text: '<strong>שפות נתמכות:</strong>' },
@@ -259,7 +272,9 @@ var SOFTWARES = [
         desc: 'תוסף שמונע סימוני "דיס" בטעות בפורומים — מציג חלונית אזהרה ומבקש אישור לפני שליחת הדיס.',
         tags: ['אזהרה לפני דיס', 'פורומים', 'מניעת לחיצות בטעות'],
         iconImg: 'icons/dislike-alert.jpg',
-        gallery: ['dislike-shot-1.png'],
+        gallery: [
+            { src: 'dislike-shot-1.png', w: 648, h: 574 }
+        ],
         guide: [
             { type: 'p', text: 'התוסף נועד למנוע סימוני "דיס" שנלחצו בטעות בפורום. בעת לחיצה על כפתור הדיס, התוסף מציג חלונית אזהרה קצרה ומבקש לאשר את הפעולה לפני שהיא מתבצעת.' },
             { type: 'p', text: 'הרעיון נולד בעקבות מקרים שבהם לחיצה על הדיס התבצעה בטעות, במיוחד במכשירי Android שבהם כפתורי הפעולות קרובים יחסית זה לזה.' },
@@ -280,7 +295,10 @@ var SOFTWARES = [
         desc: 'תוכנה קטנה ומהירה לפתקים ותזכורות בסגנון מחברת — נפתחת בצד המסך בלי להפריע לעבודה.',
         tags: ['פתקים', 'תזכורות', 'מחברת דיגיטלית', 'Windows'],
         iconImg: 'icons/quicknote-genius.jpg',
-        gallery: ['quicknote-shot-2.png', 'quicknote-shot-1.png'],
+        gallery: [
+            { src: 'quicknote-shot-2.png', w: 374, h: 697 },
+            { src: 'quicknote-shot-1.png', w: 367, h: 690 }
+        ],
         guide: [
             { type: 'p', text: 'אחרי הרבה זמן שחיפשתי תוכנה פשוטה לכתיבה מהירה, שלא תפריע לי באמצע העבודה, החלטתי לפתח אחת בעצמי. ככה נולדה <strong>QuickNote Genius</strong> — תוכנה קטנה, מהירה ונוחה לפתקים ותזכורות.' },
             { type: 'p', text: '<strong>אז מה מיוחד בה?</strong>' },
@@ -326,7 +344,9 @@ var SOFTWARES = [
         desc: 'כלי פשוט לצריבת תמונת אתחול (logo.bin) לאנדרואיד מהמחשב, במספר פעולות בלבד.',
         tags: ['צריבת לוגו', 'Fastboot', 'Bootloader', 'MTK'],
         iconImg: 'icons/adb-fastboot-pro.jpg',
-        gallery: ['adbfastboot-shot-1.png'],
+        gallery: [
+            { src: 'adbfastboot-shot-1.png', w: 480, h: 972 }
+        ],
         guide: [
             { type: 'p', text: 'בניתי תוכנה קטנה ופשוטה שמאפשרת להחליף את תמונת האתחול במכשיר באמצעות מספר פעולות בלבד, ללא צורך במדריכים מורכבים.' },
             { type: 'p', text: '<strong>התוכנה כוללת:</strong>' },
@@ -349,7 +369,12 @@ var SOFTWARES = [
         desc: 'תוסף שמדגיש מודעות שכבר נקראו ביד 2, מסיר ממומנים ושולח למייל מודעות שתואמות לקריטריונים.',
         tags: ['הדגשת נקראו', 'הסרת ממומנים', 'התראות מייל', 'יד 2'],
         iconImg: 'icons/yad2-highlighter.jpg',
-        gallery: ['yad2-shot-4.png', 'yad2-shot-2.png', 'yad2-shot-1.png', 'yad2-shot-3.png'],
+        gallery: [
+            { src: 'yad2-shot-4.png', w: 825, h: 861 },
+            { src: 'yad2-shot-2.png', w: 346, h: 562 },
+            { src: 'yad2-shot-1.png', w: 706, h: 919 },
+            { src: 'yad2-shot-3.png', w: 841, h: 926 }
+        ],
         guide: [
             { type: 'p', text: 'מכירים את זה בחיפוש ביד 2 — נכנסים כמה וכמה פעמים אחרי אותה מודעה? בשביל זה בניתי תוסף להצגת מודעות שנקראו בהדגשה.' },
             { type: 'p', text: 'אפשר להדגיש בצבע מותאם אישית את המודעה, או לסמן V ליד מודעות שנקראו. בנוסף התוסף מוחק פרסומות ממומנות, וקיימת גם אפשרות לשליחת מודעות התואמות לקריטריונים שנבחרו למייל.' },
@@ -377,7 +402,10 @@ var SOFTWARES = [
         desc: 'תוסף לבדיקת שגיאות כתיב בעזרת AI במייל/פורומים — בודק אוטומטית את ההודעה לפני שליחה ומציע תיקונים.',
         tags: ['בדיקת כתיב', 'AI', 'מייל', 'פורומים', 'Gemini'],
         iconImg: 'icons/spellcheck.jpg',
-        gallery: ['spellcheck-shot-1.png', 'spellcheck-shot-2.png'],
+        gallery: [
+            { src: 'spellcheck-shot-1.png', w: 657, h: 919 },
+            { src: 'spellcheck-shot-2.png', w: 622, h: 468 }
+        ],
         guide: [
             { type: 'p', text: 'פיתחתי תוסף Chrome פשוט ונוח לבדיקת שגיאות כתיב לפני שליחת הודעות.' },
             { type: 'p', text: 'התוסף פועל באופן אוטומטי בעת לחיצה על כפתור השליחה ובודק את תוכן ההודעה:' },
@@ -426,7 +454,10 @@ var SOFTWARES = [
         desc: 'אפליקציה לצפייה בתוכן פורום מתמחים טופ באופן אופליין לחלוטין — קריאת דיונים, מאמרים והודעות בלי חיבור לאינטרנט.',
         tags: ['אופליין', 'פורום', 'מתמחים טופ', 'קריאה'],
         iconImg: 'icons/mitmachim-offline.jpg',
-        gallery: ['mitmachim-shot-main.jpg', 'mitmachim-shot-2.png'],
+        gallery: [
+            { src: 'mitmachim-shot-main.jpg', w: 658, h: 1190 },
+            { src: 'mitmachim-shot-2.png', w: 1102, h: 1960 }
+        ],
         guide: [
             { type: 'p', text: 'אפליקציה לצפייה בתוכן פורום מתמחים טופ באופן אופליין לחלוטין — חינמית.' },
             { type: 'p', text: 'ניתן לקרוא דיונים, מאמרים והודעות מערכת בלי חיבור לאינטרנט, עם ניווט נוח לפי קטגוריות וחיפוש.' }
@@ -443,7 +474,9 @@ var SOFTWARES = [
         desc: 'אפליקציית פנס פשוטה ונוחה, שפותחה במיוחד עבור M36, עם הפעלה באמצעות ניעור, כפתור המצלמה, אריח מהיר, טיימר, SOS ועוד — ללא Root.',
         tags: ['ניעור', 'כפתור המצלמה', 'אריח מהיר', 'טיימר', 'SOS'],
         iconImg: 'icons/flashlight.jpg',
-        gallery: ['flashlight-shot-1.png'],
+        gallery: [
+            { src: 'flashlight-shot-1.png', w: 366, h: 643 }
+        ],
         guide: [
             { type: 'p', text: '<span class="notice-box">פיתחתי, במיוחד עבור מכשיר <strong>M36</strong>, אפליקציית פנס פשוטה, נוחה ויעילה, הכוללת מגוון פונקציות שימושיות — <strong>ללא צורך בהרשאות Root</strong>.</span>' },
             { type: 'p', text: '<strong>ממשק נקי ונוח</strong>, עם אפשרות להדליק את הפנס במהירות בלחיצה על כפתור המצלמה.' },
