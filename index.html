@@ -21,6 +21,7 @@
     <!-- FontAwesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css?v=20261230">
+    <link rel="stylesheet" href="home.css">
 </head>
 
 <body class="text-slate-800 leading-relaxed overflow-x-hidden">
@@ -131,7 +132,7 @@
                 <a href="#why-us" class="nav-link hover:text-yellow-400 transition-colors">למה אנחנו</a>
                 <a href="#services" class="nav-link hover:text-yellow-400 transition-colors">שירותים ומוצרים</a>
                 <a href="#pricing" class="nav-link hover:text-yellow-400 transition-colors">מחירון</a>
-                <a href="#downloads" class="nav-link hover:text-yellow-400 transition-colors">תוכנות להורדה</a>
+                <a href="downloads.html" class="nav-cta">מרכז ההורדות</a>
                 <a href="#contact" class="nav-link hover:text-yellow-400 transition-colors">צור קשר</a>
             </div>
 
@@ -142,12 +143,15 @@
                             class="text-yellow-500">דיגיטל</span></span>
                 </div>
                 
+                <!-- במסכים צרים: כניסה ישירה למרכז ההורדות, גם בלי לפתוח את התפריט -->
+                <a href="downloads.html" class="nav-cta nav-cta-sm" aria-label="מרכז ההורדות"><i class="fa-solid fa-circle-down" aria-hidden="true"></i>הורדות</a>
+
                 <button onclick="toggleDarkMode()" class="theme-toggle-btn" title="שינוי מצב תצוגה">
                     <i id="theme-icon" class="fa-solid fa-moon"></i>
                 </button>
 
                 <div class="md:hidden">
-                    <button class="text-2xl text-white"><i class="fa-solid fa-bars"></i></button>
+                    <button type="button" id="navToggle" class="text-2xl text-white" aria-label="תפריט" aria-expanded="false" aria-controls="navMenu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
                 </div>
             </div>
         </div>
@@ -175,7 +179,7 @@
                 <a href="#services" class="btn-yellow px-10 py-4 font-bold shadow-lg w-full sm:w-auto">
                     הצגת שירותים
                 </a>
-                <a href="#downloads" class="btn-yellow px-10 py-4 font-bold shadow-lg w-full sm:w-auto">
+                <a href="downloads.html" class="btn-yellow px-10 py-4 font-bold shadow-lg w-full sm:w-auto">
                     הורדת תוכנות
                 </a>
             </div>
@@ -759,7 +763,7 @@
         <i class="fa-solid fa-comment-dots"></i>
     </button>
 
-    <script src="apps-data.js?v=20261230"></script>
+    <script src="apps-data.js?v=20261231"></script>
     <script>
         /* ============================================================
            מנהל מסך הפתיחה (Intro) — פעם אחת בכל סשן
@@ -821,6 +825,40 @@
                 spotlight.classList.add('on');
             });
             hero.addEventListener('pointerleave', () => spotlight.classList.remove('on'));
+        })();
+
+        /* תפריט במסכים צרים: אותם קישורים של הסרגל העליון */
+        (function () {
+            const nav = document.getElementById('mainNav'), btn = document.getElementById('navToggle');
+            if (!nav || !btn) return;
+            const menu = document.createElement('div');
+            menu.id = 'navMenu';
+            menu.className = 'nav-menu';
+            menu.hidden = true;
+            nav.appendChild(menu);
+            const set = function (open) {
+                menu.hidden = !open;
+                nav.classList.toggle('menu-open', open);
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                btn.firstElementChild.className = 'fa-solid ' + (open ? 'fa-xmark' : 'fa-bars');
+            };
+            btn.addEventListener('click', function () {
+                if (!menu.children.length) nav.querySelectorAll('.nav-link, .nav-cta:not(.nav-cta-sm)').forEach(function (a) {
+                    const c = document.createElement('a');
+                    c.href = a.getAttribute('href');
+                    c.textContent = a.textContent;
+                    if (a.classList.contains('nav-cta')) c.className = 'is-main';
+                    c.addEventListener('click', function (e) {
+                        set(false);
+                        if (c.getAttribute('href').charAt(0) === '#') { e.preventDefault(); a.click(); }
+                    });
+                    menu.appendChild(c);
+                });
+                set(menu.hidden);
+            });
+            document.addEventListener('click', function (e) { if (!menu.hidden && !nav.contains(e.target)) set(false); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+            window.addEventListener('resize', function () { if (window.innerWidth >= 1000 && !menu.hidden) set(false); });
         })();
 
         // אנימציית גלילה איטית
