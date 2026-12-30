@@ -1,0 +1,119 @@
+/* ============================================================
+   עמוד הבית — כפתור «מרכז ההורדות» ותפריט למסכים צרים
+   ============================================================ */
+.nav-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem; background: var(--digital-yellow); color: #2b2000; font-weight: 800; text-decoration: none; white-space: nowrap;
+    padding: 0.5rem 1.35rem; border-radius: 9999px; transition: border-radius 0.35s cubic-bezier(0.2, 0, 0, 1), background-color 0.2s ease;
+}
+.nav-cta:hover { background: #ffc832; border-radius: 0.9rem; }
+.nav-cta:focus-visible, #navToggle:focus-visible, .nav-menu a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.nav-cta-sm { display: none; font-size: 1rem; padding: 0.45rem 0.9rem; }
+#mainNav .nav-link { white-space: nowrap; }
+#navToggle { width: 2.75rem; height: 2.75rem; display: flex; align-items: center; justify-content: center; margin-inline-end: -0.6rem; }
+.nav-menu { display: grid; gap: 0.25rem; margin: 0.25rem 1rem 0; padding: 0.6rem; border-radius: 1.5rem; background: #14284f; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6); }
+.nav-menu[hidden] { display: none; }
+.nav-menu a { display: block; color: #fff; font-size: 1.125rem; font-weight: 700; padding: 0.7rem 1.1rem; border-radius: 1rem; text-decoration: none; }
+.nav-menu a:hover { background: rgba(255, 255, 255, 0.1); }
+.nav-menu .is-main { background: var(--digital-yellow); color: #2b2000; order: -1; text-align: center; border-radius: 9999px; }
+.nav-menu .is-main:hover { background: #ffc832; }
+@media (max-width: 1240px) {
+    #mainNav .gap-8 { gap: 1.25rem; font-size: 1.05rem; }
+}
+@media (max-width: 999px) {
+    #mainNav .gap-8 { display: none; }
+    #mainNav .md\:hidden { display: block; }
+    #mainNav > div:first-child { padding-inline: 1.1rem; }
+    #mainNav > div:first-child > .gap-6 { width: 100%; gap: 0.75rem; }
+    #mainNav > div:first-child > .gap-6 > div:first-child { margin-inline-end: auto; }
+    .nav-cta-sm { display: inline-flex; }
+}
+
+/* ============================================================
+   עמוד הבית — פריסה בלי שטחים ריקים: כל האזורים באותו רוחב, במרווחים קצרים
+   ============================================================ */
+/* כרטיסים שנכנסים מהצד לא מרחיבים את העמוד (בנייד נוצר מהם פס ריק בצד) */
+#home, #about, #why-us, #services, #portfolio, #pricing, #downloads, #contact { overflow-x: clip; }
+
+#home { padding-top: 8rem; padding-bottom: 3.25rem; }
+#home .logo-blend { width: 13rem; margin-bottom: 1rem; }
+#home h1 { margin-bottom: 0.9rem; line-height: 1.15; }
+#home h1 + p { margin-bottom: 1.6rem; line-height: 1.5; max-width: 58rem; }
+
+#about, #why-us, #services, #portfolio, #pricing, #downloads { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+#about > div, #why-us > div { max-width: 75rem; }
+#services .max-w-6xl, #portfolio .max-w-5xl, #pricing .max-w-6xl, #downloads .max-w-6xl, #downloads .dl-gates { max-width: 72rem; }
+
+#about .glass-card { padding: 1.5rem 2rem; gap: 2rem; }
+#about .glass-card h2 { margin-bottom: 0.5rem; }
+#about .glass-card p { line-height: 1.55; }
+
+#why-us h2 { margin-bottom: 1rem; font-size: 2.1rem; line-height: 1.25; }
+#why-us h2 + div { padding: 1.25rem 1.75rem; }
+#why-us h2 + div p { font-size: 1.35rem; line-height: 1.55; }
+
+#services .text-center.mb-20 { margin-bottom: 1.5rem; }
+#services h2, #pricing h2 { font-size: 2.35rem; line-height: 1.2; margin-bottom: 0.6rem; }
+#services .grid { gap: 1.1rem; }
+#services .service-card { min-height: 0; padding: 1.4rem 1.5rem; border-radius: 1.75rem; }
+#services .service-card .icon-box { margin-bottom: 0.8rem; }
+#services .service-card h3 { font-size: 1.35rem; line-height: 1.3; margin-bottom: 0.4rem; }
+#services .service-card p { font-size: 1.05rem; line-height: 1.55; }
+#services .service-card > .flex { margin-top: 0.7rem; }
+/* החץ של כרטיס בלי קישור יושב מול האייקון ולא תופס שורה ריקה */
+#services div.service-card > .flex { position: absolute; top: 2.1rem; left: 1.6rem; margin: 0; }
+#services .grid + p { margin-top: 1.25rem; }
+#services p:empty { display: none; }
+@media (min-width: 1000px) {
+    #services .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+#portfolio { padding-top: 0.25rem; }
+#portfolio .text-center.mb-12 { margin-bottom: 1.1rem; }
+#portfolio .text-center h3 { margin-bottom: 0.25rem; }
+#portfolio .grid { gap: 1.1rem; }
+#portfolio .portfolio-item { border-radius: 1.75rem; }
+
+#pricing .text-center.mb-16 { margin-bottom: 1.75rem; }
+#pricing .grid { align-items: stretch; gap: 1.6rem; }
+#pricing .pricing-card { padding: 1.5rem 1.6rem; }
+#pricing .pricing-card > div > div:first-child { margin-bottom: 0.9rem; }
+#pricing .pricing-card h3 { margin-bottom: 0.35rem; }
+#pricing .pricing-card p { margin-bottom: 0; padding-inline: 0; line-height: 1.5; }
+#pricing .price-tag { margin: 0.6rem 0; line-height: 1.2; }
+#pricing .pricing-card button { padding-top: 0.9rem; padding-bottom: 0.9rem; }
+#pricing .pricing-card.featured { position: relative; transform: scale(1.03); }
+#pricing .pricing-card > div { margin-block: auto; }
+#pricing .featured > div > div:first-child { width: 4rem; height: 4rem; font-size: 1.5rem; border-radius: 1rem; }
+#pricing .featured h3 { font-size: 1.65rem; }
+#pricing .featured p { font-size: 1.0625rem; }
+#pricing .pricing-card button { margin-top: 0.9rem; font-size: 1.05rem; }
+#pricing .grid + p { margin-top: 1.5rem; }
+
+#downloads .text-center.mb-12 { margin-bottom: 1.25rem; }
+#downloads .text-center.mb-12 h2 { margin-bottom: 0.25rem; }
+#downloads .dl-sub:empty { display: none; }
+#downloads .dl-hero-card { padding: 1.5rem 1.5rem 1.25rem; gap: 0.6rem; border-radius: 1.75rem; }
+#downloads .dl-hero-card > p { line-height: 1.55; font-size: 1rem; }
+#downloads .dl-hero-actions { margin-top: auto; padding-top: 0.35rem; }
+#downloads .dl-hero-card:first-child .dl-hero-actions > div { flex-direction: column; }
+#downloads .dl-gates { margin-top: 1.25rem; }
+#downloads .dl-gate { min-height: 5.25rem; padding-block: 0.7rem; }
+#downloads .dl-more-wrap { margin-top: 1.1rem; }
+
+#contact { padding-top: 2.25rem; padding-bottom: 1.25rem; }
+#contact .mb-16 { margin-bottom: 1.5rem; gap: 1.5rem; align-items: center; }
+#contact h2 { margin-bottom: 0.6rem; }
+#contact h2 + p { margin-bottom: 1.1rem; }
+#contact .pt-10 { padding-top: 1.25rem; }
+
+@media (max-width: 767px) {
+    #home { padding-top: 7rem; padding-bottom: 2.5rem; }
+    #home .logo-blend { width: 11rem; }
+    #home h1 { font-size: 2.6rem; }
+    #about, #why-us, #services, #portfolio, #pricing, #downloads { padding-top: 2rem; padding-bottom: 2rem; }
+    #home > .max-w-7xl, #about > div, #why-us > div, #services > div, #portfolio > div, #pricing > div, #downloads > div, #contact > div { padding-inline: 1rem; }
+    #about .glass-card { padding: 1.25rem; gap: 1rem; }
+    #about .glass-card > div:first-child { width: 6rem; height: 6rem; font-size: 2.25rem; }
+    #pricing .grid { gap: 1.1rem; }
+    #pricing .pricing-card.featured { transform: none; }
+}
