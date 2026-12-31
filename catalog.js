@@ -57,11 +57,34 @@
         const t = e.target;
         if (!t || !/^(IMG|VIDEO)$/.test(t.tagName)) return;
         const cell = t.dataset.cdn && t.closest('.cell');
-        if (!cell) return useCdn(t);
-        // הקובץ לא קיים גם בעותק: התמונה יורדת מהגלריה
-        cell.remove();
-        if (current) fit(BY_ID[current]);
+        if (cell) dropCell(cell); else useCdn(t);
     }, true);
+
+    /* סינון אינטרנט מציג נקודה ריקה במקום תמונה שעוד לא נבדקה. ההחלטה שלו נשארת בתוקף:
+       במקום אייקון מופיע סמל כללי של סוג המוצר, וצילום מסך יורד מהשורה עד הביקור הבא */
+    document.addEventListener('load', function (e) {
+        const t = e.target;
+        if (t.tagName !== 'IMG' || !t.naturalWidth || t.naturalWidth > 2 || t.naturalHeight > 2 || t.id) return;
+        const cell = t.closest('.cell'), pic = t.closest('.item-pic');
+        if (cell) dropCell(cell);
+        else if (t.dataset.k) t.src = typeIcon(t.dataset.k);
+        else if (pic) pic.innerHTML = art(BY_ID[pic.dataset.id]);
+    }, true);
+    const typeIcon = function (k) {
+        const d = $('#i-' + (TYPES[k] ? k : 'app') + ' path').getAttribute('d');
+        return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="-430 -1390 1820 1820"><path fill="#1a3263" d="M-430-1390h1820V430H-430z"/><path fill="#fff" d="' + d + '"/></svg>');
+    };
+
+    /* תמונה שאי אפשר להציג יורדת מהגלריה, והשאר מסתדרות מחדש */
+    function dropCell(cell) {
+        const card = cell.closest('.card'), e = BY_ID[current];
+        cell.remove();
+        if (!e || !card) return;
+        if ($('.cell', card)) return fit(e);
+        if (card.closest('.has-tall')) { card.remove(); return fit(e); }
+        $('.p-body', elProduct).innerHTML = bodyHtml(e, []);
+        wireBody(e);
+    }
     window.addEventListener('load', function () {
         $$('img').forEach(function (im) { if (im.complete && !im.naturalWidth) useCdn(im); });
     });
@@ -208,7 +231,7 @@
        כרטיסים
        ============================================================ */
     const img = function (e, eager) {
-        return '<img class="ic" src="' + esc(e.p.iconImg) + '" width="128" height="128" alt=""' + (eager ? '' : ' loading="lazy"') + ' decoding="async" draggable="false">';
+        return '<img class="ic" data-k="' + e.p.type + '" src="' + esc(e.p.iconImg) + '" width="128" height="128" alt=""' + (eager ? '' : ' loading="lazy"') + ' decoding="async" draggable="false">';
     };
     const art = function (e) { return '<div class="art">' + shape(e.shape) + img(e, true) + '</div>'; };
     const price = function (e) {
@@ -250,7 +273,7 @@
     /* התמונה מוצגת (ונטענת) רק בכרטיס רחב */
     function picture(e) {
         const g = (e.p.gallery || [])[0], src = e.p.videoPoster || (g && (g.src || g));
-        return '<div class="item-pic">' + (src ? '<img src="' + esc(src) + '" alt="" loading="lazy" decoding="async" draggable="false">' : art(e)) + '</div>';
+        return '<div class="item-pic" data-id="' + e.id + '">' + (src ? '<img src="' + esc(src) + '" alt="" loading="lazy" decoding="async" draggable="false">' : art(e)) + '</div>';
     }
 
     function freeCard(e, words, css) {
@@ -484,9 +507,10 @@
             const file = [d.ext, d.size].filter(Boolean).join(' ');
             html += '<a class="btn' + (d.contact ? '' : i ? ' btn--tonal' : '') + '" ' + dlAttrs(d) + '>' + ic(d.contact ? 'mail' : d.icon || (d.external && !d.ext ? 'external' : 'download')) + '<span>' + esc(d.label) + '</span>' + (file ? '<small><bdi>' + esc(file) + '</bdi></small>' : '') + '</a>';
         });
+        if (e.p.phone && !e.edition) html += '<a class="btn btn--tonal" href="tel:' + e.p.phone.replace(/\D/g, '') + '">' + ic('call') + '<span>חיוג להזמנה</span><small><bdi dir="ltr">' + esc(e.p.phone) + '</bdi></small></a>';
         if (paid || !e.downloads.length) {
             if (!e.downloads.length) html += '<a class="btn" ' + dlAttrs({ contact: e.name }) + '>' + ic('mail') + '<span>יצירת קשר</span></a>';
-            html += '<p class="buy-note">נפתח ב־Gmail, או כתבו ישירות:</p><button type="button" class="copy" data-copy="' + MAIL + '" aria-label="העתקת כתובת המייל"><bdi>' + MAIL + '</bdi>' + ic('copy') + '</button>';
+            html += '<p class="buy-note">' + (e.p.phone ? 'המייל נפתח ב־Gmail, או כתבו ל:' : 'נפתח ב־Gmail, או כתבו ישירות:') + '</p><button type="button" class="copy" data-copy="' + MAIL + '" aria-label="העתקת כתובת המייל"><bdi>' + MAIL + '</bdi>' + ic('copy') + '</button>';
         }
         if (!paid && e.p.paidEdition) html += '<a class="up" href="#app/' + e.id + '-full">' + ic('paid') + '<span><b>' + esc(e.p.paidEdition.name) + '</b>חילוץ ללא מגבלה</span>' + ic('chev-l') + '</a>';
         return html + '</aside>';
@@ -509,7 +533,7 @@
     /* גוף העמוד. media: סרטונים ותמונות שנמצאו בתיקיית המוצר */
     function bodyHtml(e, media) {
         const p = e.p, lead = e.edition ? e.desc : p.headline && p.intro || p.desc;
-        const pics = media && media.length ? media : p.gallery;
+        const pics = media || p.gallery;
         const pair = function (a, b, fill, min) {
             return '<div class="pair' + (fill ? ' has-fill' : '') + '" data-min="' + min + '"><div class="pair-a">' + a + '</div><div class="pair-b">' + b + '</div></div>';
         };
