@@ -300,6 +300,25 @@ main { flex: 1; }
 .pair.is-two .feats li:last-child { grid-column: span var(--last, 1); }
 .pair:not(.is-two).has-fill .pair-b { order: -1; }
 
+/* סרטון אנכי: הסרטון בצד, היכולות וצילומי המסך לידו */
+.pair.has-tall.is-two .pair-a, .pair.is-mid .pair-a { grid-column: 2; grid-row: 1; }
+.pair.has-tall.is-two .pair-b { grid-column: 1; }
+.pair.is-mid .pair-b { display: contents; }
+.pair.is-mid .pair-b > :first-child { grid-column: 1; grid-row: 1; }
+.pair.is-mid .pair-b > :nth-child(n + 2) { grid-column: 1 / -1; }
+.pair.is-mid .feats { grid-template-columns: repeat(var(--k, 1), minmax(0, 1fr)); }
+.pair.is-mid .feats li { grid-column: auto; }
+.pair.is-mid .feats li:last-child { grid-column: span var(--last, 1); }
+/* הפרש של כמה פיקסלים מתחלק בין כרטיסי היכולות */
+.has-tall:not(.is-free) .has-feats { display: flex; flex-direction: column; flex: 1; }
+.has-tall:not(.is-free) .feats { flex: 1; align-content: stretch; }
+.has-tall.is-free { align-items: start; }
+.has-tall:not(.is-free, .is-two, .is-mid) .player.is-tall { width: min(100%, 22rem); margin-inline: auto; }
+.player.is-tall .play { top: 83%; }
+.is-mid .play { width: 4.4rem; height: 4.4rem; margin: -2.2rem 0 0 -2.2rem; }
+.is-mid .play::before { border-radius: 1.5rem; }
+.is-mid .play .i { width: 2.5rem; height: 2.5rem; }
+
 /* סרטון ופרקים */
 .video { display: grid; gap: 1rem; }
 .video.has-chap { grid-template-columns: minmax(0, 1fr) 19.5rem; }
@@ -443,6 +462,7 @@ main { flex: 1; }
     .p-head { grid-template-columns: auto minmax(0, 1fr) 17.5rem; column-gap: 1.25rem; }
     .p-head .art { width: 8rem; height: 8rem; }
     .p-head .art img { width: 4.6rem; height: 4.6rem; }
+    .copy { padding-inline: .7rem; gap: .4rem; font-size: 1rem; }
 }
 
 @media (max-width: 900px) {

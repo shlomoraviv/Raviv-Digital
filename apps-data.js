@@ -32,6 +32,19 @@ var SOFTWARES = [
             { icon: 'face', title: 'זיהוי פנים מובנה' },
             { icon: 'mobile', title: 'אנדרואיד 15!' }
         ],
+        video: 'media/m36-android15/video.mp4',
+        videoPoster: 'media/m36-android15/poster.jpg',
+        videoRatio: '9 / 16',
+        videoTitle: 'סרטון הדגמה',
+        videoNote: 'גרסה 2.2',
+        gallery: [
+            { src: 'media/m36-android15/1.jpg', alt: 'כל ההגדרות בעברית', w: 810, h: 1440 },
+            { src: 'media/m36-android15/2.jpg', alt: 'בלי אינטרנט, בלי Wi-Fi ובלי דפדפן', w: 810, h: 1440 },
+            { src: 'media/m36-android15/3.jpg', alt: 'התקנת אפליקציות: חסימה מלאה, סיסמה או התקנה פתוחה', w: 810, h: 1440 },
+            { src: 'media/m36-android15/4.jpg', alt: 'התקנה שדורשת סיסמה', w: 810, h: 1440 },
+            { src: 'media/m36-android15/5.jpg', alt: 'חסימת התקנות לתמיד, גם אחרי איפוס', w: 810, h: 1440 },
+            { src: 'media/m36-android15/6.jpg', alt: 'זיהוי פנים מובנה', w: 810, h: 1440 }
+        ],
         mediaDir: 'media/m36-android15',
         downloads: [
             { label: 'לפרטים ולהזמנה', contact: 'גרסה כשרה לנגן M36, אנדרואיד 15' }
