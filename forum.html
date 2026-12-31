@@ -13,7 +13,6 @@
         tailwind.config = { darkMode: 'class' };
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="nav.css?v=6">
     <style>
         :root {
             --deep-blue: #1A3263;
@@ -354,25 +353,17 @@
         <div class="hero-glow" style="width:420px;height:420px;background:rgba(242,181,11,.16);top:-160px;inset-inline-start:-80px;"></div>
         <div class="hero-glow" style="width:360px;height:360px;background:rgba(59,130,246,.22);bottom:-180px;inset-inline-end:-60px;"></div>
 
-        <nav id="mainNav" class="site-nav" aria-label="תפריט ראשי">
-            <div class="site-nav-in">
-                <div class="site-links" id="siteLinks">
-                    <a href="index.html">בית</a>
-                    <a href="index.html#about">אודות</a>
-                    <a href="index.html#why-us">למה אנחנו</a>
-                    <a href="index.html#services">שירותים ומוצרים</a>
-                    <a href="index.html#pricing">מחירון</a>
-                    <a href="downloads.html">מרכז ההורדות</a>
-                    <a href="index.html#contact">צור קשר</a>
-                </div>
-                <a href="index.html" class="site-brand" aria-label="רביב דיגיטל, לעמוד הבית">רביב <span>דיגיטל</span></a>
-                <button onclick="toggleDarkMode()" class="theme-toggle-btn" title="שינוי מצב תצוגה" aria-label="שינוי מצב תצוגה">
-                    <i id="theme-icon" class="fa-solid fa-moon"></i>
-                </button>
-                <button type="button" class="site-burger" aria-label="תפריט" aria-expanded="false" aria-controls="siteLinks"><span></span></button>
-            </div>
+        <nav class="relative z-10 max-w-6xl mx-auto px-6 py-6 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3 text-white/85 hover:text-white font-bold text-sm md:text-base transition-colors">
+                <i class="fa-solid fa-arrow-right"></i> חזרה לאתר
+            </a>
+            <a href="index.html" class="text-xl md:text-2xl font-black text-white tracking-tighter">
+                רביב <span class="text-yellow-500">דיגיטל</span>
+            </a>
+            <button onclick="toggleDarkMode()" class="theme-toggle-btn" title="שינוי מצב תצוגה" aria-label="שינוי מצב תצוגה">
+                <i id="theme-icon" class="fa-solid fa-moon"></i>
+            </button>
         </nav>
-        <div class="site-nav-space"></div>
 
         <div class="relative z-10 max-w-4xl mx-auto px-6 pt-10 pb-24 md:pt-16 md:pb-32 text-center">
             <h1 class="text-4xl md:text-6xl font-black text-white leading-[1.15] mt-6 tracking-tight">
@@ -589,10 +580,10 @@
                 נקים, נעצב ונתחזק אותו עבורכם — נשאר רק להחליט על השם.
             </p>
             <div class="relative flex flex-wrap justify-center gap-4 mt-8">
-                <a href="index.html#contact" class="btn-yellow px-6 py-2.5 font-black inline-flex items-center gap-2">
+                <a href="index.html#contact" class="btn-yellow px-8 py-4 font-black inline-flex items-center gap-2">
                     דברו איתנו <i class="fa-solid fa-paper-plane"></i>
                 </a>
-                <a href="index.html#services" class="px-6 py-2.5 font-bold text-white border border-white/25 rounded-full hover:bg-white/10 transition-all">
+                <a href="index.html#services" class="px-8 py-4 font-bold text-white border border-white/25 rounded-full hover:bg-white/10 transition-all">
                     חזרה לשירותים
                 </a>
             </div>
@@ -657,7 +648,6 @@
             if (e.key === 'Escape') closeLightbox();
         });
     </script>
-    <script src="nav.js?v=6"></script>
     <script src="admin.js?v=3"></script>
 </body>
 
