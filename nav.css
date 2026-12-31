@@ -1,0 +1,47 @@
+/* ============================================================
+   הסרגל העליון — קובץ אחד לכל דפי האתר
+   אותם קישורים, אותו סדר ואותו צבע. העמוד הנוכחי מסומן בקו דק
+   ============================================================ */
+.site-nav { position: fixed; top: 0; right: 0; left: 0; z-index: 60; padding: 0; color: #fff; font-family: 'Heebo', 'Segoe UI', Arial, sans-serif; transition: background-color .25s ease, box-shadow .25s ease; }
+.site-nav.scrolled, .site-nav.menu-open { padding: 0; background: #1a3263; box-shadow: 0 2px 18px rgba(9, 20, 46, .28); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.site-nav-in { box-sizing: border-box; max-width: 75rem; height: 4.5rem; margin-inline: auto; padding-inline: 1.5rem; display: flex; align-items: center; gap: 1.1rem; }
+.site-links { display: flex; align-items: center; gap: 1.9rem; margin-inline-end: auto; }
+.site-links a { position: relative; color: #fff; font-size: 1.0625rem; font-weight: 700; line-height: 1.5; padding-block: .55rem; text-decoration: none; white-space: nowrap; }
+.site-links a::after { content: ''; position: absolute; inset-inline: 0; bottom: .3rem; height: 2px; border-radius: 2px; background: #f2b50b; transform: scaleX(0); transition: transform .2s ease; }
+.site-links a:hover::after, .site-links a.is-here::after, .site-links a[aria-current]::after { transform: none; }
+.site-brand { color: #fff; font-size: 1.6rem; font-weight: 900; letter-spacing: -.04em; line-height: 1; text-decoration: none; white-space: nowrap; }
+.site-brand span { color: #f2b50b; }
+.site-nav .theme-toggle-btn, .site-burger { box-sizing: border-box; flex: none; width: 2.5rem; height: 2.5rem; display: flex; align-items: center; justify-content: center; border-radius: .75rem; color: #fff; font-size: 1rem; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .2); cursor: pointer; padding: 0; transition: background-color .2s ease; }
+.site-nav .theme-toggle-btn:hover, .site-burger:hover { background: rgba(255, 255, 255, .2); transform: none; }
+.site-burger { display: none; }
+.site-burger span, .site-burger span::before, .site-burger span::after { content: ''; display: block; width: 1.15rem; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s ease, background-color .2s ease; }
+.site-burger span { position: relative; }
+.site-burger span::before { position: absolute; top: -.38rem; }
+.site-burger span::after { position: absolute; top: .38rem; }
+.menu-open .site-burger span { background: transparent; }
+.menu-open .site-burger span::before { transform: translateY(.38rem) rotate(45deg); background: #fff; }
+.menu-open .site-burger span::after { transform: translateY(-.38rem) rotate(-45deg); background: #fff; }
+.site-nav a:focus-visible, .site-nav button:focus-visible { outline: 2px solid #f2b50b; outline-offset: 4px; border-radius: .3rem; }
+
+@media (max-width: 1080px) {
+    .site-links { gap: 1.35rem; }
+    .site-links a { font-size: 1rem; }
+    .site-brand { font-size: 1.45rem; }
+}
+/* במסך צר הקישורים נפתחים מתחת לסרגל */
+@media (max-width: 940px) {
+    .site-nav-in { height: 4rem; padding-inline: 1.1rem; gap: .6rem; }
+    .site-brand { margin-inline-end: auto; }
+    .site-burger { display: flex; order: 3; }
+    .site-links { position: absolute; top: 100%; right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: .25rem 1.1rem 1rem; background: #1a3263; border-top: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 18px 30px -12px rgba(9, 20, 46, .5); max-height: calc(100vh - 4rem); overflow-y: auto; }
+    .menu-open .site-links { display: flex; }
+    .site-links a { font-size: 1.0625rem; padding-block: .75rem; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+    .site-links a:last-child { border-bottom: 0; }
+    .site-links a::after { inset-inline: 0 auto; width: 1.5rem; bottom: .45rem; }
+}
+@media (prefers-reduced-motion: reduce) { .site-nav, .site-nav * { transition: none !important; } }
+/* קישור לאזור בעמוד עוצר מתחת לסרגל ולא מאחוריו */
+html { scroll-padding-top: 4.5rem; }
+@media (max-width: 940px) { html { scroll-padding-top: 4rem; } }
+/* דפים שבהם הסרגל נמצא בתוך הכותרת */
+.site-nav-space { height: 4.5rem; }

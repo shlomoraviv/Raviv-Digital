@@ -21,7 +21,8 @@
     <!-- FontAwesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css?v=20261230">
-    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="nav.css?v=5">
+    <link rel="stylesheet" href="home.css?v=5">
 </head>
 
 <body class="text-slate-800 leading-relaxed overflow-x-hidden">
@@ -122,38 +123,22 @@
     <!-- עוקב עכבר: זוהר סביבתי + טבעת + נקודה -->
 
     <!-- Navbar -->
-    <nav id="mainNav" class="fixed top-0 left-0 right-0 z-50 bg-transparent transition-all duration-500 py-4">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            
-            <!-- קטגוריות מצד ימין -->
-            <div class="hidden md:flex items-center gap-8 text-lg font-bold text-white">
-                <a href="#home" class="nav-link hover:text-yellow-400 transition-colors">בית</a>
-                <a href="#about" class="nav-link hover:text-yellow-400 transition-colors">אודות</a>
-                <a href="#why-us" class="nav-link hover:text-yellow-400 transition-colors">למה אנחנו</a>
-                <a href="#services" class="nav-link hover:text-yellow-400 transition-colors">שירותים ומוצרים</a>
-                <a href="#pricing" class="nav-link hover:text-yellow-400 transition-colors">מחירון</a>
-                <a href="downloads.html" class="nav-cta">מרכז ההורדות</a>
-                <a href="#contact" class="nav-link hover:text-yellow-400 transition-colors">צור קשר</a>
+    <nav id="mainNav" class="site-nav" aria-label="תפריט ראשי">
+        <div class="site-nav-in">
+            <div class="site-links" id="siteLinks">
+                <a href="#home">בית</a>
+                <a href="#about">אודות</a>
+                <a href="#why-us">למה אנחנו</a>
+                <a href="#services">שירותים ומוצרים</a>
+                <a href="#pricing">מחירון</a>
+                <a href="downloads.html">מרכז ההורדות</a>
+                <a href="#contact">צור קשר</a>
             </div>
-
-            <!-- צד שמאל: לוגו ומצב לילה -->
-            <div class="flex items-center gap-6">
-                <div class="flex items-center gap-3">
-                    <span class="text-2xl md:text-3xl font-black text-white tracking-tighter">רביב <span
-                            class="text-yellow-500">דיגיטל</span></span>
-                </div>
-                
-                <!-- במסכים צרים: כניסה ישירה למרכז ההורדות, גם בלי לפתוח את התפריט -->
-                <a href="downloads.html" class="nav-cta nav-cta-sm" aria-label="מרכז ההורדות"><i class="fa-solid fa-circle-down" aria-hidden="true"></i>הורדות</a>
-
-                <button onclick="toggleDarkMode()" class="theme-toggle-btn" title="שינוי מצב תצוגה">
-                    <i id="theme-icon" class="fa-solid fa-moon"></i>
-                </button>
-
-                <div class="md:hidden">
-                    <button type="button" id="navToggle" class="text-2xl text-white" aria-label="תפריט" aria-expanded="false" aria-controls="navMenu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
-                </div>
-            </div>
+            <a href="index.html" class="site-brand" aria-label="רביב דיגיטל, לעמוד הבית">רביב <span>דיגיטל</span></a>
+            <button onclick="toggleDarkMode()" class="theme-toggle-btn" title="שינוי מצב תצוגה" aria-label="שינוי מצב תצוגה">
+                <i id="theme-icon" class="fa-solid fa-moon"></i>
+            </button>
+            <button type="button" class="site-burger" aria-label="תפריט" aria-expanded="false" aria-controls="siteLinks"><span></span></button>
         </div>
     </nav>
 
@@ -568,7 +553,7 @@
             </div>
             <!-- סרטון הדגמה בגודל מלא -->
             <div class="rounded-2xl overflow-hidden border border-slate-600 bg-slate-900 mb-6">
-                <video controls preload="metadata" playsinline style="width:100%; max-height:60vh; display:block; background:#0f172a;">
+                <video controls preload="none" playsinline style="width:100%; max-height:60vh; display:block; background:#0f172a;">
                     <source src="makhshirut-demo.mp4" type="video/mp4">
                     הדפדפן שלך לא תומך בהצגת וידאו. <a href="makhshirut-demo.mp4" target="_blank" style="color:#22d3ee">לצפייה ישירה בסרטון</a>.
                 </video>
@@ -609,9 +594,9 @@
             <div id="makhGallerySection" style="display:none" class="mb-2">
                 <div class="relative w-full h-64">
                     <div id="makh-modal-gallery" class="dl-modal-gallery w-full h-64 rounded-2xl overflow-hidden border border-slate-600 bg-slate-900 flex overflow-x-auto snap-x snap-mandatory">
-                        <img src="makhshirut-shot-1.png" alt="מכשירוט — הממשק הראשי" draggable="false" class="w-full h-64 object-contain bg-slate-900 snap-center shrink-0 cursor-zoom-in">
-                        <img src="makhshirut-shot-2.png" alt="מכשירוט — עוז קטגוריות הפקודות" draggable="false" class="w-full h-64 object-contain bg-slate-900 snap-center shrink-0 cursor-zoom-in">
-                        <img src="makhshirut-shot-3.png" alt="מכשירוט — הגדרות מתקדמות" draggable="false" class="w-full h-64 object-contain bg-slate-900 snap-center shrink-0 cursor-zoom-in">
+                        <img loading="lazy" src="makhshirut-shot-1.png" alt="מכשירוט — הממשק הראשי" draggable="false" class="w-full h-64 object-contain bg-slate-900 snap-center shrink-0 cursor-zoom-in">
+                        <img loading="lazy" src="makhshirut-shot-2.png" alt="מכשירוט — עוז קטגוריות הפקודות" draggable="false" class="w-full h-64 object-contain bg-slate-900 snap-center shrink-0 cursor-zoom-in">
+                        <img loading="lazy" src="makhshirut-shot-3.png" alt="מכשירוט — הגדרות מתקדמות" draggable="false" class="w-full h-64 object-contain bg-slate-900 snap-center shrink-0 cursor-zoom-in">
                     </div>
                     <button id="makh-modal-gal-prev" class="dl-gal-btn right-2" aria-label="תמונה קודמת"><i class="fa-solid fa-chevron-right"></i></button>
                     <button id="makh-modal-gal-next" class="dl-gal-btn left-2" aria-label="תמונה הבאה"><i class="fa-solid fa-chevron-left"></i></button>
@@ -672,10 +657,10 @@
             <!-- צילומי מסך — מוצגים כאן, בכניסה לאפליקציה -->
             <div class="relative w-full h-64 mb-6">
                 <div id="rofesd-modal-gallery" class="dl-modal-gallery w-full h-64 rounded-2xl overflow-hidden border border-slate-300 dark:border-slate-600 bg-slate-900 flex overflow-x-auto snap-x snap-mandatory">
-                    <img src="rofesd-shot-1.png" alt="RofeSD — מסך סריקת כרטיס" draggable="false" class="w-full h-64 object-contain bg-slate-900 snap-center shrink-0 cursor-zoom-in">
-                    <img src="rofesd-shot-2.png" alt="RofeSD — בחירת קבצים לחילוץ" draggable="false" class="w-full h-64 object-contain bg-slate-900 snap-center shrink-0 cursor-zoom-in">
-                    <img src="rofesd-shot-3.png" alt="RofeSD — בדיקת תוכן הקבצים" draggable="false" class="w-full h-64 object-contain bg-slate-900 snap-center shrink-0 cursor-zoom-in">
-                    <img src="rofesd-shot-4.png" alt="RofeSD — הקבצים ששוחזרו" draggable="false" class="w-full h-64 object-contain bg-slate-900 snap-center shrink-0 cursor-zoom-in">
+                    <img loading="lazy" src="rofesd-shot-1.png" alt="RofeSD — מסך סריקת כרטיס" draggable="false" class="w-full h-64 object-contain bg-slate-900 snap-center shrink-0 cursor-zoom-in">
+                    <img loading="lazy" src="rofesd-shot-2.png" alt="RofeSD — בחירת קבצים לחילוץ" draggable="false" class="w-full h-64 object-contain bg-slate-900 snap-center shrink-0 cursor-zoom-in">
+                    <img loading="lazy" src="rofesd-shot-3.png" alt="RofeSD — בדיקת תוכן הקבצים" draggable="false" class="w-full h-64 object-contain bg-slate-900 snap-center shrink-0 cursor-zoom-in">
+                    <img loading="lazy" src="rofesd-shot-4.png" alt="RofeSD — הקבצים ששוחזרו" draggable="false" class="w-full h-64 object-contain bg-slate-900 snap-center shrink-0 cursor-zoom-in">
                 </div>
                 <button id="rofesd-modal-gal-prev" class="dl-gal-btn right-2" aria-label="תמונה קודמת"><i class="fa-solid fa-chevron-right"></i></button>
                 <button id="rofesd-modal-gal-next" class="dl-gal-btn left-2" aria-label="תמונה הבאה"><i class="fa-solid fa-chevron-left"></i></button>
@@ -763,7 +748,7 @@
         <i class="fa-solid fa-comment-dots"></i>
     </button>
 
-    <script src="apps-data.js?v=20261231"></script>
+    <script src="apps-data.js?v=5"></script>
     <script>
         /* ============================================================
            מנהל מסך הפתיחה (Intro) — פעם אחת בכל סשן
@@ -827,41 +812,7 @@
             hero.addEventListener('pointerleave', () => spotlight.classList.remove('on'));
         })();
 
-        /* תפריט במסכים צרים: אותם קישורים של הסרגל העליון */
-        (function () {
-            const nav = document.getElementById('mainNav'), btn = document.getElementById('navToggle');
-            if (!nav || !btn) return;
-            const menu = document.createElement('div');
-            menu.id = 'navMenu';
-            menu.className = 'nav-menu';
-            menu.hidden = true;
-            nav.appendChild(menu);
-            const set = function (open) {
-                menu.hidden = !open;
-                nav.classList.toggle('menu-open', open);
-                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-                btn.firstElementChild.className = 'fa-solid ' + (open ? 'fa-xmark' : 'fa-bars');
-            };
-            btn.addEventListener('click', function () {
-                if (!menu.children.length) nav.querySelectorAll('.nav-link, .nav-cta:not(.nav-cta-sm)').forEach(function (a) {
-                    const c = document.createElement('a');
-                    c.href = a.getAttribute('href');
-                    c.textContent = a.textContent;
-                    if (a.classList.contains('nav-cta')) c.className = 'is-main';
-                    c.addEventListener('click', function (e) {
-                        set(false);
-                        if (c.getAttribute('href').charAt(0) === '#') { e.preventDefault(); a.click(); }
-                    });
-                    menu.appendChild(c);
-                });
-                set(menu.hidden);
-            });
-            document.addEventListener('click', function (e) { if (!menu.hidden && !nav.contains(e.target)) set(false); });
-            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
-            window.addEventListener('resize', function () { if (window.innerWidth >= 1000 && !menu.hidden) set(false); });
-        })();
-
-        // אנימציית גלילה איטית
+        // גלילה חלקה לאזור בעמוד: עוצרת מתחת לסרגל העליון, ומעדכנת את הכתובת
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -869,18 +820,20 @@
                 const targetElement = document.querySelector(targetId);
                 
                 if (targetElement) {
-                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+                    const bar = document.getElementById('mainNav').offsetHeight;
+                    const targetPosition = Math.max(0, Math.min(targetElement.getBoundingClientRect().top + window.pageYOffset - bar, document.documentElement.scrollHeight - window.innerHeight));
                     const startPosition = window.pageYOffset;
                     const distance = targetPosition - startPosition;
-                    const duration = 2000; 
+                    const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 700;
                     let start = null;
 
+                    history.replaceState(history.state, '', targetId === '#home' ? location.pathname + location.search : targetId);
                     window.requestAnimationFrame(step);
 
                     function step(timestamp) {
                         if (!start) start = timestamp;
                         const progress = timestamp - start;
-                        window.scrollTo(0, easeInOutCubic(progress, startPosition, distance, duration));
+                        window.scrollTo(0, easeInOutCubic(Math.min(progress, duration), startPosition, distance, duration));
                         if (progress < duration) window.requestAnimationFrame(step);
                     }
                 }
@@ -928,19 +881,14 @@
             document.getElementById('androidToolModal').classList.remove('active-modal');
             document.body.style.overflow = 'auto';
         }
-        function openRofeSDModal() {
-            document.getElementById('rofesdModal').classList.add('active-modal');
-            document.body.style.overflow = 'hidden';
-        }
+        // הפרטים של כל כלי נמצאים במקום אחד: העמוד שלו במרכז ההורדות
+        function openRofeSDModal() { location.href = 'downloads.html#app/rofesd'; }
         function closeRofeSDModal() {
             document.getElementById('rofesdModal').classList.remove('active-modal');
             document.body.style.overflow = 'auto';
         }
         /* מכשירוט — מודאל, הורדה מ-Google Drive וטוגל פונקציות נוספות */
-        function openMakhshirutModal() {
-            document.getElementById('proModal').classList.add('active-modal');
-            document.body.style.overflow = 'hidden';
-        }
+        function openMakhshirutModal() { location.href = 'downloads.html#app/makhshirut'; }
         function downloadMakhshirut() {
             var a = document.createElement('a');
             a.href = 'https://github.com/shlomoraviv/Raviv-Digital/releases/download/makhshirut-v1.2.0/makhshirut-MTK-setup-1.2.0.exe';
@@ -1318,6 +1266,7 @@
             });
         });
     </script>
+    <script src="nav.js?v=5"></script>
     <script src="admin.js?v=3"></script>
 </body>
 
