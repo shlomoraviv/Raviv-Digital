@@ -17,8 +17,9 @@
     links.forEach(function (a) { a.addEventListener('click', function () { open(false); }); });
 
     // בעמוד הבית: הקו עובר לקישור של האזור שרואים עכשיו
-    var parts = links.filter(function (a) { return a.getAttribute('href').charAt(0) === '#'; }).map(function (a) {
-        return { a: a, el: document.querySelector(a.getAttribute('href')) };
+    var parts = links.map(function (a) {
+        var to = a.getAttribute('data-part') || a.getAttribute('href');
+        return { a: a, el: to.charAt(0) === '#' ? document.querySelector(to) : null };
     }).filter(function (x) { return x.el; });
     function here() {
         nav.classList.toggle('scrolled', window.pageYOffset > 50 || nav.hasAttribute('data-solid'));

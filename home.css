@@ -21,6 +21,13 @@
 #pricing .btn-blue:hover, #contact .btn-blue:hover { background: #24457f; }
 .dark #pricing .btn-blue, .dark #contact .btn-blue { background: #33507f; }
 
+/* ---------- הופעה בזמן גלילה: מהירה ובתנועה קטנה, כדי שלא יהיו רגעים של עמוד ריק ---------- */
+.reveal, .reveal-left, .reveal-right, .scale-up { transition-duration: .4s; }
+.reveal:not(.active) { transform: translateY(14px); }
+.reveal-left:not(.active) { transform: translateX(16px); }
+.reveal-right:not(.active) { transform: translateX(-16px); }
+.scale-up:not(.active) { transform: scale(.97); }
+
 /* ---------- כותרות האזורים ---------- */
 #why-us h2, #services h2, #pricing h2, #downloads h2, #contact h2, #portfolio h3.text-3xl { font-size: 2.125rem; line-height: 1.25; font-weight: 800; margin: 0; }
 #services .text-center.mb-20, #portfolio .text-center.mb-12, #pricing .text-center.mb-16, #downloads .text-center.mb-12 { margin-bottom: 1.75rem; }
