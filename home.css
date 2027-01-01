@@ -131,6 +131,21 @@ html { scroll-padding-top: 3.5rem; }
 .contact-btn { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.9rem; padding: 0.4rem 1.6rem; font-size: 1.05rem; white-space: nowrap; }
 #contact .pt-10 { padding-top: 1.25rem; }
 
+/* הודעת «נשלח!» לא מציצה מתחתית המסך בטלפון */
+#toast-notification { transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), visibility 0.5s; }
+#toast-notification:not(.show) { transform: translateX(-50%) translateY(calc(100% + 40px)); visibility: hidden; }
+
+/* חלון הפנייה: כל הטופס, עם הכפתור «שלח הודעה», נראה בלי לגלול */
+#customContactModal { left: 35px; bottom: 104px; width: 22rem; height: auto; max-height: calc(100vh - 8rem); max-height: calc(100dvh - 8rem); }
+#customContactModal .modal-header { padding: 0.75rem 1rem; }
+#customContactModal .modal-body { padding: 0.9rem 1.25rem 1.1rem; }
+#customContactModal h4 { margin-bottom: 0.6rem; font-size: 1.05rem; line-height: 1.4; }
+#customContactModal .form-group { margin-bottom: 0.6rem; }
+#customContactModal .form-group label { margin-bottom: 0.1rem; }
+#customContactModal .form-group input, #customContactModal .form-group textarea { padding: 0.4rem 0.65rem; }
+#customContactModal .form-group textarea { height: 4.1rem; }
+#customContactModal .send-btn { padding: 0.6rem; }
+
 /* כפתור הפנייה הצף: קטן יותר */
 .floating-contact-btn { width: 52px; height: 52px; left: 35px; font-size: 1.5rem; }
 
@@ -178,6 +193,7 @@ html { scroll-padding-top: 3.5rem; }
     .contact-do { flex-wrap: wrap; gap: 1rem 1.5rem; }
     #contact .pt-10 span { text-wrap: balance; }
     .floating-contact-btn { left: 13px; bottom: 26px; }
+    #customContactModal { left: 13px; bottom: 90px; width: min(22rem, calc(100vw - 26px)); min-width: 0; max-height: calc(100vh - 7rem); max-height: calc(100dvh - 7rem); }
 }
 
 /* טלפון צר: הכיתוב נשאר בשורה אחת */
