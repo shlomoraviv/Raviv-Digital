@@ -21,7 +21,7 @@
     <!-- FontAwesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css?v=20261230">
-    <link rel="stylesheet" href="home.css?v=7">
+    <link rel="stylesheet" href="home.css?v=8">
 </head>
 
 <body class="text-slate-800 leading-relaxed overflow-x-hidden">
@@ -132,7 +132,7 @@
                 <a href="#why-us" class="nav-link hover:text-yellow-400 transition-colors">למה אנחנו</a>
                 <a href="#services" class="nav-link hover:text-yellow-400 transition-colors">שירותים ומוצרים</a>
                 <a href="#pricing" class="nav-link hover:text-yellow-400 transition-colors">מחירון</a>
-                <a href="downloads.html" class="nav-cta">מרכז ההורדות</a>
+                <a href="downloads.html" class="nav-link hover:text-yellow-400 transition-colors">מרכז ההורדות</a>
                 <a href="#contact" class="nav-link hover:text-yellow-400 transition-colors">צור קשר</a>
             </div>
 
@@ -144,7 +144,7 @@
                 </div>
                 
                 <!-- במסכים צרים: כניסה ישירה למרכז ההורדות, גם בלי לפתוח את התפריט -->
-                <a href="downloads.html" class="nav-cta nav-cta-sm" aria-label="מרכז ההורדות"><i class="fa-solid fa-circle-down" aria-hidden="true"></i>הורדות</a>
+                <a href="downloads.html" class="nav-short" aria-label="מרכז ההורדות"><i class="fa-solid fa-circle-down" aria-hidden="true"></i>הורדות</a>
 
                 <button onclick="toggleDarkMode()" class="theme-toggle-btn" title="שינוי מצב תצוגה">
                     <i id="theme-icon" class="fa-solid fa-moon"></i>
@@ -419,7 +419,7 @@
             <!-- התוכנות המרכזיות -->
             <!-- תוכנות הדגל — אייקון בלבד; צילומי המסך מוצגים בכניסה לתוכנה עצמה -->
             <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-6 max-w-6xl mx-auto">
-                <article class="dl-hero-card dl-card-item reveal-right" onclick="openMakhshirutModal()"
+                <article class="dl-hero-card dl-card-item reveal-right" onclick="location.href='downloads.html#app/makhshirut'"
                     data-type="software" data-price="free" data-name="מכשירוט"
                     data-desc="תוכנת Windows מקצועית לניהול ותחזוקת מכשירי Android — 400+ פקודות ADB, Root, שיתוף מסך ועוד"
                     data-tags="מכשירות ADB Root שיתוף מסך MDM אנדרואיד תוכנה חינם">
@@ -439,7 +439,7 @@
                             <button onclick="event.stopPropagation();downloadMakhshirut()" class="dl-btn dl-btn-primary flex-1">
                                 <i class="fa-solid fa-download"></i> הורדה חינם
                             </button>
-                            <button onclick="event.stopPropagation();openMakhshirutModal()" class="dl-btn dl-btn-ghost flex-1">
+                            <button onclick="event.stopPropagation();location.href='downloads.html#app/makhshirut'" class="dl-btn dl-btn-ghost flex-1">
                                 <i class="fa-solid fa-circle-info"></i> לפרטים נוספים
                             </button>
                         </div>
@@ -454,7 +454,7 @@
                         loading="lazy" draggable="false">
                 </a>
 
-                <article class="dl-hero-card dl-card-item reveal-left" onclick="openRofeSDModal()"
+                <article class="dl-hero-card dl-card-item reveal-left" onclick="location.href='downloads.html#app/rofesd'"
                     data-type="app" data-price="partial" data-name="RofeSD"
                     data-desc="אפליקציה פשוטה וחינמית לשחזור מידע מכרטיסי זיכרון שדורשים פרמוט"
                     data-tags="rofesd שחזור מידע כרטיס זיכרון פרמוט אנדרואיד אפליקציה חינם חלקי">
@@ -474,18 +474,18 @@
                             <button onclick="event.stopPropagation();downloadRofeSD()" class="dl-btn dl-btn-emerald flex-1">
                                 <i class="fa-solid fa-download"></i> הורדה חינם
                             </button>
-                            <a href="https://mail.google.com/mail/u/0/?fs=1&to=0556798858b@gmail.com&tf=cm" target="_blank" onclick="event.stopPropagation()" class="dl-btn dl-btn-emerald-ghost flex-1">
-                                <i class="fa-solid fa-envelope"></i> לרכישת הגרסה המלאה
-                            </a>
+                            <button onclick="event.stopPropagation();location.href='downloads.html#app/rofesd'" class="dl-btn dl-btn-ghost flex-1">
+                                <i class="fa-solid fa-circle-info"></i> לפרטים נוספים
+                            </button>
                         </div>
-                        <button onclick="event.stopPropagation();openRofeSDModal()" class="dl-btn dl-btn-ghost w-full mt-3">
-                            <i class="fa-solid fa-circle-info"></i> לפרטים נוספים
-                        </button>
+                        <a href="https://mail.google.com/mail/u/0/?fs=1&to=0556798858b@gmail.com&tf=cm" target="_blank" onclick="event.stopPropagation()" class="dl-btn dl-btn-emerald-ghost w-full mt-2">
+                            <i class="fa-solid fa-envelope"></i> לרכישת הגרסה המלאה
+                        </a>
                     </div>
                 </article>
             </div>
 
-            <!-- שני הכפתורים המרכזיים: כניסה ישירה לכל קטגוריה במרכז ההורדות -->
+            <!-- כניסה ישירה לכל קטגוריה במרכז ההורדות, ולמרכז המלא -->
             <div class="dl-gates reveal">
                 <a class="dl-gate dl-gate-paid" href="downloads.html#paid">
                     <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
@@ -495,10 +495,6 @@
                     <i class="fa-solid fa-circle-down" aria-hidden="true"></i>
                     <span><strong>אפליקציות חינמיות</strong><small>תוכנות, אפליקציות ותוספים להורדה</small></span>
                 </a>
-            </div>
-
-            <!-- כפתור פתיחת מרכז ההורדות המלא -->
-            <div class="dl-more-wrap reveal">
                 <a id="dlMoreLink" class="dl-more-btn" href="downloads.html">
                     <i class="fa-solid fa-arrow-left"></i>
                     <span id="dlMoreLabel">הצג עוד תוכנות וכלים</span>
@@ -512,31 +508,28 @@
     <!-- Contact & Footer -->
     <footer id="contact" class="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 pt-20 pb-10">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
-                <div>
-                    <h2 class="text-3xl font-black text-slate-900 dark:text-white mb-6 font-heebo">צור קשר</h2>
-                    <p class="text-slate-600 dark:text-slate-300 text-lg mb-8 font-heebo flex flex-col gap-2">
+            <div class="contact-card reveal">
+                <div class="contact-tx">
+                    <h2 class="text-3xl font-black text-slate-900 dark:text-white font-heebo">צור קשר</h2>
+                    <p class="text-slate-600 dark:text-slate-300 text-lg font-heebo">
                         <span>יש לכם שאלה? מעוניינים בשירות מותאם אישית? אנחנו כאן לכל פנייה!</span>
-                        <span class="inline-block self-start bg-yellow-400 text-slate-900 px-4 py-1 rounded-lg font-bold shadow-sm">יעוץ חינם!</span>
+                        <span class="contact-free bg-yellow-400 text-slate-900 font-bold">יעוץ חינם!</span>
                     </p>
-                    <div class="flex flex-col gap-6">
-                        <!-- קישור מייל תקין ופעיל דרך Gmail Web -->
-                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=0556798858b@gmail.com" target="_blank" class="flex items-center gap-4 group cursor-pointer hover:no-underline relative z-20">
-                            <div class="w-12 h-12 bg-blue-50 dark:bg-slate-800 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center text-xl group-hover:bg-blue-600 group-hover:text-white transition-all">
-                                <i class="fa-solid fa-envelope"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm text-slate-400">אימייל ליצירת קשר (לחצו לשליחה)</p>
-                                <p class="text-lg font-bold dark:text-white group-hover:text-yellow-500 transition-colors">
-                                    0556798858b@gmail.com
-                                </p>
-                            </div>
-                        </a>
-                    </div>
                 </div>
-                <div class="flex items-center md:justify-end">
-                    <button onclick="toggleContactModal()"
-                        class="btn-blue text-white px-10 py-6 rounded-2xl font-bold text-xl shadow-md shadow-blue-400/20 dark:shadow-none flex items-center gap-3 transition-all">
+                <div class="contact-do">
+                    <!-- קישור מייל תקין ופעיל דרך Gmail Web -->
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=0556798858b@gmail.com" target="_blank" class="contact-mail group hover:no-underline">
+                        <div class="w-11 h-11 bg-blue-50 dark:bg-slate-800 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center text-lg group-hover:bg-blue-600 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-400">אימייל ליצירת קשר</p>
+                            <p class="text-lg font-bold dark:text-white group-hover:text-yellow-500 transition-colors">
+                                0556798858b@gmail.com
+                            </p>
+                        </div>
+                    </a>
+                    <button onclick="toggleContactModal()" class="btn-blue contact-btn font-bold">
                         <i class="fa-solid fa-paper-plane"></i> צור קשר
                     </button>
                 </div>
@@ -568,7 +561,7 @@
             </div>
             <!-- סרטון הדגמה בגודל מלא -->
             <div class="rounded-2xl overflow-hidden border border-slate-600 bg-slate-900 mb-6">
-                <video controls preload="metadata" playsinline style="width:100%; max-height:60vh; display:block; background:#0f172a;">
+                <video controls preload="none" playsinline style="width:100%; max-height:60vh; display:block; background:#0f172a;">
                     <source src="makhshirut-demo.mp4" type="video/mp4">
                     הדפדפן שלך לא תומך בהצגת וידאו. <a href="makhshirut-demo.mp4" target="_blank" style="color:#22d3ee">לצפייה ישירה בסרטון</a>.
                 </video>
@@ -763,7 +756,7 @@
         <i class="fa-solid fa-comment-dots"></i>
     </button>
 
-    <script src="apps-data.js?v=7"></script>
+    <script src="apps-data.js?v=8"></script>
     <script>
         /* ============================================================
            מנהל מסך הפתיחה (Intro) — פעם אחת בכל סשן
@@ -843,11 +836,10 @@
                 btn.firstElementChild.className = 'fa-solid ' + (open ? 'fa-xmark' : 'fa-bars');
             };
             btn.addEventListener('click', function () {
-                if (!menu.children.length) nav.querySelectorAll('.nav-link, .nav-cta:not(.nav-cta-sm)').forEach(function (a) {
+                if (!menu.children.length) nav.querySelectorAll('.nav-link').forEach(function (a) {
                     const c = document.createElement('a');
                     c.href = a.getAttribute('href');
                     c.textContent = a.textContent;
-                    if (a.classList.contains('nav-cta')) c.className = 'is-main';
                     c.addEventListener('click', function (e) {
                         set(false);
                         if (c.getAttribute('href').charAt(0) === '#') { e.preventDefault(); a.click(); }
@@ -861,7 +853,7 @@
             window.addEventListener('resize', function () { if (window.innerWidth >= 1000 && !menu.hidden) set(false); });
         })();
 
-        // אנימציית גלילה איטית
+        // גלילה חלקה: קצרה, והכותרת נעצרת מתחת לסרגל ולא מאחוריו
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -869,10 +861,11 @@
                 const targetElement = document.querySelector(targetId);
                 
                 if (targetElement) {
-                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+                    const targetPosition = Math.max(0, targetElement.getBoundingClientRect().top + window.pageYOffset - 56);
+                    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return window.scrollTo(0, targetPosition);
                     const startPosition = window.pageYOffset;
                     const distance = targetPosition - startPosition;
-                    const duration = 2000; 
+                    const duration = 700;
                     let start = null;
 
                     window.requestAnimationFrame(step);
@@ -880,7 +873,7 @@
                     function step(timestamp) {
                         if (!start) start = timestamp;
                         const progress = timestamp - start;
-                        window.scrollTo(0, easeInOutCubic(progress, startPosition, distance, duration));
+                        window.scrollTo(0, easeInOutCubic(Math.min(progress, duration), startPosition, distance, duration));
                         if (progress < duration) window.requestAnimationFrame(step);
                     }
                 }

@@ -1,13 +1,20 @@
 /* ============================================================
    נתוני מרכז ההורדות — המקור היחיד לכל המוצרים (עמוד הבית ומרכז ההורדות)
 
+   מה שמופיע באתר
+   short      שם קצר לכרטיס, אם השם המלא ארוך
+   brief      משפט קצר לכרטיס ברשימה
+   lead       משפט קצר לראש עמוד המוצר
+   features   מה המוצר עושה: סמל, כותרת, ואם צריך כמה מילים. t הוא השנייה בסרטון שבה רואים את זה
+   steps      הוראות התקנה. dl הוא מספר הקובץ מתוך downloads (0 = הראשון)
+   notice     הערה חשובה
+   gallery    תמונות. w ו-h הם המידות של הקובץ
+   mediaDir   תיקייה באתר שכל סרטון ותמונה שמעלים אליה מופיעים בעמוד המוצר לבד
+   downloads  url + file = קובץ להורדה | contact = פתיחת מייל עם הנושא הזה
    price      'paid' = תוכנות בתשלום | 'free' = אפליקציות חינמיות
    paidEdition  מהדורה בתשלום של מוצר חינמי — מוצגת גם בקטגוריית התשלום
-   kind, tone   שורת הסוג שמתחת לשם, וגוון הצבע של המוצר (blue, gold, green, violet, rose, sky)
-   downloads  url + file = קובץ להורדה | contact = פתיחת מייל עם הנושא הזה
-   gallery    תמונות. w ו-h הם המידות של הקובץ, ולפיהם נקבעת הפריסה (אפשר גם בלעדיהם)
-   mediaDir   תיקייה באתר שכל סרטון ותמונה שמעלים אליה מופיעים בעמוד המוצר לבד
-   phone      מספר להזמנות. מוצג ככפתור חיוג בתיבת הרכישה
+
+   desc, guide, tags, keywords: הטקסט המלא. לא מוצג, החיפוש עובר עליו
    ============================================================ */
 var SOFTWARES = [
     {
@@ -21,8 +28,9 @@ var SOFTWARES = [
         priceText: 'כ־60 ₪',
         showCost: true,
         badge: { text: 'חדש!' },
+        short: 'גרסה כשרה לנגן M36',
+        brief: 'אנדרואיד 15, ללא אינטרנט וללא ווי פיי.',
         desc: 'גרסה כשרה לגמרי: ללא אינטרנט, ללא ווי פיי, עם אפשרות לחסימת התקנות מלאה וזיהוי פנים מובנה.',
-        highlights: ['ללא אינטרנט וללא ווי פיי', 'אפשרות לחסימת התקנות מלאה', 'זיהוי פנים מובנה'],
         tags: ['M36', 'אנדרואיד 15', 'כשר'],
         keywords: 'גירסה קושחה נגן כשר סינון wifi wi-fi וויפי android firmware rom',
         iconImg: 'icons/m36-android15.jpg',
@@ -62,45 +70,29 @@ var SOFTWARES = [
         price: 'paid',
         priceText: '60 ₪',
         badge: { text: 'חדש!' },
+        brief: 'הכלי השווה ביותר למפתחים באנדרואיד.',
+        lead: 'מיועדת בעיקר לנגני M36. הכול בתוך האפליקציה.',
         desc: 'הכלי השווה ביותר למפתחים באנדרואיד: החלפת אפליקציות מערכת לכשרות, כתובת בלוטוס, גיבוי, שחזור ועוד.',
-        highlights: ['הגדרות, SystemUI ומנהל קבצים בגרסה כשרה', 'שינוי והגרלת כתובת בלוטוס', 'מחיקה, גיבוי ושחזור אפליקציות מערכת'],
         tags: ['אנדרואיד', 'M36', 'Root', 'מפתחים'],
         keywords: 'droidi kosherguard כשר הכשרה סיסטם יו systemui הגדרות בוטלדר bootloader lk bluetooth mac אנימציית אתחול bootanimation לוגו נגן',
+        featuresTitle: 'מה האפליקציה עושה?',
+        features: [
+            { icon: 'swap', title: 'החלפה לאפליקציות כשרות', text: 'הגדרות, SystemUI ומנהל קבצים', t: 14.9 },
+            { icon: 'folder', title: 'החלפה מתוך אחסון המכשיר', t: 66.1 },
+            { icon: 'bluetooth', title: 'שינוי כתובת בלוטוס', text: 'כולל הגרלת כתובת חדשה', t: 85.3 },
+            { icon: 'archive', title: 'מחיקה, גיבוי ושחזור', text: 'של אפליקציות מערכת', t: 105.6 },
+            { icon: 'image', title: 'שינוי אנימציית אתחול', text: 'התאמה אוטומטית למכשיר', t: 129.1 },
+            { icon: 'unlock', title: 'מחיקת אזהרת בוטלדר', text: 'בלחיצת כפתור', t: 152.5 },
+            { icon: 'broom', title: 'ניקוי מקום בסיסטם', t: 166.4 },
+            { icon: 'chip', title: 'המרה לאפליקציית מערכת', t: 186.7 }
+        ],
         iconImg: 'icons/droidi.jpg',
         video: 'droidi-demo.mp4',
         videoPoster: 'droidi-demo-poster.jpg',
         videoTitle: 'הדגמה מלאה של דרואידי',
         videoNote: 'ההדגמה הופקה בסביבת הדמיה של נגן M36.',
-        chapters: [
-            { t: 4.3, title: 'כל הכלים במסך אחד' },
-            { t: 14.9, title: 'הגדרות בגרסה כשרה' },
-            { t: 35.2, title: 'SystemUI בגרסה כשרה' },
-            { t: 44.8, title: 'מנהל קבצים ברמת החסימה שבחרתם' },
-            { t: 55.5, title: 'חסימת התקנות' },
-            { t: 66.1, title: 'החלפה מתוך אחסון המכשיר' },
-            { t: 75.7, title: 'חזרה למקור בלחיצה' },
-            { t: 85.3, title: 'שינוי כתובת בלוטוס' },
-            { t: 105.6, title: 'מחיקה, גיבוי ושחזור' },
-            { t: 129.1, title: 'אנימציית אתחול משלכם' },
-            { t: 152.5, title: 'הסרת אזהרת הבוטלדר' },
-            { t: 166.4, title: 'ניקוי מקום מיותר' },
-            { t: 186.7, title: 'הופכים אפליקציה לאפליקציית מערכת' },
-            { t: 199.5, title: 'מצב המכשיר ועריכת הדגם' },
-            { t: 216.5, title: 'התאמה אישית' }
-        ],
         intro: 'האפליקציה מיועדת בעיקר לנגני M36, ומאפשרת להחליף אפליקציות מערכת מקוריות לגרסאות כשרות. הכול בתוך האפליקציה.',
-        featuresTitle: 'מה האפליקציה עושה?',
-        features: [
-            { icon: 'swap', title: 'החלפת אפליקציות מערכת', text: 'הגדרות מקוריות להגדרות כשרות, SystemUI לכשר ומנהל קבצים מקורי לכשר.' },
-            { icon: 'folder', title: 'החלפה מתוך אחסון המכשיר', text: 'אפשר לבחור קובץ ששמור במכשיר ולהחליף ממנו את האפליקציה.' },
-            { icon: 'bluetooth', title: 'שינוי כתובת בלוטוס', text: 'כולל הגרלת כתובת בלוטוס חדשה.' },
-            { icon: 'archive', title: 'מחיקה, גיבוי ושחזור', text: 'של אפליקציות מערכת.' },
-            { icon: 'image', title: 'שינוי אנימציית אתחול', text: 'עם התאמה אוטומטית למכשיר.' },
-            { icon: 'unlock', title: 'מחיקת אזהרת פתיחת בוטלדר', text: 'בלחיצת כפתור נוצר קובץ LK מתוקן, מוכן לצריבה.' },
-            { icon: 'broom', title: 'ניקוי מקום מיותר בסיסטם', text: 'קובצי Cache, קבצים זמניים וגיבויים ישנים.' },
-            { icon: 'chip', title: 'המרה לאפליקציית מערכת', text: 'הופכים אפליקציה רגילה לאפליקציית מערכת.' }
-        ],
-        requirements: 'נדרשות הרשאות Root',
+        requirements: 'דורש Root',
         notice: { title: 'שימו לב!', text: 'אין כל אחריות על השימוש באפליקציה, השימוש הוא על חשבון המשתמש בלבד.' },
         gallery: [
             { src: 'droidi-shot-1.jpg', alt: 'המסך הראשי עם כל הכלים', w: 720, h: 1278 },
@@ -125,8 +117,21 @@ var SOFTWARES = [
         price: 'free',
         flag: true,
         badge: { text: 'תוכנת דגל' },
+        brief: 'ניהול ותחזוקה של מכשירי Android, במקום אחד.',
+        lead: 'ניהול ותחזוקה של מכשירי Android, במקום אחד.',
         desc: 'תוכנת Windows מקצועית לניהול ותחזוקת מכשירי Android, שמרכזת במקום אחד מאות פעולות וכלי ADB בממשק נוח ומסודר.',
         tags: ['אנדרואיד', 'ADB', 'Root', 'שיתוף מסך', 'MDM'],
+        featuresTitle: 'מה התוכנה עושה?',
+        features: [
+            { icon: 'terminal', title: '400+ פקודות ADB' },
+            { icon: 'key', title: 'כלי Root' },
+            { icon: 'apps', title: 'ניהול אפליקציות', text: 'התקנה מרובה והסרה' },
+            { icon: 'devices', title: 'זיהוי וסריקת המכשיר', text: 'כולל אבחון סוללה' },
+            { icon: 'cast', title: 'שיתוף מסך', text: 'בזמן אמת' },
+            { icon: 'policy', title: 'פעולות MDM' },
+            { icon: 'bluetooth', title: 'פעולות Bluetooth', text: 'כולל שינוי כתובת' },
+            { icon: 'ai', title: 'צ\'אט AI' }
+        ],
         iconImg: 'icons/makhshirut.jpg',
         gallery: [
             { src: 'makhshirut-shot-1.png', w: 1907, h: 1032 },
@@ -157,8 +162,19 @@ var SOFTWARES = [
         price: 'free',
         flag: true,
         badge: { text: 'חדש!' },
+        brief: 'שחזור קבצים מכרטיסי זיכרון שלא נפתחים.',
+        lead: 'שחזור קבצים מכרטיסי זיכרון שלא נפתחים.',
         desc: 'אפליקציה פשוטה וחינמית לשחזור מידע מכרטיסי זיכרון שדורשים פרמוט או שאינם נפתחים.',
         tags: ['אנדרואיד', 'שחזור מידע', 'כרטיס זיכרון', 'אופליין'],
+        featuresTitle: 'מה האפליקציה עושה?',
+        features: [
+            { icon: 'sd', title: 'סריקת כרטיסים שדורשים פרמוט' },
+            { icon: 'unarchive', title: 'חילוץ הקבצים', text: 'בחינם: עד 3GB' },
+            { icon: 'restart', title: 'גם אחרי איפוס הכרטיס' },
+            { icon: 'nowifi', title: 'ללא חיבור לאינטרנט' },
+            { icon: 'key', title: 'עם ובלי Root', text: 'בלי Root: קורא כרטיסים' },
+            { icon: 'bolt', title: 'פחות מ־1MB' }
+        ],
         iconImg: 'icons/rofesd.jpg',
         gallery: [
             { src: 'rofesd-shot-1.png', w: 334, h: 593 },
@@ -188,8 +204,13 @@ var SOFTWARES = [
         paidEdition: {
             name: 'RofeSD, הגרסה המלאה',
             badge: { text: 'הגרסה המלאה' },
+            brief: 'שחזור קבצים, ללא מגבלת חילוץ.',
             desc: 'שחזור מידע מכרטיסי זיכרון שדורשים פרמוט או שאינם נפתחים, ללא מגבלת חילוץ.',
-            highlights: ['חילוץ ללא מגבלה (בגרסה החינמית: עד 3GB)', 'עבודה מלאה ללא חיבור לאינטרנט', 'תמיכה במכשירים עם ובלי Root'],
+            features: [
+                { icon: 'unarchive', title: 'חילוץ ללא מגבלה', text: 'במקום 3GB בחינם' },
+                { icon: 'nowifi', title: 'ללא חיבור לאינטרנט' },
+                { icon: 'key', title: 'עם ובלי Root' }
+            ],
             cta: { label: 'לרכישת הגרסה המלאה', contact: 'רכישת הגרסה המלאה של RofeSD' }
         }
     },
@@ -200,8 +221,19 @@ var SOFTWARES = [
         tone: 'green',
         type: 'app',
         price: 'free',
+        brief: 'מעל 40,000 עסקים ומוסדות, ללא אינטרנט.',
+        lead: 'עסקים ונקודות עניין, לגמרי ללא אינטרנט.',
         desc: 'מדריך עסקים ונקודות עניין חכם הפועל אופליין באופן מלא וללא חיבור לאינטרנט. האפליקציה כוללת מאגר מסונן ומותאם לציבור החרדי של מעל 40,000 עסקים ומוסדות ב-20 ערים, עם מנוע חיפוש מהיר המבין שגיאות כתיב וניסוחים חופשיים, מפה מקומית, וממשק נוח בעברית (RTL) במצב בהיר וכהה! חינם לגמרי!',
         tags: ['אופליין', 'עסקים', 'נקודות עניין', 'מפה מקומית', 'חיפוש חכם', 'חינם'],
+        featuresTitle: 'מה יש באפליקציה?',
+        features: [
+            { icon: 'store', title: 'מעל 40,000 עסקים ומוסדות' },
+            { icon: 'city', title: '20 ערים' },
+            { icon: 'verified', title: 'מאגר מסונן לציבור החרדי' },
+            { icon: 'find', title: 'חיפוש שמבין שגיאות כתיב' },
+            { icon: 'map', title: 'מפה מקומית' },
+            { icon: 'night', title: 'מצב בהיר וכהה' }
+        ],
         iconImg: 'icons/business-guide.jpg',
         downloads: [
             { label: 'הורדת האפליקציה', url: 'nekudot-iniyan.apk', file: 'nekudot-iniyan.apk', ext: 'APK', size: '12MB' }
@@ -212,12 +244,19 @@ var SOFTWARES = [
         name: 'Android Tool Pro',
         kind: 'תוכנה למפתחים',
         tone: 'sky',
-        highlights: ['שאיבת גרסה מלאה בלחיצת כפתור', 'גיבויים', 'ניהול קבצי מערכת'],
         keywords: 'firmware extraction אנדרואיד',
         type: 'software',
         price: 'paid',
+        brief: 'שאיבת גרסה מלאה, גיבויים וניהול קבצי מערכת.',
+        lead: 'כלי למפתחי אנדרואיד.',
         desc: 'כלי למפתחים לשאיבת גרסה מלאה (Firmware Extraction), גיבויים וניהול קבצי מערכת ברמה הגבוהה ביותר.',
         tags: ['שאיבת קושחה', 'גיבויים', 'מפתחים'],
+        featuresTitle: 'מה התוכנה עושה?',
+        features: [
+            { icon: 'download', title: 'שאיבת גרסה מלאה', text: 'בלחיצת כפתור' },
+            { icon: 'archive', title: 'גיבויים' },
+            { icon: 'files', title: 'ניהול קבצי מערכת' }
+        ],
         iconImg: 'icons/android-tool-pro.jpg',
         guide: [
             { type: 'p', text: 'שלום חברים, במשך הרבה זמן פיתחתי תוכנה שתעזור לנו בתור מפתחי אנדרואיד במקום לשאוב ידני בלחיצת כפתור.' },
@@ -235,8 +274,17 @@ var SOFTWARES = [
         keywords: 'google translate תרגום תירגום גוגל תרגם',
         type: 'app',
         price: 'free',
+        brief: 'תרגום תמונות וטקסט, בלי אינטרנט.',
+        lead: 'תרגום תמונות וטקסט, בלי אינטרנט.',
         desc: 'תרגום תמונות אופליין — ערכת מדריך מלא עם קבצי שפה: אידיש, ערבית ואנגלית ← עברית.',
         tags: ['תרגום תמונות', 'אופליין', 'אידיש', 'ערבית', 'אנגלית'],
+        featuresTitle: 'מה האפליקציה עושה?',
+        features: [
+            { icon: 'translate', title: 'אידיש, ערבית ואנגלית', text: 'לעברית' },
+            { icon: 'image', title: 'תרגום תמונות', text: 'משפה זרה לעברית' },
+            { icon: 'text', title: 'תרגום טקסט', text: 'לשני הכיוונים' },
+            { icon: 'nowifi', title: 'בלי אינטרנט' }
+        ],
         iconImg: 'icons/google-translate-offline.jpg',
         gallery: [
             { src: 'translate-shot-1.png', w: 640, h: 1136 },
@@ -270,10 +318,16 @@ var SOFTWARES = [
                 }
             ] }
         ],
+        steps: [
+            { title: 'התקנת האפליקציה', text: 'מחלצים, מתקינים ומאשרים גישה לקבצים.', dl: 0 },
+            { title: 'העתקת תיקיית השפות', text: 'מחלצים ומעתיקים לאחסון הפנימי.', dl: 1 },
+            { title: 'הפעלת הקבצים', text: 'פותחים את האפליקציה, לוחצים Copy וממתינים כ־20 שניות.' },
+            { title: 'התקנת Google Translate', text: 'מתקינים, והתרגום עובד בלי אינטרנט.', dl: 2 }
+        ],
         downloads: [
-            { label: 'הורדת קובץ ההתקנה', url: 'https://mitmachim.top/assets/uploads/files/1754813545237-0d6b2b0b-d873-44e8-a66f-63ad115c0724-%D7%94%D7%A2%D7%AA%D7%A7.rar', external: true, ext: 'RAR' },
-            { label: 'תיקיית השפות (Google Drive)', url: 'https://drive.google.com/file/d/1uXn46XVvK7Uq2Np_Ked9DYuUvA5kezKe/view', external: true, icon: 'folder' },
-            { label: 'הורדת Google Translate', url: 'translate_6.49.0.485157701.1-release.apk', file: 'translate_6.49.0.485157701.1-release.apk', ext: 'APK', size: '39MB' }
+            { label: 'הורדה', url: 'https://mitmachim.top/assets/uploads/files/1754813545237-0d6b2b0b-d873-44e8-a66f-63ad115c0724-%D7%94%D7%A2%D7%AA%D7%A7.rar', external: true, ext: 'RAR' },
+            { label: 'תיקיית השפות', url: 'https://drive.google.com/file/d/1uXn46XVvK7Uq2Np_Ked9DYuUvA5kezKe/view', external: true, icon: 'folder' },
+            { label: 'הורדה', url: 'translate_6.49.0.485157701.1-release.apk', file: 'translate_6.49.0.485157701.1-release.apk', ext: 'APK', size: '39MB' }
         ]
     },
     {
@@ -284,8 +338,17 @@ var SOFTWARES = [
         keywords: 'dislike דיסלייקים מתמחים',
         type: 'extension',
         price: 'free',
+        brief: 'מבקש אישור לפני "דיס" בפורומים.',
+        lead: 'מונע "דיס" בטעות בפורומים.',
         desc: 'תוסף שמונע סימוני "דיס" בטעות בפורומים — מציג חלונית אזהרה ומבקש אישור לפני שליחת הדיס.',
         tags: ['אזהרה לפני דיס', 'פורומים', 'מניעת לחיצות בטעות'],
+        featuresTitle: 'מה התוסף עושה?',
+        features: [
+            { icon: 'tap', title: 'חלונית אישור', text: 'לפני כל דיס' },
+            { icon: 'block', title: 'מונע לחיצה בטעות' },
+            { icon: 'balance', title: 'לא משנה את הדירוג' },
+            { icon: 'bolt', title: 'פשוט וקליל' }
+        ],
         iconImg: 'icons/dislike-alert.jpg',
         gallery: [
             { src: 'dislike-shot-1.png', w: 648, h: 574 }
@@ -307,8 +370,21 @@ var SOFTWARES = [
         keywords: 'קוויק נוט פתק',
         type: 'software',
         price: 'free',
+        brief: 'פתקים ותזכורות בסגנון מחברת.',
+        lead: 'פתקים ותזכורות בסגנון מחברת.',
         desc: 'תוכנה קטנה ומהירה לפתקים ותזכורות בסגנון מחברת — נפתחת בצד המסך בלי להפריע לעבודה.',
         tags: ['פתקים', 'תזכורות', 'מחברת דיגיטלית', 'Windows'],
+        featuresTitle: 'מה התוכנה עושה?',
+        features: [
+            { icon: 'side', title: 'חלון צר בצד המסך' },
+            { icon: 'note', title: 'שורות כמו במחברת' },
+            { icon: 'alarm', title: 'תזכורות', text: 'גם כשהתוכנה סגורה' },
+            { icon: 'music', title: 'צליל או שיר לבחירה' },
+            { icon: 'keyboard', title: 'Ctrl + Shift + Q', text: 'פתיחה מכל מקום' },
+            { icon: 'checklist', title: 'רשימת מטלות או פנקס' },
+            { icon: 'night', title: 'מצב כהה ובהיר' },
+            { icon: 'folder', title: 'כל הפתקים בתיקייה אחת' }
+        ],
         iconImg: 'icons/quicknote-genius.jpg',
         gallery: [
             { src: 'quicknote-shot-2.png', w: 374, h: 697 },
@@ -356,12 +432,24 @@ var SOFTWARES = [
         keywords: 'תמונת אתחול לוגו פאסטבוט logo.bin',
         type: 'software',
         price: 'free',
+        brief: 'צריבת תמונת אתחול לאנדרואיד מהמחשב.',
+        lead: 'החלפת תמונת האתחול מהמחשב.',
         desc: 'כלי פשוט לצריבת תמונת אתחול (logo.bin) לאנדרואיד מהמחשב, במספר פעולות בלבד.',
         tags: ['צריבת לוגו', 'Fastboot', 'Bootloader', 'MTK'],
+        featuresTitle: 'מה התוכנה עושה?',
+        features: [
+            { icon: 'usb', title: 'התקנת ובדיקת דרייברים' },
+            { icon: 'bolt', title: 'מעבר למצב Fastboot' },
+            { icon: 'unlock', title: 'פתיחת Bootloader' },
+            { icon: 'upload', title: 'טעינת קובץ logo.bin' },
+            { icon: 'image', title: 'צריבת תמונת האתחול' },
+            { icon: 'restart', title: 'הפעלה מחדש' }
+        ],
         iconImg: 'icons/adb-fastboot-pro.jpg',
         gallery: [
             { src: 'adbfastboot-shot-1.png', w: 480, h: 972 }
         ],
+        notice: { title: 'חשוב:', text: 'נדרש Bootloader פתוח. הפתיחה עלולה לאפס את המכשיר לחלוטין.' },
         guide: [
             { type: 'p', text: 'בניתי תוכנה קטנה ופשוטה שמאפשרת להחליף את תמונת האתחול במכשיר באמצעות מספר פעולות בלבד, ללא צורך במדריכים מורכבים.' },
             { type: 'p', text: '<strong>התוכנה כוללת:</strong>' },
@@ -381,8 +469,17 @@ var SOFTWARES = [
         keywords: 'yad2 יד2 היילייטר דירות',
         type: 'extension',
         price: 'free',
+        brief: 'מדגיש מודעות שכבר נקראו ביד 2.',
+        lead: 'מדגיש מודעות שכבר נקראו ביד 2.',
         desc: 'תוסף שמדגיש מודעות שכבר נקראו ביד 2, מסיר ממומנים ושולח למייל מודעות שתואמות לקריטריונים.',
         tags: ['הדגשת נקראו', 'הסרת ממומנים', 'התראות מייל', 'יד 2'],
+        featuresTitle: 'מה התוסף עושה?',
+        features: [
+            { icon: 'marker', title: 'הדגשת מודעות שנקראו' },
+            { icon: 'palette', title: 'צבע אישי או סימון V' },
+            { icon: 'block', title: 'הסרת מודעות ממומנות' },
+            { icon: 'mail', title: 'מודעות מתאימות למייל' }
+        ],
         iconImg: 'icons/yad2-highlighter.jpg',
         gallery: [
             { src: 'yad2-shot-4.png', w: 825, h: 861 },
@@ -402,6 +499,13 @@ var SOFTWARES = [
                 { n: 5, title: 'סיום', lines: ['התוסף יתווסף לרשימת התוספים ויהיה זמין מסרגל הכלים.'] }
             ] }
         ],
+        steps: [
+            { title: 'חילוץ', text: 'מחלצים את קובץ ה־ZIP.' },
+            { title: 'עמוד התוספים', text: 'פותחים <strong dir="ltr">chrome://extensions</strong>' },
+            { title: 'מצב מפתח', text: 'מפעילים Developer mode.' },
+            { title: 'טעינה', text: 'לוחצים Load unpacked ובוחרים את התיקייה.' },
+            { title: 'מוכן', text: 'התוסף בסרגל הכלים.' }
+        ],
         downloads: [
             { label: 'הורדת התוסף', url: 'yad2-highlighter-v1.5.2.zip', file: 'yad2-highlighter-v1.5.2.zip', ext: 'ZIP', size: '0.1MB' }
         ]
@@ -414,8 +518,17 @@ var SOFTWARES = [
         keywords: 'איות מתמחים טופ gmail הגהה',
         type: 'extension',
         price: 'free',
+        brief: 'בודק שגיאות כתיב לפני השליחה, בעזרת AI.',
+        lead: 'בודק שגיאות כתיב לפני השליחה, בעזרת AI.',
         desc: 'תוסף לבדיקת שגיאות כתיב בעזרת AI במייל/פורומים — בודק אוטומטית את ההודעה לפני שליחה ומציע תיקונים.',
         tags: ['בדיקת כתיב', 'AI', 'מייל', 'פורומים', 'Gemini'],
+        featuresTitle: 'מה התוסף עושה?',
+        features: [
+            { icon: 'spell', title: 'בדיקה אוטומטית לפני שליחה' },
+            { icon: 'idea', title: 'מציע תיקון בחלונית' },
+            { icon: 'rule', title: 'מתקנים, שולחים או מבטלים' },
+            { icon: 'forum', title: 'במייל ובפורומים' }
+        ],
         iconImg: 'icons/spellcheck.jpg',
         gallery: [
             { src: 'spellcheck-shot-1.png', w: 657, h: 919 },
@@ -454,6 +567,13 @@ var SOFTWARES = [
                 }
             ] }
         ],
+        steps: [
+            { title: 'הורדה וחילוץ', text: 'מחלצים את קובץ ה־ZIP.' },
+            { title: 'עמוד התוספים', text: 'פותחים <strong dir="ltr">chrome://extensions</strong>' },
+            { title: 'מצב מפתח', text: 'מפעילים Developer mode.' },
+            { title: 'טעינה', text: 'לוחצים Load unpacked ובוחרים את התיקייה.' },
+            { title: 'מפתח AI', text: 'מזינים מפתח Gemini חינמי מ־Google AI Studio.' }
+        ],
         downloads: [
             { label: 'הורדת התוסף', url: 'raviv-spellcheck-extension-3.zip', file: 'raviv-spellcheck-extension-3.zip', ext: 'ZIP', size: '36KB' }
         ]
@@ -466,8 +586,17 @@ var SOFTWARES = [
         keywords: 'mitmachim top offline',
         type: 'app',
         price: 'free',
+        brief: 'פורום מתמחים טופ, בלי אינטרנט.',
+        lead: 'פורום מתמחים טופ, בלי אינטרנט.',
         desc: 'אפליקציה לצפייה בתוכן פורום מתמחים טופ באופן אופליין לחלוטין — קריאת דיונים, מאמרים והודעות בלי חיבור לאינטרנט.',
         tags: ['אופליין', 'פורום', 'מתמחים טופ', 'קריאה'],
+        featuresTitle: 'מה יש באפליקציה?',
+        features: [
+            { icon: 'article', title: 'דיונים ומאמרים' },
+            { icon: 'campaign', title: 'הודעות מערכת' },
+            { icon: 'find', title: 'קטגוריות וחיפוש' },
+            { icon: 'nowifi', title: 'בלי אינטרנט' }
+        ],
         iconImg: 'icons/mitmachim-offline.jpg',
         gallery: [
             { src: 'mitmachim-shot-main.jpg', w: 658, h: 1190 },
@@ -486,12 +615,24 @@ var SOFTWARES = [
         keywords: 'flashlight פלאש תאורה',
         type: 'app',
         price: 'free',
+        brief: 'פנס פשוט ונוח, במיוחד ל־M36.',
+        lead: 'פנס פשוט ונוח, במיוחד ל־M36.',
         desc: 'אפליקציית פנס פשוטה ונוחה, שפותחה במיוחד עבור M36, עם הפעלה באמצעות ניעור, כפתור המצלמה, אריח מהיר, טיימר, SOS ועוד — ללא Root.',
         tags: ['ניעור', 'כפתור המצלמה', 'אריח מהיר', 'טיימר', 'SOS'],
+        featuresTitle: 'מה האפליקציה עושה?',
+        features: [
+            { icon: 'shake', title: 'הדלקה בניעור', text: 'עם רגישות מתכווננת' },
+            { icon: 'camera', title: 'כפתור המצלמה ב־M36' },
+            { icon: 'tiles', title: 'אריח מהיר' },
+            { icon: 'timer', title: 'טיימר לכיבוי אוטומטי' },
+            { icon: 'sos', title: 'מצב SOS' },
+            { icon: 'nokey', title: 'ללא Root' }
+        ],
         iconImg: 'icons/flashlight.jpg',
         gallery: [
             { src: 'flashlight-shot-1.png', w: 366, h: 643 }
         ],
+        notice: { title: 'חשוב לדעת:', text: 'להפעלה בכפתור המצלמה צריך לאשר הרשאת נגישות.' },
         guide: [
             { type: 'p', text: '<span class="notice-box">פיתחתי, במיוחד עבור מכשיר <strong>M36</strong>, אפליקציית פנס פשוטה, נוחה ויעילה, הכוללת מגוון פונקציות שימושיות — <strong>ללא צורך בהרשאות Root</strong>.</span>' },
             { type: 'p', text: '<strong>ממשק נקי ונוח</strong>, עם אפשרות להדליק את הפנס במהירות בלחיצה על כפתור המצלמה.' },

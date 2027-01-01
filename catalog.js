@@ -19,8 +19,8 @@
         script: { one: 'סקריפט', many: 'סקריפטים' }
     };
     const CATS = {
-        paid: { title: 'תוכנות בתשלום', icon: 'paid', unit: ['מוצר אחד', 'מוצרים'] },
-        free: { title: 'אפליקציות חינמיות', icon: 'free', unit: ['פריט אחד', 'פריטים'] }
+        paid: { title: 'תוכנות בתשלום' },
+        free: { title: 'אפליקציות חינמיות' }
     };
     const SHAPES = ['cookie', 'clover', 'flower', 'penta', 'sunny', 'squircle', 'burst'];
     const TONES = ['blue', 'gold', 'green', 'violet', 'rose', 'sky'];
@@ -34,7 +34,6 @@
     };
     const ic = function (n, cls) { return '<svg class="i' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; };
     const shape = function (n) { return '<svg aria-hidden="true"><use href="#s-' + n + '"/></svg>'; };
-    const count = function (cat, n) { return n === 1 ? CATS[cat].unit[0] : n + ' ' + CATS[cat].unit[1]; };
     const mailUrl = function (subject) {
         return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + MAIL + (subject ? '&su=' + encodeURIComponent(subject) : '');
     };
@@ -80,10 +79,8 @@
         const card = cell.closest('.card'), e = BY_ID[current];
         cell.remove();
         if (!e || !card) return;
-        if ($('.cell', card)) return fit(e);
-        if (card.closest('.has-tall')) { card.remove(); return fit(e); }
-        $('.p-body', elProduct).innerHTML = bodyHtml(e, []);
-        wireBody(e);
+        if (!$('.cell', card)) card.remove();
+        fit();
     }
     window.addEventListener('load', function () {
         $$('img').forEach(function (im) { if (im.complete && !im.naturalWidth) useCdn(im); });
@@ -95,16 +92,17 @@
     const LIST = [];
     const BY_ID = {};
     SOFTWARES.forEach(function (p) {
-        LIST.push({ id: p.id, cat: p.price === 'paid' ? 'paid' : 'free', p: p, name: p.name, desc: p.desc, highlights: p.highlights, badge: p.badge, downloads: p.downloads || [], priceText: p.priceText });
+        LIST.push({ id: p.id, cat: p.price === 'paid' ? 'paid' : 'free', p: p, name: p.name, brief: p.brief || p.desc, lead: p.lead, features: p.features || [], badge: p.badge, downloads: p.downloads || [], priceText: p.priceText });
         if (p.paidEdition) {
             const e = p.paidEdition;
-            LIST.push({ id: p.id + '-full', cat: 'paid', edition: true, p: p, name: e.name, desc: e.desc, highlights: e.highlights, badge: e.badge, downloads: [e.cta], priceText: e.priceText });
+            LIST.push({ id: p.id + '-full', cat: 'paid', edition: true, p: p, name: e.name, brief: e.brief || e.desc, lead: e.brief, features: e.features || [], badge: e.badge, downloads: [e.cta], priceText: e.priceText });
         }
     });
     LIST.forEach(function (e, i) {
         e.order = (e.p.flag && !e.edition ? 0 : e.edition ? 2 : 1) * 100 + i;
         e.type = TYPES[e.p.type] || TYPES.app;
         e.kind = e.p.kind || e.type.one;
+        e.short = !e.edition && e.p.short || e.name.split(/ [-—] /)[0];
         e.shape = SHAPES[i % SHAPES.length];
         e.tone = 't-' + (e.p.tone || TONES[i % TONES.length]);
         BY_ID[e.id] = e;
@@ -130,8 +128,7 @@
     LIST.forEach(function (e) {
         const p = e.p;
         const body = [].concat(
-            (p.features || []).map(function (f) { return f.title + ' ' + (f.text || ''); }),
-            (p.chapters || []).map(function (c) { return c.title; }),
+            e.features.map(function (f) { return f.title + ' ' + (f.text || ''); }),
             (p.guide || []).map(function (g) { return g.text || (g.items && g.items.join(' ')) || (g.steps || []).map(function (s) { return s.title + ' ' + (s.lines || []).join(' '); }).join(' '); }),
             [p.headline, p.intro]
         ).join(' ');
@@ -139,7 +136,7 @@
         e.idx = [
             [mk(e.name), 60],
             [mk((p.tags || []).join(' ') + ' ' + (p.keywords || '') + ' ' + e.type.one + ' ' + e.type.many + ' ' + e.kind + ' ' + CATS[e.cat].title), 34],
-            [mk(e.desc + ' ' + (e.highlights || []).join(' ')), 20],
+            [mk(e.brief + ' ' + (e.edition ? p.paidEdition : p).desc), 20],
             [mk(body), 6]
         ];
     });
@@ -235,10 +232,8 @@
     };
     const art = function (e) { return '<div class="art">' + shape(e.shape) + img(e, true) + '</div>'; };
     const price = function (e) {
-        return '<p class="price' + (e.cat === 'paid' && !e.priceText ? ' is-quote' : '') + '">' + esc(e.cat === 'paid' ? e.priceText || 'לפי הצעת מחיר' : 'חינם') + '</p>';
-    };
-    const ticks = function (e, words) {
-        return (e.highlights || []).length ? '<ul class="ticks">' + e.highlights.map(function (h) { return '<li>' + ic('tick') + '<span>' + mark(h, words) + '</span></li>'; }).join('') + '</ul>' : '';
+        const text = e.cat === 'paid' ? e.priceText : 'חינם';
+        return text ? '<p class="price">' + (e.p.showCost && current ? '<small>עולה</small> ' : '') + esc(text) + '</p>' : '';
     };
 
     /* כמה עמודות תופס כל פריט ברשת של c עמודות, כדי שלא יישאר מקום ריק בסוף */
@@ -263,11 +258,10 @@
     function paidCard(e, words, css) {
         return '<article class="tile ' + e.tone + '" style="' + css + '"><div class="tile-in">' + art(e) +
             '<div class="tile-side">' + (e.badge ? '<span class="new">' + esc(e.badge.text) + '</span>' : '') + price(e) + '</div>' +
-            '<div class="tile-tx"><h3><a class="hit" href="#app/' + e.id + '">' + mark(e.name, words) + '</a></h3><p class="kind">' + esc(e.kind) + '</p>' +
-            '<p class="tile-desc">' + mark(e.desc, words) + '</p>' + ticks(e, words) + '</div>' +
-            '<div class="acts">' +
+            '<div class="tile-tx"><h3><a class="hit" href="#app/' + e.id + '">' + mark(e.short, words) + '</a></h3><p class="tile-desc">' + mark(e.brief, words) + '</p></div>' +
+            '<div class="acts"><span class="btn">' + (e.priceText ? 'לרכישה' : 'להצעת מחיר') + '</span>' +
             (e.p.video && !e.edition ? '<a class="btn btn--light over" href="#app/' + e.id + '" data-play aria-label="צפייה בהדגמה של ' + esc(e.name) + '">' + ic('play') + 'הדגמה</a>' : '') +
-            '<span class="btn">' + (e.priceText ? 'לרכישה' : 'להצעת מחיר') + '</span></div></div></article>';
+            '</div></div></article>';
     }
 
     /* התמונה מוצגת (ונטענת) רק בכרטיס רחב */
@@ -279,13 +273,13 @@
     function freeCard(e, words, css) {
         const d = e.downloads.length === 1 ? e.downloads[0] : null;
         return '<article class="item ' + e.tone + '" style="' + css + '"><div class="item-in"><div class="item-tx">' +
-            '<div class="item-top">' + img(e) + '<div><h3><a class="hit" href="#app/' + e.id + '">' + mark(e.name, words) + '</a></h3><p class="kind">' + esc(e.kind) + '</p></div></div>' +
-            '<p>' + mark(e.desc, words) + '</p>' +
+            '<div class="item-top">' + img(e) + '<div><h3><a class="hit" href="#app/' + e.id + '">' + mark(e.short, words) + '</a></h3><p class="kind">' + esc(e.kind) + '</p></div></div>' +
+            '<p>' + mark(e.brief, words) + '</p>' +
             '<div class="item-foot">' +
             (d ? '<a class="btn btn--tonal over" ' + dlAttrs(d) + ' aria-label="הורדת ' + esc(e.name) + '">' + ic('download') + 'הורדה</a>' + (d.size ? '<bdi>' + esc(d.size) + '</bdi>' : '')
-                : e.downloads.length ? '<span class="btn btn--tonal">' + ic('download') + 'להורדה ולמדריך</span>'
+                : e.downloads.length ? '<span class="btn btn--tonal">' + ic('download') + 'הורדה</span>'
                     : '<a class="btn btn--tonal over" ' + dlAttrs({ contact: e.name }) + '>' + ic('mail') + 'יצירת קשר</a>') +
-            '<span class="go">לפרטים' + ic('chev-l') + '</span></div></div>' + picture(e) + '</div></article>';
+            '<span class="go">' + ic('chev-l') + '</span></div></div>' + picture(e) + '</div></article>';
     }
 
     const grid = function (cat, items, words) {
@@ -317,28 +311,22 @@
 
     function renderTabs(hits) {
         $('.cats').classList.toggle('is-all', !hits && state.cat === 'all');
-        $$('.cat').forEach(function (b) {
-            const cat = b.dataset.cat;
-            const n = (hits || LIST).filter(function (e) { return e.cat === cat; }).length;
-            b.setAttribute('aria-pressed', !hits && state.cat === cat ? 'true' : 'false');
-            $('[data-count]', b).textContent = hits ? (n ? results(n) : 'אין תוצאות') : count(cat, n);
-        });
+        $$('.cat').forEach(function (b) { b.setAttribute('aria-pressed', !hits && state.cat === b.dataset.cat ? 'true' : 'false'); });
         paintShelf(hits);
     }
 
     const head = function (cat, extra, side) {
         return '<div class="head"><h2>' + CATS[cat].title + (extra ? '<span>' + extra + '</span>' : '') + '</h2>' + (side || '') + '</div>';
     };
-    const toAll = '<button type="button" class="chip chip--all" data-go="all">' + ic('all') + 'הצגת כל המוצרים</button>';
 
     function chips(items) {
         const types = Object.keys(TYPES).filter(function (t) { return items.some(function (e) { return e.p.type === t; }); });
         if (types.length < 2) return '';
-        const one = function (k, label, icon, n) {
-            return '<button type="button" class="chip" data-type="' + k + '" aria-pressed="' + (state.type === k) + '">' + ic(state.type === k ? 'check' : icon) + esc(label) + ' ' + n + '</button>';
+        const one = function (k, label, icon) {
+            return '<button type="button" class="chip" data-type="' + k + '" aria-pressed="' + (state.type === k) + '">' + ic(state.type === k ? 'check' : icon) + esc(label) + '</button>';
         };
-        return '<div class="chips" role="group" aria-label="סינון לפי סוג">' + one('all', 'הכול', 'check', items.length) +
-            types.map(function (t) { return one(t, TYPES[t].many, t, items.filter(function (e) { return e.p.type === t; }).length); }).join('') + (state.cat === 'free' ? toAll : '') + '</div>';
+        return '<div class="chips" role="group" aria-label="סינון לפי סוג">' + one('all', 'הכול', 'check') +
+            types.map(function (t) { return one(t, TYPES[t].many, t); }).join('') + '</div>';
     }
 
     function renderCatalog(animate) {
@@ -347,23 +335,23 @@
         if (!q) {
             const free = inCat('free'), some = state.type === 'all' ? free : free.filter(function (e) { return e.p.type === state.type; });
             elPanel.innerHTML =
-                (state.cat === 'free' ? '' : head('paid', '', state.cat === 'paid' ? toAll : '') + grid('paid', inCat('paid'))) +
+                (state.cat === 'free' ? '' : head('paid') + grid('paid', inCat('paid'))) +
                 (state.cat === 'paid' ? '' : head('free', '', chips(free)) + grid('free', some));
             renderTabs(null);
-            elLive.textContent = state.cat === 'all' ? 'כל המוצרים: ' + LIST.length : CATS[state.cat].title + ': ' + count(state.cat, state.cat === 'free' ? some.length : inCat('paid').length);
+            elLive.textContent = state.cat === 'all' ? 'כל המוצרים' : CATS[state.cat].title;
         } else {
             const r = find(q);
             const by = function (c) { return r.hits.filter(function (e) { return e.cat === c; }); };
             const paid = by('paid'), free = by('free');
-            let html = r.note ? '<p class="note">' + ic('info') + esc(r.note) + '</p>' : '';
+            let html = r.note ? '<p class="note">' + esc(r.note) + '</p>' : '';
             if (r.hits.length) {
                 const parts = [['paid', paid], ['free', free]].filter(function (x) { return x[1].length; });
                 // הקבוצה שבה ההתאמה הטובה ביותר מוצגת ראשונה
                 parts.sort(function (a, b) { return r.hits.indexOf(a[1][0]) - r.hits.indexOf(b[1][0]); });
                 html += parts.map(function (x) { return head(x[0], results(x[1].length)) + grid(x[0], x[1], r.words); }).join('');
             } else {
-                html += '<div class="empty"><h2>לא נמצאו תוצאות עבור «' + esc(q) + '»</h2><p>אפשר לנסות מילה אחרת, או לעבור על כל הרשימה.</p>' +
-                    '<div><button type="button" class="btn" data-go="all">הצגת כל המוצרים</button></div></div>';
+                html += '<div class="empty"><h2>לא נמצאו תוצאות עבור «' + esc(q) + '»</h2>' +
+                    '<div><button type="button" class="btn" data-go="all">לכל המוצרים</button></div></div>';
             }
             elPanel.innerHTML = html;
             renderTabs(r.hits);
@@ -427,7 +415,7 @@
     });
     elQ.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && elQ.value) { ev.preventDefault(); clearSearch(); } });
     document.addEventListener('keydown', function (ev) {
-        if (ev.key !== '/' && ev.key !== '.' || ev.ctrlKey || ev.metaKey || ev.altKey || elCatalog.hidden || !elLb.hidden) return;
+        if (ev.ctrlKey || ev.metaKey || ev.altKey || elCatalog.hidden || !elLb.hidden) return;
         if (ev.code !== 'Slash' || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
         ev.preventDefault();
         elQ.focus();
@@ -438,25 +426,17 @@
        עמוד מוצר
        ============================================================ */
     const time = function (t) { t = Math.floor(t); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); };
-    const section = function (id, title, body, cls, small) {
-        return '<section class="sec ' + (cls || '') + '" aria-labelledby="' + id + '"><h2 id="' + id + '">' + esc(title) + (small ? '<small>' + esc(small) + '</small>' : '') + '</h2>' + body + '</section>';
+    const section = function (title, body, cls) {
+        return '<section class="sec ' + (cls || '') + '" aria-label="' + esc(title) + '">' + body + '</section>';
     };
 
     /* סרטון אנכי, למשל '9 / 16' */
     const isTall = function (ratio) { const r = String(ratio || '').split('/').map(parseFloat); return r[0] < r[1]; };
 
     function playerHtml(src, poster, title, ratio) {
-        return '<div class="player' + (isTall(ratio) ? ' is-tall' : '') + '"' + (ratio ? ' style="aspect-ratio:' + esc(ratio) + '"' : '') + '><video playsinline preload="' + (poster ? 'none' : 'metadata') + '" src="' + esc(src) + '"' + (poster ? ' poster="' + esc(poster) + '"' : '') + ' aria-label="' + esc(title) + '"></video>' +
+        return '<div class="player' + (isTall(ratio) ? ' is-tall' : '') + '"' + (ratio ? ' data-r="' + (parseFloat(ratio) / parseFloat(ratio.split('/')[1])).toFixed(4) + '"' : '') + (ratio ? ' style="aspect-ratio:' + esc(ratio) + '"' : '') + '><video playsinline preload="' + (poster ? 'none' : 'metadata') + '" src="' + esc(src) + '"' + (poster ? ' poster="' + esc(poster) + '"' : '') + ' aria-label="' + esc(title) + '"></video>' +
             '<button type="button" class="play" aria-label="הפעלת הסרטון">' + ic('play') + '</button></div>';
     }
-    function videoHtml(p) {
-        const ch = p.chapters || [];
-        return '<div class="video' + (ch.length ? ' has-chap' : '') + '">' + playerHtml(p.video, p.videoPoster, p.videoTitle || 'סרטון הדגמה: ' + p.name, p.videoRatio) +
-            (ch.length ? '<ol class="chap" aria-label="פרקים בסרטון">' + ch.map(function (c) {
-                return '<li><button type="button" data-t="' + c.t + '"><time>' + time(c.t) + '</time><span>' + esc(c.title) + '</span></button></li>';
-            }).join('') + '</ol>' : '') + '</div>';
-    }
-
     /* פריט בגלריה: { src, alt, w, h } או { src, video: true }. בלי מידות, הן נקראות מהקובץ אחרי שנטען */
     function shotsHtml(list, name) {
         const items = list.map(function (g, i) {
@@ -472,118 +452,69 @@
             '<button type="button" class="arrow arrow--next" data-dir="1" aria-label="לתמונות הבאות" hidden>' + ic('chev-l') + '</button></div>';
     }
 
-    function guideHtml(guide, lead) {
-        const parts = guide.map(function (g) {
-            if (g.type === 'steps') {
-                const numbered = g.steps.every(function (s) { return typeof s.n === 'number'; });
-                const short = !numbered && g.steps.every(function (s) { return !(s.lines || []).length; });
-                return '<' + (numbered ? 'ol' : 'ul') + ' class="steps' + (numbered ? '' : ' is-points') + (short ? ' is-short' : '') + '">' + g.steps.map(function (s) {
-                    return '<li><span class="step-n">' + (numbered ? s.n : ic('check')) + '</span><div><b>' + s.title + '</b>' + (s.lines || []).map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></li>';
-                }).join('') + '</' + (numbered ? 'ol' : 'ul') + '>';
-            }
-            if (g.type === 'list') {
-                const long = g.items.join('').length / g.items.length > 42;
-                return '<ul class="steps is-points' + (long ? '' : ' is-short') + '">' + g.items.map(function (x) { return '<li><span class="step-n">' + ic('check') + '</span><div>' + x + '</div></li>'; }).join('') + '</ul>';
-            }
-            // פסקה שרק חוזרת על התיאור שבראש העמוד
-            const a = norm(g.text), b = norm(lead);
-            if (b && (b.indexOf(a) !== -1 || a.indexOf(b) !== -1 && a.length - b.length < 24)) return '';
-            return '<p' + (/^<strong>[^<]*<\/strong>$/.test(g.text) ? ' class="sub"' : '') + '>' + g.text + '</p>';
-        }).filter(Boolean);
-        let html = '', run = [];
-        const flush = function () { if (run.length) html += '<div class="para">' + run.join('') + '</div>'; run = []; };
-        parts.forEach(function (x, i) {
-            const text = /^<p>/.test(x) && x.indexOf('notice-box') === -1;
-            if (text) run.push(x); else { flush(); html += x; }
-        });
-        flush();
-        return html;
+    /* מה המוצר עושה: אריח לכל יכולת. כשיש סרטון, לחיצה על האריח מדלגת לרגע שבו רואים אותה */
+    function featsHtml(e) {
+        const film = e.p.video && !e.edition;
+        return '<h2>' + esc(!e.edition && e.p.featuresTitle || 'מה כלול?') + '</h2><ul class="feats">' + e.features.map(function (f, i) {
+            const seen = f.t && film, inner = '<span class="badge">' + shape(SHAPES[i % SHAPES.length]) + ic(f.icon || 'check') + (seen ? ic('play', 'i-go') : '') + '</span><span class="f-tx"><b>' + esc(f.title) + '</b>' + (f.text ? '<small>' + esc(f.text) + '</small>' : '') + '</span>';
+            return '<li class="t-' + TONES[i % TONES.length] + '">' + (seen ? '<button type="button" class="f" data-t="' + f.t + '" title="צפייה בסרטון">' + inner + '</button>' : '<div class="f">' + inner + '</div>') + '</li>';
+        }).join('') + '</ul>';
     }
 
+    /* הוראות: שלבים ממוספרים, והקובץ שמורידים בכל שלב נמצא בתוכו */
+    function stepsHtml(e) {
+        return '<h2>איך מתקינים?</h2><ol class="flow' + (e.p.steps.length > 4 ? ' is-long' : '') + '">' + e.p.steps.map(function (x, i) {
+            const d = e.downloads[x.dl], file = d ? [d.ext, d.size].filter(Boolean).join(' ') : '';
+            return '<li class="t-' + TONES[i % TONES.length] + '"><span class="badge">' + shape(SHAPES[i % SHAPES.length]) + '<b>' + (i + 1) + '</b></span><div><h3>' + x.title + '</h3><p>' + x.text + '</p>' +
+                (d ? '<a class="btn btn--tonal" ' + dlAttrs(d) + '>' + ic(d.icon || 'download') + esc(d.label) + (file ? '<small><bdi>' + esc(file) + '</bdi></small>' : '') + '</a>' : '') + '</div></li>';
+        }).join('') + '</ol>';
+    }
+
+    /* הקופסה הלבנה: מחיר, כפתור אחד, ודרכי קשר */
     function buyBox(e) {
-        const paid = e.cat === 'paid';
-        let html = '<aside class="buy' + (e.downloads.length > 1 ? ' is-multi' : '') + (paid && !e.priceText ? ' is-long' : '') + '" aria-label="' + (paid ? 'רכישה' : 'הורדה') + '">' + price(e);
-        e.downloads.forEach(function (d, i) {
-            const file = [d.ext, d.size].filter(Boolean).join(' ');
-            html += '<a class="btn' + (d.contact ? '' : i ? ' btn--tonal' : '') + '" ' + dlAttrs(d) + '>' + ic(d.contact ? 'mail' : d.icon || (d.external && !d.ext ? 'external' : 'download')) + '<span>' + esc(d.label) + '</span>' + (file ? '<small><bdi>' + esc(file) + '</bdi></small>' : '') + '</a>';
-        });
-        if (e.p.phone && !e.edition) html += '<a class="btn btn--tonal" href="tel:' + e.p.phone.replace(/\D/g, '') + '">' + ic('call') + '<span>חיוג להזמנה</span><small><bdi dir="ltr">' + esc(e.p.phone) + '</bdi></small></a>';
-        if (paid || !e.downloads.length) {
-            if (!e.downloads.length) html += '<a class="btn" ' + dlAttrs({ contact: e.name }) + '>' + ic('mail') + '<span>יצירת קשר</span></a>';
-            html += '<p class="buy-note">' + (e.p.phone ? 'המייל נפתח ב־Gmail, או כתבו ל:' : 'נפתח ב־Gmail, או כתבו ישירות:') + '</p><button type="button" class="copy" data-copy="' + MAIL + '" aria-label="העתקת כתובת המייל"><bdi>' + MAIL + '</bdi>' + ic('copy') + '</button>';
-        }
-        if (!paid && e.p.paidEdition) html += '<a class="up" href="#app/' + e.id + '-full">' + ic('paid') + '<span><b>' + esc(e.p.paidEdition.name) + '</b>חילוץ ללא מגבלה</span>' + ic('chev-l') + '</a>';
-        return html + '</aside>';
-    }
-
-    /* מוצרים נוספים: קודם מאותה קטגוריה, מהבא בתור והלאה, ואחריהם מהקטגוריה השנייה */
-    function others(e) {
-        const all = inCat(e.cat), i = all.indexOf(e);
-        return all.slice(i + 1).concat(all.slice(0, i), inCat(e.cat === 'paid' ? 'free' : 'paid')).filter(function (x) { return x.p !== e.p; });
-    }
-    function minisHtml(list) {
-        const c = spans(list.length, 2);
-        return list.map(function (x, i) {
-            return '<a class="mini" href="#app/' + x.id + '" style="--n2:' + c[i] + '">' + img(x) + '<span><b>' + esc(x.name.split(/ [-—] /)[0]) + '</b><small>' + esc(x.kind) + '</small></span></a>';
-        }).join('');
+        const paid = e.cat === 'paid', p = e.p, d = e.downloads[0], many = e.downloads.length > 1;
+        const file = !paid && d && !many ? [d.ext, d.size].filter(Boolean).join(' ') : '';
+        const main = paid ? '<a class="btn" ' + dlAttrs(d) + '>' + (e.priceText ? 'לרכישה' : ic('mail') + 'להצעת מחיר') + '</a>'
+            : many ? '<button type="button" class="btn" data-to="steps">' + ic('download') + 'הורדה</button>'
+                : d ? '<a class="btn" ' + dlAttrs(d) + '>' + ic('download') + 'הורדה</a>'
+                    : '<a class="btn" ' + dlAttrs({ contact: e.name }) + '>' + ic('mail') + 'יצירת קשר</a>';
+        return '<aside class="buy" aria-label="' + (paid ? 'רכישה' : 'הורדה') + '"><div class="buy-main">' + price(e) + main + '</div>' +
+            (file ? '<p class="buy-file"><bdi>' + esc(file) + '</bdi></p>' : '') +
+            (p.phone && !e.edition ? '<a class="btn btn--tonal" href="tel:' + p.phone.replace(/\D/g, '') + '" aria-label="חיוג להזמנה: ' + esc(p.phone) + '">' + ic('call') + '<bdi dir="ltr">' + esc(p.phone) + '</bdi></a>' : '') +
+            (paid || !d ? '<button type="button" class="copy" data-copy="' + MAIL + '" aria-label="העתקת כתובת המייל"><bdi>' + MAIL + '</bdi>' + ic('copy') + '</button>' : '') +
+            (!paid && p.paidEdition ? '<a class="up" href="#app/' + e.id + '-full">' + ic('paid') + '<b>הגרסה המלאה</b>' + ic('chev-l') + '</a>' : '') + '</aside>';
     }
 
     const bag = { io: null, ro: null };
 
     /* גוף העמוד. media: סרטונים ותמונות שנמצאו בתיקיית המוצר */
     function bodyHtml(e, media) {
-        const p = e.p, lead = e.edition ? e.desc : p.headline && p.intro || p.desc;
-        const pics = media || p.gallery;
-        const pair = function (a, b, fill, min) {
-            return '<div class="pair' + (fill ? ' has-fill' : '') + '" data-min="' + min + '"><div class="pair-a">' + a + '</div><div class="pair-b">' + b + '</div></div>';
-        };
-        const video = p.video ? section('s-video', p.videoTitle || 'סרטון הדגמה', videoHtml(p), 'card' + (p.chapters ? '' : ' card--tint'), p.videoNote) : '';
-        const clips = (pics || []).filter(function (x) { return x.video; }).length;
-        const shots = pics && pics.length ? section('s-shots', !clips ? 'צילומי מסך' : clips === pics.length ? 'סרטון הדגמה' : 'סרטון ותמונות', shotsHtml(pics, p.name), 'card card--tint') : '';
-        const total = (p.features || []).length + (p.showCost ? 1 : 0), three = (3 - total % 3) % 3 < (4 - total % 4) % 4;
-        const feats = p.features ? section('s-feat', p.featuresTitle || 'מה כלול?', '<ul class="feats' + (three ? ' is-three' : '') + '">' + (function () {
-            const css = spanVars(total);
-            return p.features.map(function (f, i) {
-                return '<li class="t-' + TONES[i % TONES.length] + '" style="' + css(i) + '"><span class="badge">' + shape(SHAPES[i % SHAPES.length]) + ic(f.icon || 'check') + '</span><div><b>' + esc(f.title) + '</b>' + (f.text ? '<p>' + esc(f.text) + '</p>' : '') + '</div></li>';
-            }).join('') + (p.showCost ? '<li class="cost" style="' + css(p.features.length) + '"><span>עולה <b>' + esc(p.priceText) + '</b></span></li>' : '');
-        })() + '</ul>', 'has-feats') : '';
-        const g = p.guide || [], hasSteps = g.some(function (x) { return x.steps && typeof x.steps[0].n === 'number'; });
-        const text = g.length ? section('s-guide', hasSteps ? 'פרטים והוראות' : 'על המוצר', '<div class="prose">' + guideHtml(g, lead) + '</div>', 'card') : '';
-
-        let html = '';
-        if (isTall(p.videoRatio)) html += '<div class="pair has-tall"><div class="pair-a">' + video + '</div><div class="pair-b">' + feats + shots + '</div></div>' + text;
-        else if (video && shots && !p.chapters) html += pair(video, shots, false, 560) + feats + text;
-        else if (video) html += video + feats + shots + text;
-        else if (text && shots) html += feats + pair(text, shots, true, 460);
-        else if (feats && media && shots) html += pair(feats, shots, true, 340);
-        else html += feats + shots + text;
-
-        if (p.mediaDir && !video && !shots) {
-            html += '<div class="soon t-sky"><span class="badge">' + shape('flower') + ic('media') + '</span><div><b>סרטון ותמונות בדרך</b><p>הדגמה מצולמת ותמונות של הגרסה יעלו לכאן בקרוב.</p></div></div>';
-        }
-        if (p.notice) html += '<div class="warn" role="note"><span class="badge">' + shape('squircle') + ic('warn') + '</span><div><b>' + esc(p.notice.title) + '</b><p>' + esc(p.notice.text) + '</p></div></div>';
-        html += '<section class="fill" id="more" aria-labelledby="s-more"><h2 id="s-more"></h2><div class="minis"></div></section>';
-        return html;
+        const p = e.p, main = !e.edition, pics = media || p.gallery || [], tall = main && isTall(p.videoRatio);
+        const film = main && p.video ? section(p.videoTitle || 'סרטון הדגמה', playerHtml(p.video, p.videoPoster, p.videoTitle || 'סרטון הדגמה: ' + p.name, p.videoRatio), 'card card--tint is-film') : '';
+        const shots = pics.length ? section('צילומי מסך', shotsHtml(pics, p.name), 'card card--tint') : '';
+        const feats = e.features.length ? section('מה המוצר עושה', featsHtml(e), 'has-feats') : '';
+        const poster = '<div class="card card--tint is-poster" aria-hidden="true"><div class="poster">' + ['flower', 'sunny', 'squircle', 'cookie'].map(function (n, i) { return '<span class="bit bit-' + i + '">' + shape(n) + '</span>'; }).join('') + art(e) + '</div></div>';
+        return (tall ? '<div class="pair has-tall"><div class="pair-a">' + film + '</div><div class="pair-b">' + feats + shots + '</div></div>'
+            : '<div class="duo">' + (film ? film + feats : feats + (shots || (media ? '' : poster))) + '</div>' + (film ? shots : '')) +
+            (main && p.steps ? '<section class="sec has-flow" id="steps" aria-label="הוראות התקנה">' + stepsHtml(e) + '</section>' : '') +
+            (main && p.notice ? '<div class="warn" role="note"><span class="badge">' + shape('squircle') + ic('warn') + '</span><div><b>' + esc(p.notice.title) + '</b><p>' + esc(p.notice.text) + '</p></div></div>' : '');
     }
 
     function renderProduct(e) {
         const p = e.p, paid = e.cat === 'paid';
-        const title = e.edition ? e.name : p.headline || p.name;
-        const lead = e.edition ? e.desc : p.headline && p.intro || p.desc;
+        const title = e.edition ? e.name : p.headline || e.short;
 
         let html = '<div class="' + e.tone + '"><header class="p-head">' +
-            '<div class="p-nav"><a href="downloads.html" data-back>' + ic('back') + 'מרכז ההורדות</a>' +
-            '<button type="button" data-share>' + ic('share') + 'שיתוף</button></div>' + art(e) +
+            '<div class="p-nav"><a href="downloads.html" data-back>' + ic('back') + 'מרכז ההורדות</a></div>' + art(e) +
             '<div class="p-id"><h1 tabindex="-1"' + (title.length > 24 ? ' class="is-long"' : '') + '>' + esc(title) + '</h1>' +
-            '<p class="kind">' + esc(e.kind) + (e.badge ? '<span class="new">' + esc(e.badge.text) + '</span>' : '') + '</p></div>' +
-            '<div class="p-about">' + (lead ? '<p class="p-lead">' + esc(lead) + '</p>' : '') + (p.features ? '' : ticks(e)) +
-            (p.requirements ? '<p class="p-req">' + ic('lock') + esc(p.requirements) + '</p>' : '') + '</div>' +
+            '<p class="kind">' + esc(e.kind) + (p.requirements && !e.edition ? '<span class="req">' + ic('lock') + esc(p.requirements) + '</span>' : '') + '</p></div>' +
+            '<div class="p-about">' + (e.lead ? '<p class="p-lead">' + esc(e.lead) + '</p>' : '') + '</div>' +
             buyBox(e) + '</header><div class="p-body">' + bodyHtml(e) + '</div></div>';
 
         const main = e.downloads[0];
         if (main) {
-            html += '<div class="dock" id="dock"><div>' + img(e, true) + '<p><b>' + esc(e.name) + '</b>' + esc(paid ? e.priceText || 'לפי הצעת מחיר' : 'חינם') + '</p>' +
-                '<a class="btn" ' + dlAttrs(main) + '>' + (main.contact ? 'לרכישה' : 'הורדה') + '</a></div></div>';
+            html += '<div class="dock" id="dock"><div>' + img(e, true) + '<p><b>' + esc(e.short) + '</b>' + esc(paid ? e.priceText || '' : 'חינם') + '</p>' +
+                (e.downloads.length > 1 ? '<button type="button" class="btn" data-to="steps">הורדה</button>' : '<a class="btn" ' + dlAttrs(main) + '>' + (!main.contact ? 'הורדה' : e.priceText ? 'לרכישה' : 'להצעת מחיר') + '</a>') + '</div></div>';
         }
         elProduct.innerHTML = html;
         document.body.classList.toggle('has-dock', !!main);
@@ -598,194 +529,158 @@
     }
 
     /* ============================================================
-       פריסה בלי שטח ריק
-       שתי עמודות: טקסט (או סרטון) מול צילומי מסך. הרוחב נבחר כך ששתיהן נגמרות באותו קו,
-       ואת העמודה הקצרה משלימים מוצרים נוספים מאותה קטגוריה.
+       פריסה: הסרטון או התמונות עומדים לצד היכולות, באותו גובה בדיוק, ובגודל שנכנס למסך אחד
        ============================================================ */
-    const GAP = 18, SHOT_GAP = 12, MINI = 84, MINI_HEAD = 42;
+    const GAP = 18, SHOT_GAP = 12, TILE_GAP = 10;
 
     const ratios = function (box) { return $$('.cell', box).map(function (c) { return parseFloat(c.dataset.r) || 0; }); };
-    const padX = function (el) { const c = getComputedStyle(el); return parseFloat(c.paddingLeft) + parseFloat(c.paddingRight); };
+    const pad = function (el, a, b) { const c = getComputedStyle(el); return parseFloat(c['padding' + a]) + parseFloat(c['padding' + b]); };
+    const padX = function (el) { return pad(el, 'Left', 'Right'); };
 
-    /* כל הדרכים לחלק n תמונות לשורות, לפי הסדר */
-    function splits(n) {
-        const out = [];
-        for (let m = 0; m < 1 << Math.max(0, Math.min(n, 7) - 1); m++) {
-            const row = [1];
-            for (let i = 1; i < n; i++) if (m >> (i - 1) & 1) row.push(1); else row[row.length - 1]++;
-            out.push(row);
-        }
-        return out;
-    }
-    function rowHeights(rs, width, split) {
-        let i = 0;
-        return split.map(function (n) {
-            const sum = rs.slice(i, i += n).reduce(function (a, b) { return a + b; }, 0);
-            return (width - (n - 1) * SHOT_GAP) / sum;
-        });
-    }
-    function setRows(box, rs, width, split) {
-        const cells = $$('.cell', box), hs = rowHeights(rs, width, split);
-        let i = 0;
+    /* שורה אחת של תמונות באותו גובה */
+    const rowHeight = function (rs, width) { return (width - (rs.length - 1) * SHOT_GAP) / rs.reduce(function (a, b) { return a + b; }, 0); };
+    function setRow(box, rs, h) {
         $('.shots', box).className = 'shots is-rows';
-        split.forEach(function (n, k) {
-            for (let j = 0; j < n; j++, i++) {
-                cells[i].style.setProperty('--cw', (Math.floor(hs[k] * rs[i] * 100) / 100 - 0.02) + 'px');
-                cells[i].style.setProperty('--ch', hs[k].toFixed(2) + 'px');
-            }
+        $$('.cell', box).forEach(function (c, i) {
+            c.style.height = '';
+            c.style.setProperty('--cw', (Math.floor(h * rs[i] * 100) / 100 - 0.02) + 'px');
+            c.style.setProperty('--ch', h.toFixed(2) + 'px');
         });
+    }
+    /* מספר העמודות של האריחים. האחרון נמתח עד סוף השורה */
+    function setTiles(list, k, th) {
+        list.style.setProperty('--k', k);
+        list.style.setProperty('--last', k - (list.children.length - 1) % k);
+        list.classList.toggle('is-big', th >= 134);
+        list.style.setProperty('--b', Math.round(Math.max(44, Math.min(116, th * (th >= 134 ? .42 : .56)))) + 'px');
     }
 
     /* גלריה ברוחב מלא: שורה אחת שממלאת את הרוחב. במסך צר: פס גלילה */
     function fitShots(card) {
         const box = $('.shots', card), rs = ratios(card), n = rs.length;
-        if (rs.some(function (r) { return !r; })) return;
-        const width = card.clientWidth - padX(card), h = rowHeights(rs, width, [n])[0];
-        if (n === 1 && (rs[0] < 1 || h > 620)) box.className = 'shots is-solo';
-        else if (h >= 190 && h <= 620) setRows(card, rs, width, [n]);
+        if (!n || rs.some(function (r) { return !r; })) return;
+        const width = card.clientWidth - padX(card), h = rowHeight(rs, width);
+        if (n === 1 && (rs[0] < 1 || h > 520)) box.className = 'shots is-solo';
+        else if (h >= 170 && h <= 560) setRow(card, rs, h);
         else {
             box.className = 'shots';
-            const max = Math.max.apply(null, rs), tall = Math.min(h > 620 ? 520 : 330, width * .86 / max);
+            const max = Math.max.apply(null, rs), tall = Math.min(h > 560 ? 480 : 300, width * .86 / max);
             $$('.cell', card).forEach(function (c) { c.style.height = tall.toFixed(1) + 'px'; });
         }
     }
 
-    function fillMore(e, n, cols) {
-        const list = others(e).slice(0, n), box = $('#more .minis'), same = list.every(function (x) { return x.cat === e.cat; });
-        $('#s-more').textContent = same ? 'עוד ' + CATS[e.cat].title : 'עוד במרכז ההורדות';
-        box.innerHTML = minisHtml(list);
-        box.style.setProperty('--m', Math.min(4, list.length));
-        box.style.setProperty('--k', cols || 1);
-        box.classList.toggle('is-three', !cols && list.length === 3);
+    /* כמה גובה נשאר במסך מתחת לכותרת. אם אחרי האזור הזה אין גלריה, כל העמוד נכנס במסך אחד */
+    function roomFor(box) {
+        const top = box.getBoundingClientRect().top + window.pageYOffset;
+        let after = 20, x = box.nextElementSibling, more = false;
+        for (; x; x = x.nextElementSibling) { if (x.classList.contains('card')) more = true; after += more ? 0 : x.offsetHeight + GAP; }
+        return window.innerHeight - top - (more ? 20 : after + $('.foot').offsetHeight + 10);
     }
 
-    /* שורת ההמשך בתחתית. בעמוד קצר נוספות לה שורות עד לתחתית המסך */
-    function fillBottom(e) {
-        fillMore(e, e.cat === 'paid' ? 3 : 4);
-        const box = $('#more .minis'), step = MINI + SHOT_GAP;
-        const room = function () { return $('main').clientHeight - elProduct.offsetHeight; };
-        box.style.removeProperty('--mh');
-        const cols = window.matchMedia('(max-width: 640px)').matches ? 1 : window.matchMedia('(max-width: 1120px)').matches ? 2 : 4;
-        const extra = Math.floor((room() + 8) / step), pool = others(e).length;
-        if (extra > 0) fillMore(e, Math.min(Math.ceil(4 / cols) + extra, Math.floor(pool / cols)) * cols);
-        const rows = Math.round((box.offsetHeight + SHOT_GAP) / step), left = room();
-        if (rows && left > 0) box.style.setProperty('--mh', (MINI - 8 + Math.min(44, left / rows)).toFixed(1) + 'px');
-    }
+    function fitDuo(duo) {
+        const card = $('.card', duo), list = $('.feats', duo), n = list ? list.children.length : 0, W = duo.clientWidth;
+        const film = card && card.classList.contains('is-film'), player = film && $('.player', card), drawn = card && card.classList.contains('is-poster');
+        const rs = !card ? [] : drawn ? [1] : film ? [player.dataset.r ? +player.dataset.r : 16 / 9] : ratios(card);
+        duo.className = 'duo';
+        duo.style.cssText = '';
+        if (player) player.style.height = '';
+        if (!list) return card && !film && !drawn && fitShots(card);
+        list.style.cssText = '';
+        const h2 = $('h2', duo), head = h2.offsetHeight + parseFloat(getComputedStyle(h2).marginBottom);
 
-    function fitPair(e, pair) {
-        const a = $('.pair-a', pair), b = $('.pair-b', pair), main = $('.sec', a), card = $('.sec', b), more = $('#more'), body = $('.p-body', elProduct);
-        const W = pair.clientWidth, rs = ratios(b), min = +pair.dataset.min, feats = $('.feats', a);
-        [main, card].forEach(function (x) { x.classList.remove('is-stretch'); });
-        pair.classList.remove('is-two');
-        pair.style.gridTemplateColumns = '';
-        if (feats) feats.style.cssText = '';
-        if (more && more.parentNode !== body) body.appendChild(more);
-        if (rs.some(function (r) { return !r; })) return false;
-        if (W < 820) { fitShots(card); return false; }
-
-        const nat = $$('.cell', b).map(function (c) { return +c.dataset.w || 0; });
-        const pool = pair.classList.contains('has-fill') ? others(e).length : 0;
-        const inner = padX(card), chrome = card.offsetHeight - $('.shots-wrap', card).offsetHeight;
-        const ways = splits(rs.length);
-        const cols = function (w, unit) { return Math.max(1, Math.floor((w + 12) / (unit + 12))); };
-        const setFeats = function (w) {
-            if (!feats) return;
-            const k = cols(w, 250);
-            feats.style.setProperty('--k', k);
-            feats.style.setProperty('--last', k - (feats.children.length - 1) % k);
+        /* צר: זה מתחת לזה */
+        const stack = function () {
+            const k = W < 560 ? 2 : W < 900 ? (n % 3 ? 2 : 3) : n < 5 ? n : Math.ceil(n / 2), unit = (W - (k - 1) * TILE_GAP) / k;
+            setTiles(list, k, unit < 300 ? 134 : 96);
+            if (card && !film && !drawn) fitShots(card);
         };
-        let best = null;
-        pair.classList.add('is-two');
-        for (let m = 250; m <= W - GAP - min; m += 10) {
-            const wa = W - GAP - m;
-            pair.style.gridTemplateColumns = wa + 'px ' + m + 'px';
-            setFeats(wa);
-            const ha = main.offsetHeight;
-            for (let s = 0; s < ways.length; s++) {
-                const hs = rowHeights(rs, m - inner, ways[s]);
-                const hb = chrome + hs.reduce(function (x, y) { return x + y; }, 0) + (hs.length - 1) * SHOT_GAP;
-                let bad = 0, i = 0;
-                ways[s].forEach(function (n, k) {
-                    for (let j = 0; j < n; j++, i++) {
-                        const w = hs[k] * rs[i];
-                        const small = rs[i] > 1 ? 330 : 185;
-                        if (w < small) bad += (small - w) * .9;                             // קטן מדי
-                        if (nat[i] && w > nat[i] * 1.1) bad += (w / nat[i] - 1.1) * 300;    // הגדלה שמטשטשת
-                    }
-                    if (hs[k] > 660) bad += (hs[k] - 660) * .6;
+        if (!card && W >= 900) {
+            const k = n < 5 ? n : Math.ceil(n / 2), rows = Math.ceil(n / k), h = Math.max(200 * rows, Math.min(270 * rows, roomFor(duo) - head));
+            duo.style.setProperty('--h', Math.round(h + head) + 'px');
+            duo.classList.add('is-plain');
+            return setTiles(list, k, (h - (rows - 1) * TILE_GAP) / rows);
+        }
+        if (!card || W < 900 || rs.some(function (r) { return !r; })) return stack();
+
+        const sum = rs.reduce(function (a, b) { return a + b; }, 0), px = padX(card), py = pad(card, 'Top', 'Bottom');
+        const nat = film || drawn ? [0] : $$('.cell', card).map(function (c) { return +c.dataset.w || 0; });
+        const H = Math.max(330, Math.min(640, roomFor(duo)));
+        const ways = [];
+        for (let h = H; h >= 250; h -= 5) {
+            const inner = h - py, m = sum * inner + (rs.length - 1) * SHOT_GAP + px, F = W - GAP - m;
+            if (F < 250) continue;
+            for (let k = 1; k <= Math.min(4, n); k++) {
+                const rows = Math.ceil(n / k), tw = (F - (k - 1) * TILE_GAP) / k, th = (h - head - (rows - 1) * TILE_GAP) / rows;
+                if (tw < 190 || th < 56) continue;
+                let cost = (H - h) * .5 + (rows * k - n) * (k > 2 ? 60 : 24) + Math.max(0, 250 - tw) * .9 + Math.max(0, 74 - th) * 3 + Math.max(0, th - 230) * .8 + Math.max(0, tw / th - 5.5) * 30 + Math.max(0, tw - 440) * .25;
+                rs.forEach(function (r, i) {
+                    const w = r * inner, small = r > 1 ? 330 : 175;
+                    cost += Math.max(0, small - w) * .6;                                          // קטן מדי
+                    if (nat[i] && w > nat[i] * 1.12) cost += (w / nat[i] - 1.12) * 260;            // הגדלה שמטשטשת
                 });
-                const gap = Math.abs(ha - hb), k = cols(ha > hb ? m : wa, 236);
-                for (let rows = 0; rows <= 6; rows++) {
-                    const need = rows ? GAP + MINI_HEAD + rows * MINI + (rows - 1) * SHOT_GAP : 0;
-                    if (need > gap + 6 || rows * k > pool) break;
-                    const cost = (gap - need) / (rows ? 1 + rows * .7 : 1) + rows * 5 + bad;
-                    if (!best || cost < best.cost) best = { cost: cost, m: m, split: ways[s], rows: rows, k: k, side: ha > hb ? b : a, blank: gap - need };
-                }
+                ways.push({ cost: cost, h: h, m: m, k: k, th: th, inner: inner });
             }
         }
-        const wa = W - GAP - best.m;
-        pair.style.gridTemplateColumns = 'minmax(0, 1fr) ' + best.m + 'px';
-        setFeats(wa);
-        setRows(card, rs, best.m - inner, best.split);
-        if (best.rows) {
-            best.side.appendChild(more);
-            fillMore(e, best.rows * best.k, best.k);
-        } else main.classList.add('is-stretch');
-        (best.side === a && best.rows ? card : main).classList.add('is-stretch');
-        if (!best.rows) card.classList.add('is-stretch');
-        pair.dataset.fit = JSON.stringify({ m: best.m, split: best.split, rows: best.rows, k: best.k, blank: Math.round(best.blank) });
-        return best.rows > 0;
+        ways.sort(function (a, b) { return a.cost - b.cost; });
+        duo.classList.add('is-two');
+        const best = ways.find(function (x) {
+            duo.style.setProperty('--h', x.h.toFixed(1) + 'px');
+            duo.style.gridTemplateColumns = film ? x.m.toFixed(1) + 'px minmax(0, 1fr)' : 'minmax(0, 1fr) ' + x.m.toFixed(1) + 'px';
+            setTiles(list, x.k, x.th);
+            return list.parentNode.scrollHeight <= Math.ceil(x.h) + 1;
+        });
+        if (!best) { duo.classList.remove('is-two'); duo.style.cssText = ''; return stack(); }
+        if (!film && !drawn) setRow(card, rs, best.inner);
+        duo.dataset.fit = JSON.stringify({ h: Math.round(best.h), m: Math.round(best.m), k: best.k, th: Math.round(best.th) });
     }
 
     /* סרטון אנכי עומד בצד, ולידו היכולות וצילומי המסך. רוחב הסרטון נקבע כך ששני הצדדים נגמרים באותו קו.
        במסך בינוני צילומי המסך יורדים לשורה משלהם, ובטלפון הכול זה מתחת לזה */
     function fitTall(pair) {
-        const film = $('.pair-a .sec', pair), secs = $$('.pair-b > .sec', pair), feats = $('.feats', pair), card = $('.pair-b > .card', pair);
-        const W = pair.clientWidth, rs = card ? ratios(card) : [], wide = W >= 1100, ready = rs.every(Boolean);
-        pair.className = 'pair has-tall' + (wide ? ' is-two' : W >= 540 && feats ? ' is-mid' : '');
+        const film = $('.pair-a .sec', pair), secs = $$('.pair-b > .sec', pair), list = $('.feats', pair), card = $('.pair-b > .card', pair), n = list.children.length;
+        const W = pair.clientWidth, rs = card ? ratios(card) : [], wide = W >= 1000, ready = rs.every(Boolean);
+        pair.className = 'pair has-tall' + (wide ? ' is-two' : W >= 540 ? ' is-mid' : '');
         pair.style.gridTemplateColumns = '';
-        if (feats) feats.style.cssText = '';
-        if (wide ? !ready : W < 540 || !feats) return card && fitShots(card), false;
+        list.style.cssText = '';
+        if (wide ? !ready : W < 540) { setTiles(list, 2, 134); return card && fitShots(card); }
 
-        /* כמה הסרטון גבוה מהצד השני, כשרוחבו m והיכולות ב-k עמודות */
+        const room = roomFor(pair);
         const lay = function (m, k) {
             pair.style.gridTemplateColumns = 'minmax(0, 1fr) ' + m + 'px';
-            if (feats) {
-                feats.style.setProperty('--k', k);
-                feats.style.setProperty('--last', k - (feats.children.length - 1) % k);
-            }
-            if (card && wide) setRows(card, rs, W - GAP - m - padX(card), [rs.length]);
+            setTiles(list, k, 96);
+            if (card && wide) setRow(card, rs, rowHeight(rs, W - GAP - m - padX(card)));
             const side = wide ? secs : secs.slice(0, 1);
             return film.offsetHeight - side.reduce(function (h, x) { return h + x.offsetHeight; }, (side.length - 1) * GAP);
         };
         let best = null;
         pair.classList.add('is-free');
-        for (let k = 1; k <= 3; k++) {
-            let lo = 220, hi = Math.min(470, W / 2);
+        for (let k = 1; k <= Math.min(4, n); k++) {
+            let lo = 200, hi = Math.min(440, W / 2);
             for (let i = 0; i < 9; i++) {
                 const mid = (lo + hi) / 2;
                 if (lay(mid, k) < 0) lo = mid; else hi = mid;
             }
-            const off = lay(hi, k), unit = (W - GAP - hi - (k - 1) * 12) / k;
-            const pic = card && wide ? $('.cell', card).offsetWidth : 120;
-            const cost = Math.abs(hi - 380) + Math.abs(off) * 2 + Math.max(0, 225 - unit) * 6 + Math.max(0, 120 - pic) * 2;
-            if (!best || cost < best.cost) best = { cost: cost, m: hi, k: k, off: off };
+            const off = lay(hi, k), unit = (W - GAP - hi - (k - 1) * TILE_GAP) / k;
+            const cost = Math.abs(film.offsetHeight - (wide ? room : 460)) * .5 + Math.abs(off) * 2 + Math.max(0, 245 - unit) * 5 + (Math.ceil(n / k) * k - n) * 40;
+            if (!best || cost < best.cost) best = { cost: cost, m: hi, k: k };
         }
         lay(best.m, best.k);
         pair.classList.remove('is-free');
+        const rows = Math.ceil(n / best.k);
+        const tall = list.offsetHeight;
+        setTiles(list, best.k, (tall - (rows - 1) * TILE_GAP) / rows);
+        if (list.offsetHeight > tall + 1 || list.scrollHeight > tall + 1) setTiles(list, best.k, 96);      // צורה גדולה ששוברת את הטקסט לשורה נוספת
         if (card && !wide) fitShots(card);
-        pair.dataset.fit = JSON.stringify({ m: Math.round(best.m), k: best.k, blank: Math.round(best.off) });
-        return false;
+        pair.dataset.fit = JSON.stringify({ m: Math.round(best.m), k: best.k });
     }
 
-    function fit(e) {
+    function fit() {
         const body = $('.p-body', elProduct);
         if (!body) return;
-        const W = body.clientWidth, pair = $('.pair', body);
-        const used = !pair ? false : pair.classList.contains('has-tall') ? fitTall(pair) : fitPair(e, pair);
+        const duo = $('.duo', body), pair = $('.pair', body);
         $$('.p-body > .card', elProduct).forEach(function (c) { if ($('.shots', c)) fitShots(c); });
-        $$('.p-body > .card .prose', elProduct).forEach(function (t) { t.classList.toggle('is-wide', W >= 820); });
-        if (!used) fillBottom(e);
+        if (pair) fitTall(pair);
+        if (duo) fitDuo(duo);
         $$('.shots', body).forEach(function (x) { x.dispatchEvent(new Event('scroll')); });
     }
 
@@ -794,7 +689,7 @@
         wireVideo(body);
         wireShots(body);
         readSizes(e, body);
-        fit(e);
+        fit();
         if (bag.ro) bag.ro.disconnect();
         if ('ResizeObserver' in window) {
             let last = body.clientWidth, tall = window.innerHeight, raf = 0;
@@ -802,13 +697,13 @@
                 if (body.clientWidth === last) return;
                 last = body.clientWidth; tall = window.innerHeight;
                 cancelAnimationFrame(raf);
-                raf = requestAnimationFrame(function () { fit(e); });
+                raf = requestAnimationFrame(fit);
             });
             bag.ro.observe(body);
             // חלון שגדל לגובה (לא סרגל הכתובת של הנייד)
-            window.onresize = function () { if (current === e.id && Math.abs(window.innerHeight - tall) > 120) { tall = window.innerHeight; fit(e); } };
+            window.onresize = function () { if (current === e.id && Math.abs(window.innerHeight - tall) > 120) { tall = window.innerHeight; fit(); } };
         }
-        if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(function () { if (current === e.id) fit(e); });
+        if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(function () { if (current === e.id) fit(); });
     }
 
     /* מידות שלא נרשמו בנתונים נקראות מהקובץ עצמו */
@@ -820,7 +715,7 @@
                 c.dataset.r = (w / h).toFixed(4);
                 c.dataset.w = v ? 0 : w;
                 c.style.setProperty('--r', c.dataset.r);
-                if (current === e.id) fit(e);
+                if (current === e.id) fit();
             };
             if (im) { if (im.complete) got(im.naturalWidth, im.naturalHeight); im.addEventListener('load', function () { got(im.naturalWidth, im.naturalHeight); }); }
             if (v) { v.addEventListener('loadedmetadata', function () { got(v.videoWidth, v.videoHeight); }); }
@@ -829,20 +724,20 @@
 
     function wireVideo(root) {
         $$('.player', root).forEach(function (box) {
-            const v = $('video', box), play = $('.play', box), wrap = box.closest('.video');
+            const v = $('video', box), play = $('.play', box), wrap = box.closest('.is-film') && box.closest('.duo');
             const start = function () { const r = v.play(); if (r && r.catch) r.catch(function () { }); };
             // עד ההפעלה הראשונה התמונה נקייה, בלי פס השליטה של הדפדפן
             box.addEventListener('click', function () { if (!v.controls) start(); });
             v.addEventListener('play', function () { play.hidden = true; v.controls = true; });
             v.addEventListener('ended', function () { play.hidden = false; v.controls = false; });
-            const btns = wrap ? $$('.chap button', wrap) : [], list = wrap && $('.chap', wrap);
+            const btns = wrap ? $$('.f[data-t]', wrap) : [];
             if (!btns.length) return;
             btns.forEach(function (b) {
                 b.addEventListener('click', function () {
                     const t = parseFloat(b.dataset.t);
                     const jump = function () { v.currentTime = t + 0.05; start(); };
                     if (v.readyState > 0) jump(); else { v.addEventListener('loadedmetadata', jump, { once: true }); v.preload = 'auto'; v.load(); }
-                    if (box.getBoundingClientRect().top < 0) wrap.closest('.sec').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+                    if (box.getBoundingClientRect().top < 0) box.closest('.sec').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
                 });
             });
             let on = -1;
@@ -852,10 +747,6 @@
                 if (k === on) return;
                 on = k;
                 btns.forEach(function (b, i) { b.classList.toggle('is-on', i === k); if (i === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-                if (k > -1) {
-                    const li = btns[k].parentNode;
-                    list.scrollTo({ top: li.offsetTop - list.clientHeight / 2 + li.offsetHeight / 2, left: li.offsetLeft - list.clientWidth / 2 + li.offsetWidth / 2, behavior: reduced ? 'auto' : 'smooth' });
-                }
             });
         });
     }
@@ -940,7 +831,7 @@
         wireVideo(card);
         wireShots(card);
         readSizes(e, card);
-        fit(e);
+        fit();
     }
 
     /* ---------- פעולות בעמוד המוצר ---------- */
@@ -968,12 +859,8 @@
     elProduct.addEventListener('click', function (ev) {
         const c = ev.target.closest('[data-copy]');
         if (c) return copy(c.dataset.copy, 'כתובת המייל הועתקה');
-        if (ev.target.closest('[data-share]')) {
-            const data = { title: document.title, url: location.href };
-            if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share(data).catch(function () { });
-            else copy(data.url, 'הקישור למוצר הועתק');
-            return;
-        }
+        const to = ev.target.closest('[data-to]');
+        if (to) return $('#' + to.dataset.to).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
         const b = ev.target.closest('[data-back]');
         if (b) {
             ev.preventDefault();
@@ -1092,10 +979,7 @@
         }
     }
     function jump(y) {
-        const r = document.documentElement, b = r.style.scrollBehavior;
-        r.style.scrollBehavior = 'auto';
-        window.scrollTo(0, y);
-        r.style.scrollBehavior = b;
+        window.scrollTo({ top: y, left: 0, behavior: 'instant' });
         onScroll();
     }
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
