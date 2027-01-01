@@ -21,7 +21,7 @@
     <!-- FontAwesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css?v=20261230">
-    <link rel="stylesheet" href="home.css?v=8">
+    <link rel="stylesheet" href="home.css?v=9">
 </head>
 
 <body class="text-slate-800 leading-relaxed overflow-x-hidden">
@@ -784,6 +784,7 @@
             window.rvIntroDone = finish;
 
             if (seen || reduceMotion) {
+                document.documentElement.classList.add('rv-seen');
                 overlay.classList.add('gone');
                 window.rvIntroDone = null;
                 return;

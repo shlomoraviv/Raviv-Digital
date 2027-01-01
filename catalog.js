@@ -732,21 +732,29 @@
             v.addEventListener('ended', function () { play.hidden = false; v.controls = false; });
             const btns = wrap ? $$('.f[data-t]', wrap) : [];
             if (!btns.length) return;
-            btns.forEach(function (b) {
-                b.addEventListener('click', function () {
-                    const t = parseFloat(b.dataset.t);
-                    const jump = function () { v.currentTime = t + 0.05; start(); };
-                    if (v.readyState > 0) jump(); else { v.addEventListener('loadedmetadata', jump, { once: true }); v.preload = 'auto'; v.load(); }
-                    if (box.getBoundingClientRect().top < 0) box.closest('.sec').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-                });
-            });
-            let on = -1;
-            v.addEventListener('timeupdate', function () {
-                let k = -1;
-                btns.forEach(function (b, i) { if (v.currentTime >= parseFloat(b.dataset.t) - 0.15) k = i; });
+            let on = -1, want = -1;
+            const light = function (k) {
                 if (k === on) return;
                 on = k;
                 btns.forEach(function (b, i) { b.classList.toggle('is-on', i === k); if (i === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+            };
+            // הסרטון מתחיל מיד בלחיצה, גם אם הקובץ עוד נטען, והאריח מסומן
+            btns.forEach(function (b, i) {
+                b.addEventListener('click', function () {
+                    want = parseFloat(b.dataset.t) + 0.05;
+                    if (v.readyState > 0) v.currentTime = want;
+                    start();
+                    light(i);
+                    if (box.getBoundingClientRect().top < 0) box.closest('.sec').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+                });
+            });
+            v.addEventListener('loadedmetadata', function () { if (want > 0) v.currentTime = want; });
+            v.addEventListener('timeupdate', function () {
+                if (want > 0 && v.currentTime < want - 0.2) return;
+                want = -1;
+                let k = -1;
+                btns.forEach(function (b, i) { if (v.currentTime >= parseFloat(b.dataset.t) - 0.15) k = i; });
+                light(k);
             });
         });
     }

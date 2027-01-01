@@ -33,6 +33,10 @@ html { scroll-padding-top: 3.5rem; }
 /* כרטיסים שנכנסים מהצד לא מרחיבים את העמוד (בנייד נוצר מהם פס ריק בצד) */
 #home, #about, #why-us, #services, #portfolio, #pricing, #downloads, #contact { overflow-x: clip; }
 
+/* בכניסה חוזרת הכותרת מופיעה מיד, בלי ההמתנה של מסך הפתיחה */
+.rv-seen .initial-load-delay { transition-delay: 0ms !important; }
+.reveal, .reveal-left, .reveal-right, .scale-up { transition-duration: 0.5s; }
+
 #home { padding-top: 8rem; padding-bottom: 3.25rem; }
 #home .logo-blend { width: 13rem; margin-bottom: 1rem; }
 #home h1 { margin-bottom: 0.9rem; line-height: 1.15; }
